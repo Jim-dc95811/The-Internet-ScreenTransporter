@@ -1,2 +1,31 @@
-# The-Internet-ScreenTransporter
-Play a video on your computer while someone else watches it over the internet without a server service, directly from pc to pc using https.
+# ScreenTransporter HTTPS Internet Edition
+
+Play a video on your computer while someone else watches it over the Internet, directly from PC to PC using HTTPS, without a separate streaming server service.
+
+ScreenTransporter HTTPS Internet Edition is a free experimental Windows software package that turns a computer into its own Internet broadcasting station. The originating PC captures a selected desktop region and audio; one dedicated receiver plays the presentation over a direct HTTPS connection.
+
+## What makes the Internet Edition different?
+
+- A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering.
+- 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
+- Automatic broadcaster certificate memory with no manual pairing code.
+- No cloud media relay, external streaming account, or remote desktop control.
+
+HTTPS encrypts the transport. The current Direct edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
+
+## Field test: December 27, 2026
+
+A fiber-connected broadcaster successfully delivered a live presentation to a Starlink-connected receiver. Jim reported **perfect operation, amazing video quality and good audio/video synchronization**. The broadcaster screenshot showed 11 minutes 22 seconds on air, 141.6 MB published and one viewer. A separate 20.35-second capture corroborated sustained bidirectional TCP activity.
+
+This is an experimental field-tested baseline; burn-in is ongoing. The observations are not a universal network-performance guarantee.
+
+## Documentation
+
+- [Theory of Operation (PDF, Rev 0.3)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Internet Edition Google Drive](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
+- [Tested source baseline and build provenance](docs/BASELINE.md)
+- [Dependencies and distribution notes](docs/DEPENDENCIES.md)
+
+## Related project
+
+For broadcasting to multiple devices inside a local network, see [ScreenTransporter LAN Edition](https://jim-dc95811.github.io/The_ScreenTransporter/). The Internet Edition is a distinct project; it does not replace or modify the LAN release.
