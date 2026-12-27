@@ -17,8 +17,10 @@ The workflow is retained with its original branch trigger and manual dispatch. N
 | ScreenTransporter-HTTPS-Internet-Direct-Broadcaster | [18006295327](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18006295327) | `5e1502e7237497b6ff7268f64c99b890a63afb37789ccc795c4b91ae24bc05e3` |
 | ScreenTransporter-HTTPS-Internet-Direct-Receiver | [18005373318](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18005373318) | `3d7482fc084d91b5b44ab5d5053c4be358cc0ddf9f2847f6f14268d63832d82f` |
 
-CI artifacts may expire and require a GitHub login. Retain immutable copies of these exact packages, separately from the original LAN packages. Do not extract either package over an existing installation.
+CI artifacts may expire and require a GitHub login. Verified, byte-identical copies of both original archives are retained in the Internet Edition Drive folder: [Broadcaster ZIP](https://drive.google.com/file/d/18gEaUvzatNzgxF04wDcuvHpXU3DgihY2/view?usp=drivesdk) and [Receiver ZIP](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk). Both SHA-256 values above match the Drive metadata. Do not extract either package over an existing installation.
 
 ## Field-test evidence
 
 See the dated field-validation section of the [Theory of Operation](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk). Raw packet captures and endpoint-identifying screenshots are not public source or distribution assets.
+
+At 6:42 p.m. Eastern, Jim reported that the connection was still running strong. A second capture spanning 14.499 seconds included 1,594 captured packets, 7,084,773 bytes of outgoing TCP payload on the broadcaster port and 825 returning ACK-bearing packets. These capture-level observations corroborate ongoing transfer; they do not establish full-session receiver uptime or measure audiovisual timing.

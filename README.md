@@ -21,6 +21,7 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 
 ## Documentation
 
+- [Installation Manual (PDF)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
 - [Theory of Operation (PDF, Rev 0.3)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Internet Edition Google Drive](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
 - [Tested source baseline and build provenance](docs/BASELINE.md)
@@ -29,7 +30,7 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 ## Experimental Windows x64 packages
 
 - [Broadcaster ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/18gEaUvzatNzgxF04wDcuvHpXU3DgihY2/view?usp=drivesdk)
-- [Receiver ZIP (original CI artifact; GitHub sign-in may be required)](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18005373318). The permanent Drive copy is pending.
+- [Receiver ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
 
 Extract each archive into its own new folder. Do not extract over a LAN or older Internet Edition installation. These are the field-tested engineering archives, not a declaration that burn-in is complete.
 
