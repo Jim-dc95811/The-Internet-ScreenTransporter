@@ -19,10 +19,10 @@
     .brand small{display:block;font-size:12px;letter-spacing:.045em;color:var(--muted);font-weight:600;margin-top:3px}
     .navlinks{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
     .navlinks a{font-size:14px;font-weight:650;text-decoration:none;color:var(--ink)}.navlinks a:hover{color:var(--blue);text-decoration:underline}
-    .hero{padding-top:54px;padding-bottom:42px}
-    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(36px,5.5vw,64px);line-height:1.08;letter-spacing:-.045em;margin-bottom:20px;font-weight:790;max-width:990px}
-    .intro{font-size:clamp(18px,2vw,23px);line-height:1.5;color:var(--text);max-width:960px;margin-bottom:24px}
-    .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+    .hero{padding-top:30px;padding-bottom:42px}
+    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(33px,4.3vw,49px);line-height:1.12;letter-spacing:-.038em;margin-bottom:12px;font-weight:790;max-width:1080px}
+    .intro{font-size:clamp(17px,1.8vw,20px);line-height:1.45;color:var(--text);max-width:1080px;margin-bottom:20px}
+    .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;margin-bottom:0}
     .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;min-height:48px;padding:10px 19px;font-weight:700;border-radius:8px;text-decoration:none;line-height:1.35;transition:background .15s}
     .primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-deep)}.secondary{border-color:var(--line);color:var(--ink);background:#fff}.secondary:hover{background:var(--pale)}
     figure{margin:0}.hero-image{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #bedbe2}
@@ -54,16 +54,16 @@
   </header>
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Your own desktop broadcasting station. Over the Internet.</h1>
-      <p class="intro">ScreenTransporter HTTPS Internet Edition is a free Windows software package that sends live video and sound from your computer directly to one remote receiver. No third-party streaming service is needed.</p>
-      <div class="hero-cta">
-        <a class="button primary" href="#downloads">Get the software</a>
-        <a class="button secondary" href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Installation manual</a>
-      </div>
+      <h1 id="hero-title">Your own Internet broadcasting station.</h1>
+      <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. No third-party streaming service is needed.</p>
       <figure>
         <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of a broadcaster laptop with a fiber router sending the same canyon video over the Internet to a laptop connected to a satellite terminal.">
         <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote receiver PC</strong><span>Starlink or another Internet provider</span></div></figcaption>
       </figure>
+      <div class="hero-cta">
+        <a class="button primary" href="#downloads">Get the software</a>
+        <a class="button secondary" href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Installation manual</a>
+      </div>
       <div class="feature-strip">
         <div><strong>Direct PC-to-PC</strong><p>The broadcaster hosts the media service. No external media relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
