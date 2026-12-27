@@ -26,6 +26,13 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 - [Tested source baseline and build provenance](docs/BASELINE.md)
 - [Dependencies and distribution notes](docs/DEPENDENCIES.md)
 
+## Experimental Windows x64 packages
+
+- [Broadcaster ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/18gEaUvzatNzgxF04wDcuvHpXU3DgihY2/view?usp=drivesdk)
+- [Receiver ZIP (original CI artifact; GitHub sign-in may be required)](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18005373318). The permanent Drive copy is pending.
+
+Extract each archive into its own new folder. Do not extract over a LAN or older Internet Edition installation. These are the field-tested engineering archives, not a declaration that burn-in is complete.
+
 ## Related project
 
 For broadcasting to multiple devices inside a local network, see [ScreenTransporter LAN Edition](https://jim-dc95811.github.io/The_ScreenTransporter/). The Internet Edition is a distinct project; it does not replace or modify the LAN release.
