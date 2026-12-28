@@ -6,7 +6,7 @@ ScreenTransporter HTTPS Internet Edition is a free experimental Windows software
 
 ## What makes the Internet Edition different?
 
-- A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering.
+- A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
 - 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
 - Automatic broadcaster certificate memory with no manual pairing code.
 - No cloud media relay, external streaming account, or remote desktop control.
@@ -15,7 +15,7 @@ HTTPS encrypts the transport. The current Direct edition does not authenticate i
 
 ## Field test: December 27, 2026
 
-A fiber-connected broadcaster successfully delivered a live presentation to a Starlink-connected receiver. Jim reported **perfect operation, amazing video quality and good audio/video synchronization**. The broadcaster screenshot showed 11 minutes 22 seconds on air, 141.6 MB published and one viewer. A separate 20.35-second capture corroborated sustained bidirectional TCP activity.
+A fiber-connected broadcaster successfully delivered a live presentation to a Starlink-connected receiver. These were two independent Internet providers available at the same test location; satellite service is not required. The direct design also applies between ordinary land-based ISPs with suitable connectivity. Jim reported **perfect operation, amazing video quality and good audio/video synchronization**. The broadcaster screenshot showed 11 minutes 22 seconds on air, 141.6 MB published and one viewer. A separate 20.35-second capture corroborated sustained bidirectional TCP activity. At a later recorded check, the broadcaster showed **57 minutes 3 seconds on air, 837.6 MB published and one viewer**, and Jim reported continued perfect behavior.
 
 This is an experimental field-tested baseline; burn-in is ongoing. The observations are not a universal network-performance guarantee.
 
