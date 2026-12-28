@@ -30,8 +30,7 @@
     .section{padding-block:54px;border-top:1px solid var(--line)}.section h2{font-size:clamp(27px,3.5vw,38px);line-height:1.16;letter-spacing:-.022em;margin-bottom:16px}.section h3{font-size:19px;line-height:1.25;margin-bottom:10px}.section p{color:var(--text)}
     .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;background:var(--pale);border:1px solid #d2e9ef;border-radius:12px;padding:24px;margin-top:32px}
     .feature-strip strong{display:block;font-size:17px;margin-bottom:4px}.feature-strip p{font-size:15px;color:var(--text);margin:0}
-    .comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}.comparison article{border:1px solid var(--line);border-radius:10px;padding:21px}.comparison h3{font-size:18px;margin-bottom:8px}.comparison p{font-size:15px;margin-bottom:0}.comparison h3 a{text-decoration:none}.comparison h3 a:hover{text-decoration:underline}.section .comparison-limit{font-size:14px;color:var(--muted)}.docs .doc:last-child{grid-column:1/-1}
-    @media(max-width:900px){.comparison{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.comparison{grid-template-columns:1fr}}
+    .docs .doc:last-child{grid-column:1/-1}
     .network-diagram{margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.network-diagram img{display:block;width:100%;height:auto}.network-diagram figcaption{padding:18px 22px;background:var(--pale);font-size:15px;color:var(--text)}.network-diagram figcaption strong{color:var(--ink)}.network-diagram figcaption a{display:inline-block;margin-top:7px}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}.step{border:1px solid var(--line);padding:25px;border-radius:11px;min-height:170px}.step p{margin:0}
     .step .step-number{display:inline-flex;border-radius:50%;width:32px;height:32px;align-items:center;justify-content:center;background:var(--pale);color:var(--blue-deep);font-weight:750;margin-bottom:16px}
@@ -77,21 +76,11 @@
     <section id="different" class="section">
       <div class="wrap">
         <h2>What makes it different</h2>
-        <p>Most screen-sharing tools are built around remote control, conferencing, or a streaming platform. ScreenTransporter combines a desktop broadcaster and a dedicated, read-only receiver into one free system: synchronized live picture and sound over direct HTTPS, independent receiver buffering, no third-party connection service and no routine recording of the media on either PC.</p>
-        <div class="note" style="margin-bottom:24px">
+        <p>ScreenTransporter puts you in control of your own broadcast. Share a selected part of your desktop and its audio with one remote viewer, directly over HTTPS. The receiver is view-only, with its own playback buffer. There is no streaming account, third-party media relay or routine recording of the media on either computer.</p>
+        <div class="note">
           <h3>A direct-play experience</h3>
           <p style="margin-bottom:0">The LAN Edition coordinates playback across multiple viewers. The Internet Edition has only one receiver, which manages its own buffer and recovery without a shared presentation clock. During burn-in, Jim noticed that viewing felt like playing the original media directly rather than watching a screen capture. The stream still captures and encodes the desktop and preserves audio/video synchronization; this is an observed playback experience, not a measured performance comparison.</p>
         </div>
-        <div class="comparison">
-          <article><h3><a href="https://www.xldevelopment.net/xlscreenstreamer.php">XL Screen Streamer ↗</a></h3><p>Direct screen sharing with its own server and SSL support. Continuous synchronized desktop video and system audio were not verified in the documentation.</p></article>
-          <article><h3><a href="https://obsproject.com/kb/srt-protocol-streaming-guide">OBS + VLC ↗</a></h3><p>Can support direct SRT streaming with separate encoder and player setup. It is not the same integrated HTTPS viewing workflow.</p></article>
-          <article><h3><a href="https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide">Sunshine + Moonlight ↗</a></h3><p>Direct game and desktop streaming with a dedicated client, built around interactive control and pairing rather than a read-only broadcast.</p></article>
-          <article><h3><a href="https://www.nchsoftware.com/screen/">NCH ScreenStream ↗</a></h3><p>Direct screen sharing. The reviewed literature did not establish the same modern video, system audio and HTTPS combination.</p></article>
-          <article><h3><a href="https://mediamtx.org/docs/kickoff/introduction">OBS + MediaMTX ↗</a></h3><p>A flexible self-hosted alternative, including configurations on one PC. Requires separate encoder and media-server components to be configured.</p></article>
-          <article><h3><a href="https://koaris.com/screen-stream">Koaris Screen Stream ↗</a></h3><p>Uses WebRTC for screen streaming, with external signaling rather than the Internet Edition's direct HTTPS receiver workflow.</p></article>
-        </div>
-        <p class="comparison-limit">Based on published documentation reviewed December 27, 2026, not a hands-on benchmark. No verified turnkey match for the entire combination was found in this review; this is not a claim of a worldwide first. The full comparison also covers Lumen, Spectari and screencat.</p>
-        <a class="button secondary" href="https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk">Read the full comparison (PDF)</a>
       </div>
     </section>
     <section id="how" class="section">
