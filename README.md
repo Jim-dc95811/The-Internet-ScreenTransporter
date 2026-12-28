@@ -2,10 +2,11 @@
 
 Play a video on your computer while someone else watches it over the Internet, directly from PC to PC using HTTPS, without a separate streaming server service.
 
-ScreenTransporter HTTPS Internet Edition is a free experimental Windows software package that turns a computer into its own Internet broadcasting station. The originating PC captures a selected desktop region and audio; one dedicated receiver plays the presentation over a direct HTTPS connection.
+ScreenTransporter HTTPS Internet Edition is a free Windows software package that turns a computer into its own Internet broadcasting station. The originating PC captures a selected desktop region and audio; one dedicated receiver plays the presentation over a direct HTTPS connection.
 
 ## What makes the Internet Edition different?
 
+- Selectable broadcaster TCP listening and advertised ports in the private-use range (49152–65535); default listener 64444. The receiver accepts the complete HTTPS endpoint without changes.
 - A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
 - No LAN group playback clock: the one Internet receiver controls its buffer and playback timeline independently. During burn-in, Jim reported viewing that felt like direct media playback rather than screen capture; the original capture/encode pipeline and intra-stream audio/video synchronization remain. This is an operator observation, not a measured performance comparison.
 - 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
@@ -21,15 +22,15 @@ The broadcaster PC encrypts its outgoing media with HTTPS/TLS. The receiver PC d
 
 A fiber-connected broadcaster successfully delivered a live presentation to a Starlink-connected receiver. These were two independent Internet providers available at the same test location; satellite service is not required. The direct design also applies between ordinary land-based ISPs with suitable connectivity. Jim reported **perfect operation, amazing video quality and good audio/video synchronization**. The broadcaster screenshot showed 11 minutes 22 seconds on air, 141.6 MB published and one viewer. A separate 20.35-second capture corroborated sustained bidirectional TCP activity. At a later recorded check, the broadcaster showed **57 minutes 3 seconds on air, 837.6 MB published and one viewer**, and Jim reported continued perfect behavior.
 
-This is an experimental field-tested baseline; burn-in is ongoing. The observations are not a universal network-performance guarantee.
+Following the successful fixed-port test, Jim reported continued perfect behavior with the selectable-port build. The exact ST-Port.zip he tested was approved for public release on December 27, 2026. The observations are not a universal network-performance guarantee.
 
 ## Documentation
 
 - [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/)
 
-- [User Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
-- [Installation Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
-- [Theory of Operation (PDF, Rev 0.6)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [User Manual (PDF, Rev 1.3)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
+- [Installation Manual (PDF, Rev 1.2)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
+- [Theory of Operation (PDF, Rev 0.8)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
@@ -38,14 +39,14 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 - [Tested source baseline and build provenance](docs/BASELINE.md)
 - [Dependencies and distribution notes](docs/DEPENDENCIES.md)
 
-## Experimental Windows x64 packages
+## Current Windows x64 packages — selectable-port release
 
-- [Broadcaster ZIP (FFmpeg included; current package, 161.2 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
+- [ST-Port.zip (selectable-port broadcaster; FFmpeg included, 163.9 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
 - [Receiver ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
 
-**Both packages are self-contained. No separate Python installation is required on either PC.** Each Start batch file launches Python directly from its own extracted `system` folder. The broadcaster includes the encoder tools; the receiver includes the dedicated media player. Extract each complete ZIP into its own new folder and double-click its Start batch file. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is a repack of the tested application files, with the original pinned FFmpeg and FFprobe binaries already present. No first-launch encoder download is needed for this ZIP. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster ZIP has a different archive checksum. Burn-in is ongoing.
+**Both packages are self-contained. No separate Python installation is required on either PC.** Each Start batch file launches Python directly from its own extracted `system` folder. The broadcaster includes the encoder tools; the receiver includes the dedicated media player. Extract each complete ZIP into its own new folder and double-click its Start batch file. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is the byte-identical ST-Port.zip field-tested by Jim, with FFmpeg and FFprobe included. Extract into a new ST-Port folder and run Start.bat. No first-launch encoder download is needed. The earlier experiment label remains inside the unchanged archive. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster contains the released application source in its system folder.
 
-Current broadcaster SHA-256: `da96cbd4c6bc0764752b3f2b9db0e50294e76375b327436734af28a4e0620d27`.
+Current broadcaster SHA-256: `ce0974bd5b58f408a7808439148aac4c2b3e821f89f85e0f84b2a5e22341cf73`.
 
 The bundled dependency notices remain in their respective packages; see [Dependencies and distribution notes](docs/DEPENDENCIES.md).
 
