@@ -31,7 +31,68 @@
     .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;background:var(--pale);border:1px solid #d2e9ef;border-radius:12px;padding:24px;margin-top:32px}
     .feature-strip strong{display:block;font-size:17px;margin-bottom:4px}.feature-strip p{font-size:15px;color:var(--text);margin:0}
     .docs .doc:last-child{grid-column:1/-1}
-    .network-diagram{margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.network-diagram img{display:block;width:100%;height:auto}.network-diagram figcaption{padding:18px 22px;background:var(--pale);font-size:15px;color:var(--text)}.network-diagram figcaption strong{color:var(--ink)}.network-diagram figcaption a{display:inline-block;margin-top:7px}
+    /* Direct connection topology — HTML text stays sharp and accessible at any size. */
+    .network-diagram{margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+    .network-diagram figcaption{padding:17px 24px;background:var(--pale);font-size:15px;color:var(--text);border-top:1px solid var(--line)}
+    .network-diagram figcaption strong{color:var(--ink)}
+    .topology{padding:28px 26px 22px;background:linear-gradient(180deg,#f5fafb 0%,#fff 85%);font-size:14px;line-height:1.4}
+    .topology-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"client-title internet-title host-title" "client-router transport host-router" "client-lan . host-lan" "client-pc . host-pc";column-gap:18px;align-items:stretch}
+    .topology-heading{text-align:center;margin:0 0 11px;font-size:16px;font-weight:760;color:var(--ink)}
+    .topology-heading span{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+    .client-title{grid-area:client-title}.host-title{grid-area:host-title}.internet-title{grid-area:internet-title;color:var(--blue-deep)}
+    .client-router{grid-area:client-router}.host-router{grid-area:host-router}
+    .topology-node{border:1px solid #b6cdd4;border-radius:12px;background:white;padding:15px 14px;text-align:center;min-width:0;box-shadow:0 2px 9px #123a4a08}
+    .topology-node strong{display:block;font-size:16px;line-height:1.24;color:var(--ink);margin:5px 0}
+    .topology-node small{display:block;font-size:13px;color:var(--muted);line-height:1.36}
+    .topology-router{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}
+    .router-icon{display:block;position:relative;width:76px;height:21px;border:2px solid #426772;border-radius:5px;background:#dcecf0;margin:12px auto 4px}
+    .router-icon:before,.router-icon:after{content:"";position:absolute;bottom:100%;width:3px;height:13px;border-radius:3px;background:#426772}
+    .router-icon:before{left:8px;transform:rotate(-9deg);transform-origin:bottom}.router-icon:after{right:8px;transform:rotate(9deg);transform-origin:bottom}
+    .router-leds{position:absolute;left:9px;top:7px;width:4px;height:4px;border-radius:50%;background:#007d87;box-shadow:10px 0 #007d87,20px 0 #007d87}
+    .router-label{color:var(--text);font-size:13px;margin:0}
+    .router-rule{width:100%;padding:8px 5px 0;border-top:1px solid #d9e6e9;margin-top:auto;text-align:center}
+    .router-rule b{font-size:13px;color:#21546b;display:block}
+    .host-router{border-color:#6ca5b2}
+    .host-router .router-rule b{color:#00576d}
+    .topology-ip{font-size:15px;font-weight:750;color:var(--blue-deep);margin:1px 0}
+    .topology-transport{grid-area:transport;display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0;text-align:center;padding:6px 0}
+    .topology-path{font-weight:750;font-size:14px;color:#3f6074;line-height:1.3}
+    .topology-path small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
+    .topology-arrow{height:3px;background:#67889e;position:relative;display:block;margin:8px 1px 2px}
+    .topology-arrow:after{content:"";position:absolute;width:10px;height:10px;border-top:3px solid currentColor;border-right:3px solid currentColor;top:50%}
+    .request .topology-arrow{color:#67889e}.request .topology-arrow:after{right:0;transform:translateY(-50%) rotate(45deg)}
+    .media .topology-arrow{height:5px;background:#007d81;color:#007d81}.media .topology-arrow:after{left:0;transform:translateY(-50%) rotate(-135deg);border-width:4px}
+    .media{color:#00666b}.topology-tls{font-size:12px;font-weight:650;color:var(--muted)}
+    .topology-lan{display:flex;align-items:center;justify-content:center;position:relative;min-height:46px;color:var(--muted);font-size:12px;font-weight:600}
+    .topology-lan:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #8da8b3}
+    .topology-lan span{position:relative;background:#f8fcfd;padding:2px 7px;border-radius:4px;border:1px solid #e1ecef}
+    .client-lan{grid-area:client-lan}.host-lan{grid-area:host-lan}
+    .client-pc{grid-area:client-pc}.host-pc{grid-area:host-pc}
+    .topology-pc{padding:15px 12px 14px}
+    .laptop-icon{position:relative;display:block;width:94px;height:59px;margin:0 auto 14px;background:#173b4e;border:3px solid #173b4e;border-radius:6px 6px 2px 2px}
+    .laptop-icon:before{content:"";position:absolute;inset:2px;border-radius:2px;background:linear-gradient(150deg,#d8f2f6 0 42%,#78b7c7 42% 64%,#316b85 64% 100%)}
+    .laptop-icon:after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:7px;background:#9bb4bf;border:1px solid #64828e;border-radius:1px 1px 8px 8px}
+    .capture-mark{position:absolute;inset:7px;border:1.5px solid #b23534;border-radius:2px}
+    .endpoint-action{display:inline-block;border:1px solid #b8d8db;background:#eaf6f7;color:#005e65;font-weight:750;font-size:13px;border-radius:5px;padding:5px 9px;margin:9px 0 0}
+    .topology-address{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:23px;padding:14px 16px;border-radius:9px;border:1px solid #cee2e7;background:#ecf7fa}
+    .topology-address b{display:block;font-size:14px;color:var(--ink)}
+    .topology-address small{display:block;font-size:12px;color:var(--muted)}
+    .topology-address code{font:650 clamp(14px,1.8vw,18px)/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#00576d;overflow-wrap:anywhere}
+    .topology-note{margin:10px 0 0!important;color:var(--muted)!important;font-size:12px;text-align:center}
+    @media(max-width:815px){
+      .topology{padding:20px 14px 16px}
+      .topology-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"client-title" "client-pc" "client-lan" "client-router" "internet-title" "transport" "host-title" "host-router" "host-lan" "host-pc";gap:0}
+      .topology-heading{margin:0 0 10px}.host-title{margin:5px 0 10px}.internet-title{margin:19px 0 7px}
+      .topology-node{padding:12px 14px}.topology-router{padding-bottom:14px}.router-rule{margin-top:5px}
+      .topology-transport{padding:0 9px 15px;gap:12px}
+      .topology-path{display:grid;grid-template-columns:1fr 24px;align-items:center;gap:5px;text-align:left;padding:6px 12px;border:1px solid #d5e5e8;border-radius:7px;background:white}
+      .topology-path small{margin-top:2px}
+      .topology-arrow{width:3px;height:26px;grid-column:2;grid-row:1/3;margin:auto}
+      .media .topology-arrow{width:4px;height:26px}
+      .request .topology-arrow:after{top:auto;bottom:0;right:50%;transform:translateX(50%) rotate(135deg)}
+      .media .topology-arrow:after{top:0;left:50%;transform:translateX(-50%) rotate(-45deg)}
+      .topology-address{gap:6px;margin-top:15px}.network-diagram figcaption{padding:14px 16px}
+    }
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}.step{border:1px solid var(--line);padding:25px;border-radius:11px;min-height:170px}.step p{margin:0}
     .step .step-number{display:inline-flex;border-radius:50%;width:32px;height:32px;align-items:center;justify-content:center;background:var(--pale);color:var(--blue-deep);font-weight:750;margin-bottom:16px}
     .test{background:#113140;color:white;border:0}.test .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.test h2{color:white}.test p{color:#d4e8ee}.test blockquote{margin:0;font-size:clamp(23px,3vw,33px);font-weight:650;line-height:1.35;letter-spacing:-.02em}.test cite{display:block;font-size:14px;color:#b5dbe4;margin-top:14px;font-style:normal}
@@ -91,9 +152,62 @@
       <div class="wrap">
         <h2>How it works</h2>
         <p>Your computer is the broadcasting station. The viewer’s computer connects directly to it using the supplied HTTPS address. No streaming account, signaling service or external media relay is needed.</p>
-        <figure class="network-diagram">
-          <a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener"><img src="site-assets/direct-internet-network.webp" width="2048" height="977" loading="lazy" alt="Jim's network diagram: client PC and host PC sit behind their own edge routers and Internet firewalls. The client initiates the connection through the public Internet to the host's intended viewing service. Only the host has a port forward."></a>
-          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The receiver (left) connects to the broadcaster (right) through their respective routers. Only the host needs an owner-managed incoming service. The picture and sound travel from host to receiver through encrypted HTTPS; the routers and Internet providers carry the data without a separate streaming server.<br><a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener">View the full-size diagram ↗</a></figcaption>
+        <figure class="network-diagram" aria-label="Direct HTTPS network diagram">
+          <div class="topology">
+            <div class="topology-grid">
+              <div class="topology-heading client-title">Client / receiver<span>Viewer’s network</span></div>
+              <div class="topology-heading internet-title">Public Internet<span>No separate streaming server</span></div>
+              <div class="topology-heading host-title">Host / broadcaster<span>Presenter’s network</span></div>
+              <div class="topology-node topology-router client-router">
+                <span class="router-icon" aria-hidden="true"><span class="router-leds"></span></span>
+                <strong>Client edge router</strong>
+                <small>WAN &bull; NAT / firewall</small>
+                <p class="router-label">Outgoing HTTPS connection</p>
+                <div class="router-rule"><b>No port forward required</b></div>
+              </div>
+              <div class="topology-transport">
+                <div class="topology-path request">
+                  Receiver requests HTTPS
+                  <span class="topology-arrow" aria-hidden="true"></span>
+                  <small>Client &rarr; host</small>
+                </div>
+                <div class="topology-path media">
+                  Encrypted video + audio
+                  <span class="topology-arrow" aria-hidden="true"></span>
+                  <small>Host &rarr; client &bull; HTTPS / TLS</small>
+                </div>
+                <span class="topology-tls">One direct HTTPS connection</span>
+              </div>
+              <div class="topology-node topology-router host-router">
+                <span class="router-icon" aria-hidden="true"><span class="router-leds"></span></span>
+                <strong>Host edge router</strong>
+                <small>WAN &bull; NAT / firewall</small>
+                <div class="topology-ip">Public IPv4 address</div>
+                <small>Dynamic or static</small>
+                <div class="router-rule"><b>TCP port forward</b><small>Public port &rarr; private LAN IP and listener</small></div>
+              </div>
+              <div class="topology-lan client-lan"><span>LAN / Wi-Fi</span></div>
+              <div class="topology-lan host-lan"><span>LAN / Wi-Fi</span></div>
+              <div class="topology-node topology-pc client-pc">
+                <span class="laptop-icon" aria-hidden="true"></span>
+                <strong>Receiver PC</strong>
+                <small>ScreenTransporter receiver<br>Local network address</small>
+                <span class="endpoint-action">Decrypts &amp; plays</span>
+              </div>
+              <div class="topology-node topology-pc host-pc">
+                <span class="laptop-icon" aria-hidden="true"><span class="capture-mark"></span></span>
+                <strong>Broadcaster PC</strong>
+                <small>ScreenTransporter broadcaster<br>Private LAN address &bull; listening port</small>
+                <span class="endpoint-action">Captures &amp; encrypts</span>
+              </div>
+            </div>
+            <div class="topology-address">
+              <div><b>Example HTTPS address shared with the receiver</b><small>Public IPv4 address + selected external TCP port</small></div>
+              <code>https://203.0.113.10:64444/</code>
+            </div>
+            <p class="topology-note">Illustrative address only. A reachable public IP is required, but it does not need to be static.</p>
+          </div>
+          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The client initiates the connection. The host router forwards only the intended TCP service to the broadcaster, which encrypts the media; the receiver decrypts the media on its own PC. The routers and Internet providers carry the encrypted traffic without an external media relay.</figcaption>
         </figure>
         <div class="steps">
           <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract ST-Port.zip into a new folder, launch Start.bat, choose the broadcaster port, then select a screen region and audio source.</p></article>
