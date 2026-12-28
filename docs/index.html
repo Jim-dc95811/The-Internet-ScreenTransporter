@@ -30,6 +30,7 @@
     .section{padding-block:54px;border-top:1px solid var(--line)}.section h2{font-size:clamp(27px,3.5vw,38px);line-height:1.16;letter-spacing:-.022em;margin-bottom:16px}.section h3{font-size:19px;line-height:1.25;margin-bottom:10px}.section p{color:var(--text)}
     .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;background:var(--pale);border:1px solid #d2e9ef;border-radius:12px;padding:24px;margin-top:32px}
     .feature-strip strong{display:block;font-size:17px;margin-bottom:4px}.feature-strip p{font-size:15px;color:var(--text);margin:0}
+    .network-diagram{margin:24px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.network-diagram img{display:block;width:100%;height:auto}.network-diagram figcaption{padding:18px 22px;background:var(--pale);font-size:15px;color:var(--text)}.network-diagram figcaption strong{color:var(--ink)}.network-diagram figcaption a{display:inline-block;margin-top:7px}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}.step{border:1px solid var(--line);padding:25px;border-radius:11px;min-height:170px}.step p{margin:0}
     .step .step-number{display:inline-flex;border-radius:50%;width:32px;height:32px;align-items:center;justify-content:center;background:var(--pale);color:var(--blue-deep);font-weight:750;margin-bottom:16px}
     .test{background:#113140;color:white;border:0}.test .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.test h2{color:white}.test p{color:#d4e8ee}.test blockquote{margin:0;font-size:clamp(23px,3vw,33px);font-weight:650;line-height:1.35;letter-spacing:-.02em}.test cite{display:block;font-size:14px;color:#b5dbe4;margin-top:14px;font-style:normal}
@@ -74,6 +75,10 @@
       <div class="wrap">
         <h2>How it works</h2>
         <p>Think of it as a small television station on your computer. You select the picture and sound the broadcaster will send; the remote viewer connects to the station.</p>
+        <figure class="network-diagram">
+          <a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener"><img src="site-assets/direct-internet-network.webp" width="2048" height="977" loading="lazy" alt="Jim's network diagram: client PC and host PC sit behind their own edge routers and Internet firewalls. The client initiates the connection through the public Internet to the host's intended viewing service. Only the host has a port forward."></a>
+          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The client (left) initiates HTTPS; no incoming port forward is needed there. The host (right) makes its intended viewing service reachable. The arrows represent two-way network traffic, while the picture and sound travel from host to client. The two clouds are the same public Internet, regardless of ISP.<br><a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener">View the full-size diagram ↗</a></figcaption>
+        </figure>
         <div class="steps">
           <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract the broadcaster folder, launch it, select a screen region and audio source.</p></article>
           <article class="step"><span class="step-number">2</span><h3>Connect across the Internet</h3><p>Use your own Internet-facing router and a reachable address for the broadcaster. The software displays the HTTPS endpoint.</p></article>
@@ -104,7 +109,7 @@
         <h2>Documentation</h2>
         <div class="docs">
           <article class="doc"><h3>Installation Manual</h3><p>Both ZIP packages, first-time setup, receiver connection, playback controls and troubleshooting.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Theory of Operation</h3><p>Direct HTTPS transport, media buffering, audio/video synchronization and the initial two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture diagram, direct HTTPS transport, media buffering, audio/video synchronization and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Source and build history</h3><p>Original tested source, build provenance, checksums and third-party notices.</p><a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter">View GitHub repository&nbsp; ↗</a></article>
           <article class="doc"><h3>All project files</h3><p>The separate Internet Edition Google Drive folder with both software packages and literature.</p><a href="https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT">Open Google Drive&nbsp; ↗</a></article>
         </div>
