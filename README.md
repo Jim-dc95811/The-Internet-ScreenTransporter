@@ -27,7 +27,7 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 
 - [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/)
 
-- [User Manual (PDF)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
+- [User Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
 - [Installation Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
 - [Theory of Operation (PDF, Rev 0.5)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
@@ -43,7 +43,7 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 - [Broadcaster ZIP (FFmpeg included; current package, 161.2 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
 - [Receiver ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
 
-Extract each archive into its own new folder. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is a repack of the tested application files, with the original pinned FFmpeg and FFprobe binaries already present. No first-launch encoder download is needed for this ZIP. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster ZIP has a different archive checksum. Burn-in is ongoing.
+**Both packages are self-contained. No separate Python installation is required on either PC.** Each Start batch file launches Python directly from its own extracted `system` folder. The broadcaster includes the encoder tools; the receiver includes the dedicated media player. Extract each complete ZIP into its own new folder and double-click its Start batch file. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is a repack of the tested application files, with the original pinned FFmpeg and FFprobe binaries already present. No first-launch encoder download is needed for this ZIP. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster ZIP has a different archive checksum. Burn-in is ongoing.
 
 Current broadcaster SHA-256: `da96cbd4c6bc0764752b3f2b9db0e50294e76375b327436734af28a4e0620d27`.
 

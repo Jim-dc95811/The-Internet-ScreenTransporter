@@ -59,6 +59,7 @@
     <section class="wrap hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
       <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. Send the viewer your HTTPS address; they enter it in the dedicated receiver and watch. Your PC serves the presentation itself, without a third-party media relay, signaling service or streaming account. Any suitable Internet provider can carry the connection.</p>
+      <p><strong>Self-contained Windows packages. No separate Python installation required.</strong> Download, unzip and run.</p>
       <figure>
         <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
         <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote receiver PC</strong><span>Any suitable Internet connection</span></div></figcaption>
@@ -118,10 +119,10 @@
     <section id="downloads" class="section">
       <div class="wrap">
         <h2>Download the Internet Edition</h2>
-        <p>Free experimental Windows x64 packages. The current broadcaster is a repack of the tested Direct Edition with its pinned encoder tools included; the receiver remains the original tested package. Download both packages and extract each into its own new folder.</p>
+        <p><strong>Both ZIP packages are self-contained. No separate Python installation is required on either PC.</strong> Each includes its own Python runtime and the components needed for its role. Download the matching ZIP for each computer, extract its complete contents into a new folder, and double-click its Start batch file.</p>
         <div class="downloads">
-          <article class="download"><h3>Broadcaster</h3><div class="file-meta">ZIP · 161.2 MB · Windows x64</div><p>Run on the computer supplying the picture and sound. Python, FFmpeg and FFprobe are included. No first-launch encoder download is needed for this ZIP.</p><a class="button primary" href="https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk">Download broadcaster</a></article>
-          <article class="download"><h3>Receiver</h3><div class="file-meta">ZIP · 270.3 MB · Windows x64</div><p>Run on the remote computer. Its dedicated player and Python runtime are included. Enter the HTTPS address and select your buffer (20 seconds recommended for Internet viewing); no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
+          <article class="download"><h3>Broadcaster</h3><div class="file-meta">ZIP · 161.2 MB · Windows x64</div><p>Run on the computer supplying the picture and sound. Its own Python runtime, FFmpeg and FFprobe are included. No separate Python installation or first-launch encoder download is needed.</p><a class="button primary" href="https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk">Download broadcaster</a></article>
+          <article class="download"><h3>Receiver</h3><div class="file-meta">ZIP · 270.3 MB · Windows x64</div><p>Run on the remote computer. Its own Python runtime and dedicated media player are included. No separate Python installation or browser installation is needed. Enter the HTTPS address and select your buffer (20 seconds recommended); no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
         </div>
         <p class="note"><strong>Before connecting:</strong> The broadcaster needs a reachable public IPv4 endpoint and an owner-managed router/firewall configuration for the intended service. Do not extract over an existing ScreenTransporter folder. Follow the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">installation manual</a>.</p>
       </div>
@@ -146,6 +147,7 @@
       <div class="wrap">
         <h2>Common questions</h2>
         <div class="faq">
+          <details><summary>Do I need to install Python or other software?</summary><p>No separate Python installation is needed. Both ZIP packages contain their own Python runtime and required application components. The current broadcaster includes FFmpeg and FFprobe, and the receiver includes its own media player. Extract each complete ZIP to its own folder and run its Start batch file on a compatible Windows x64 PC.</p></details>
           <details><summary>Does it require a cloud server?</summary><p>No separate media server or cloud relay is required. Your broadcasting PC is the server. Normal Internet service is still required, and the broadcaster must be reachable from the receiver.</p></details>
           <details><summary>Can I use ordinary land-based Internet?</summary><p>Yes. Fiber, cable and other suitable Internet connections can be used at either end. Starlink was simply a convenient second ISP for the field test. A reachable broadcaster and sufficient bandwidth are what matter.</p></details>
           <details><summary>Which buffer should I select?</summary><p>Start with 20 seconds for the most headroom against variations in delivery. A 5- or 10-second buffer is available when less playback delay is preferred and the connection can sustain it. Buffering does not compensate for a persistently insufficient connection.</p></details>
