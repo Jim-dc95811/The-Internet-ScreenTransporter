@@ -2,22 +2,23 @@
 
 Play a video on your computer while someone else watches it over the Internet, directly from PC to PC using HTTPS, without a separate streaming server service.
 
-ScreenTransporter HTTPS Internet Edition is a free Windows software package that turns a computer into its own Internet broadcasting station. The originating PC captures a selected desktop region and audio; one dedicated receiver plays the presentation over a direct HTTPS connection.
+ScreenTransporter HTTPS Internet Edition is a free Windows software package that turns a computer into its own Internet broadcasting station. The originating PC captures a selected desktop region and audio; one viewer plays the presentation over a direct HTTPS connection, using the dedicated receiver or Microsoft Edge.
 
 ## What makes the Internet Edition different?
 
 - Selectable broadcaster TCP listening and advertised ports in the private-use range (49152–65535); default listener 64444. The receiver accepts the complete HTTPS endpoint without changes.
 - No static public IP required. A dynamically assigned, reachable public IPv4 address works; if it changes, update the broadcaster's advertised address, share the new HTTPS endpoint and reconnect. Carrier-grade NAT or upstream restrictions may prevent incoming connections.
-- A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
+- One viewer at a time; the dedicated Internet receiver has independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
 - No LAN group playback clock: the one Internet receiver controls its buffer and playback timeline independently. During burn-in, Jim reported viewing that felt like direct media playback rather than screen capture; the original capture/encode pipeline and intra-stream audio/video synchronization remain. This is an operator observation, not a measured performance comparison.
 - 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
-- Automatic broadcaster certificate memory with no manual pairing code.
+- Automatic broadcaster certificate memory in the dedicated receiver with no manual pairing code.
+- V3 adds **Export Public Certificate** (.cer) and supports viewing in Microsoft Edge after certificate import. Chrome certificate import was demonstrated; Chrome and Firefox playback remain unconfirmed.
 - No third-party media relay, external signaling service, streaming account, or remote desktop control.
-- No routine recording of the media stream on either endpoint.
+- No routine recording of the media stream by ScreenTransporter; browsers maintain their own cache and history.
 
 The [comparison and differentiation PDF](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk) compares nine alternatives, including XL Screen Streamer, OBS + VLC, Sunshine + Moonlight, NCH ScreenStream, OBS + MediaMTX and WebRTC-based tools. Direct streaming is an established capability, but no verified turnkey match for the whole ScreenTransporter workflow was found in the documentation review. This is not a worldwide-first claim or a hands-on benchmark.
 
-The broadcaster PC encrypts its outgoing media with HTTPS/TLS. The receiver PC decrypts it locally before buffering and playback. There is no third-party media relay or intermediary TLS termination; ordinary routers and Internet providers carry encrypted traffic. Network addresses and traffic volumes may still be visible. The current Direct edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
+The broadcaster PC encrypts its outgoing media with HTTPS/TLS. The viewing PC decrypts it locally before playback. There is no third-party media relay or intermediary TLS termination; ordinary routers and Internet providers carry encrypted traffic. Network addresses and traffic volumes may still be visible. The Internet Edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
 
 ## Field test: December 27, 2026
 
@@ -25,29 +26,34 @@ A fiber-connected broadcaster successfully delivered a live presentation to a St
 
 Following the successful fixed-port test, Jim reported continued perfect behavior with the selectable-port build. The later selectable-port checkpoint showed 53 minutes 38 seconds on air, 783.0 MB published and one viewer. The exact ST-Port.zip he tested was approved for public release on December 27, 2026. The observations are not a universal network-performance guarantee.
 
+## V3 release — December 28, 2026
+
+Jim confirmed that V3's public certificate export worked and Microsoft Edge played the stream successfully. The Chrome screenshot demonstrates successful certificate import, not yet confirmed playback. V3 retains selectable ports and one-viewer operation. Its public certificate is shareable; its private key stays on the broadcaster. A change of port alone does not require a different certificate if the IP and certificate remain the same. The dedicated receiver ZIP is unchanged and remains recommended for its independent adjustable buffer.
+
 ## Documentation
 
 - [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/)
 
-- [User Manual (PDF, Rev 1.5)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
-- [Installation Manual (PDF, Rev 1.4)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
-- [Theory of Operation (PDF, Rev 1.0)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
-- [Technical Reference (PDF, Rev 1.3)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
+- [User Manual (PDF, V3 update)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
+- [Installation Manual (PDF, V3 update)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
+- [Theory of Operation (PDF, V3 update)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Technical Reference (PDF, V3 update)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
-- [Comparison and Differentiation (PDF, Rev 1.2)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
+- [Comparison and Differentiation (PDF, V3 update)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
+- [Illustrated Edge and Chrome Certificate Guide (PDF)](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk)
 - [Internet Edition Google Drive](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
 - [Tested source baseline and build provenance](docs/BASELINE.md)
 - [Dependencies and distribution notes](docs/DEPENDENCIES.md)
 
-## Current Windows x64 packages — selectable-port release
+## Current Windows x64 packages — V3 release
 
-- [ST-Port.zip (selectable-port broadcaster; FFmpeg included, 163.9 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
+- [ST-PortV3.zip (selectable ports and public certificate export; FFmpeg included, 161.2 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
 - [Receiver ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
 
-**Both packages are self-contained. No separate Python installation is required on either PC.** Each Start batch file launches Python directly from its own extracted `system` folder. The broadcaster includes the encoder tools; the receiver includes the dedicated media player. Extract each complete ZIP into its own new folder and double-click its Start batch file. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is the byte-identical ST-Port.zip field-tested by Jim, with FFmpeg and FFprobe included. Extract into a new ST-Port folder and run Start.bat. No first-launch encoder download is needed. The earlier experiment label remains inside the unchanged archive. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster contains the released application source in its system folder.
+**Both packages are self-contained. No separate Python installation is required on either PC.** Each Start batch file launches Python directly from its own extracted `system` folder. The broadcaster includes the encoder tools; the receiver includes the dedicated media player. Extract each complete ZIP into its own new folder and double-click its Start batch file. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is the byte-identical ST-PortV3.zip field-tested by Jim, with FFmpeg and FFprobe included. Extract into a new ST-PortV3 folder and run Start.bat. No first-launch encoder download is needed. The earlier experiment label remains inside the unchanged archive. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster contains the released application source in its system folder.
 
-Current broadcaster SHA-256: `ce0974bd5b58f408a7808439148aac4c2b3e821f89f85e0f84b2a5e22341cf73`.
+Current broadcaster SHA-256: `2d37162e622cbfd767dc097af4d48fec466059b72bcdb9d2b1757bae5515a675`.
 
 Current receiver SHA-256: `3d7482fc084d91b5b44ab5d5053c4be358cc0ddf9f2847f6f14268d63832d82f`.
 
