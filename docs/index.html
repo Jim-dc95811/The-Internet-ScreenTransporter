@@ -58,7 +58,7 @@
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
-      <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. Send the viewer your HTTPS address; they enter it in the dedicated receiver and watch. Your PC serves the presentation itself, without a third-party media relay, signaling service or streaming account. Any suitable Internet provider can carry the connection.</p>
+      <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. Send the viewer your HTTPS address; they enter it in the dedicated receiver and watch. The broadcaster encrypts the picture and sound; the receiver decrypts it on its own PC. No third-party media relay, signaling service or streaming account is involved. Any suitable Internet provider can carry the connection.</p>
       <p><strong>Self-contained Windows packages. No separate Python installation required.</strong> Download, unzip and run.</p>
       <figure>
         <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
@@ -69,7 +69,7 @@
         <a class="button secondary" href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">User manual</a>
       </div>
       <div class="feature-strip">
-        <div><strong>Direct PC-to-PC</strong><p>The broadcaster hosts the media service. No external media relay.</p></div>
+        <div><strong>Direct, encrypted PC-to-PC</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
         <div><strong>5 / 10 / 20-second buffer</strong><p>Choose 5, 10 or 20 seconds. Start with 20 seconds for the most headroom against delivery variation.</p></div>
       </div>
@@ -100,7 +100,7 @@
         <p>Think of it as a small television station on your computer. You select the picture and sound the broadcaster will send; the remote viewer connects to the station.</p>
         <figure class="network-diagram">
           <a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener"><img src="site-assets/direct-internet-network.webp" width="2048" height="977" loading="lazy" alt="Jim's network diagram: client PC and host PC sit behind their own edge routers and Internet firewalls. The client initiates the connection through the public Internet to the host's intended viewing service. Only the host has a port forward."></a>
-          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The client (left) initiates HTTPS; no incoming port forward is needed there. The host (right) makes its intended viewing service reachable. The arrows represent two-way network traffic, while the picture and sound travel from host to client. The two clouds are the same public Internet, regardless of ISP.<br><a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener">View the full-size diagram ↗</a></figcaption>
+          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The client (left) initiates HTTPS; no incoming port forward is needed there. The host (right) makes its intended viewing service reachable. The arrows represent two-way network traffic, while the picture and sound travel from host to client. The two clouds are the same public Internet, regardless of ISP. The routers and Internet providers carry encrypted HTTPS traffic; encryption and decryption happen on the two PCs, not in an intermediary service.<br><a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener">View the full-size diagram ↗</a></figcaption>
         </figure>
         <div class="steps">
           <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract the broadcaster folder, launch it, select a screen region and audio source.</p></article>
@@ -133,7 +133,7 @@
         <div class="docs">
           <article class="doc"><h3>User Manual</h3><p>Everyday broadcaster and receiver operation, illustrated router settings, playback buffering and troubleshooting.</p><a href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Installation Manual</h3><p>Both ZIP packages, first-time setup, receiver connection, playback controls and troubleshooting.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, direct HTTPS transport, independent receiver buffering, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, endpoint encryption and decryption, direct HTTPS transport, independent receiver buffering, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Technical Reference</h3><p>Architecture, media pipeline, transport and engineering baseline.</p><a href="https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Applications and Use Cases</h3><p>Ideas for direct Internet broadcasting and remote viewing.</p><a href="https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
@@ -148,6 +148,7 @@
         <h2>Common questions</h2>
         <div class="faq">
           <details><summary>Do I need to install Python or other software?</summary><p>No separate Python installation is needed. Both ZIP packages contain their own Python runtime and required application components. The current broadcaster includes FFmpeg and FFprobe, and the receiver includes its own media player. Extract each complete ZIP to its own folder and run its Start batch file on a compatible Windows x64 PC.</p></details>
+          <details><summary>Where is the stream encrypted and decrypted?</summary><p>On the two PCs. The broadcaster encrypts its outgoing media using TLS; the dedicated receiver decrypts it locally before buffering and playback. There is no third-party media server or intermediary terminating the HTTPS connection. Network addresses and traffic volumes can still be visible; encryption does not authenticate individual viewers.</p></details>
           <details><summary>Does it require a cloud server?</summary><p>No separate media server or cloud relay is required. Your broadcasting PC is the server. Normal Internet service is still required, and the broadcaster must be reachable from the receiver.</p></details>
           <details><summary>Can I use ordinary land-based Internet?</summary><p>Yes. Fiber, cable and other suitable Internet connections can be used at either end. Starlink was simply a convenient second ISP for the field test. A reachable broadcaster and sufficient bandwidth are what matter.</p></details>
           <details><summary>Which buffer should I select?</summary><p>Start with 20 seconds for the most headroom against variations in delivery. A 5- or 10-second buffer is available when less playback delay is preferred and the connection can sustain it. Buffering does not compensate for a persistently insufficient connection.</p></details>

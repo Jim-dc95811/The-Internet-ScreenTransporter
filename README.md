@@ -15,7 +15,7 @@ ScreenTransporter HTTPS Internet Edition is a free experimental Windows software
 
 The [comparison and differentiation PDF](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk) compares nine alternatives, including XL Screen Streamer, OBS + VLC, Sunshine + Moonlight, NCH ScreenStream, OBS + MediaMTX and WebRTC-based tools. Direct streaming is an established capability, but no verified turnkey match for the whole ScreenTransporter workflow was found in the documentation review. This is not a worldwide-first claim or a hands-on benchmark.
 
-HTTPS encrypts the transport. The current Direct edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
+The broadcaster PC encrypts its outgoing media with HTTPS/TLS. The receiver PC decrypts it locally before buffering and playback. There is no third-party media relay or intermediary TLS termination; ordinary routers and Internet providers carry encrypted traffic. Network addresses and traffic volumes may still be visible. The current Direct edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
 
 ## Field test: December 27, 2026
 
@@ -29,7 +29,7 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 
 - [User Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
 - [Installation Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
-- [Theory of Operation (PDF, Rev 0.5)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Theory of Operation (PDF, Rev 0.6)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
