@@ -1,6 +1,6 @@
 # Tested Direct Edition source baseline
 
-This repository preserves the source of the experimental HTTPS Internet Direct Edition tested on December 27, 2026.
+This repository preserves the original HTTPS Internet Direct Edition source tested on December 27, 2026. The officially released selectable-port broadcaster is distributed as the exact ST-Port.zip field-tested by Jim; its packaged Python source is included.
 
 - Original repository: [The_ScreenTransporter](https://github.com/Jim-dc95811/The_ScreenTransporter)
 - Original source commit: [39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522](https://github.com/Jim-dc95811/The_ScreenTransporter/tree/39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522)
@@ -17,7 +17,11 @@ The workflow is retained with its original branch trigger and manual dispatch. N
 | ScreenTransporter-HTTPS-Internet-Direct-Broadcaster | [18006295327](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18006295327) | `5e1502e7237497b6ff7268f64c99b890a63afb37789ccc795c4b91ae24bc05e3` |
 | ScreenTransporter-HTTPS-Internet-Direct-Receiver | [18005373318](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18005373318) | `3d7482fc084d91b5b44ab5d5053c4be358cc0ddf9f2847f6f14268d63832d82f` |
 
-CI artifacts may expire and require a GitHub login. Verified, byte-identical copies of both original archives are retained in the Internet Edition Drive folder: [Broadcaster ZIP](https://drive.google.com/file/d/18gEaUvzatNzgxF04wDcuvHpXU3DgihY2/view?usp=drivesdk) and [Receiver ZIP](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk). Both SHA-256 values above match the Drive metadata. Do not extract either package over an existing installation.
+CI artifacts may expire and require a GitHub login. The original receiver archive remains the [public Receiver ZIP](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk). The original broadcaster archive is historical, superseded by the selectable-port release. Do not extract either package over an existing installation.
+
+## Current official release — December 27, 2026
+
+[ST-Port.zip, selectable-port broadcaster](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk): 163,881,188 bytes; SHA-256 `ce0974bd5b58f408a7808439148aac4c2b3e821f89f85e0f84b2a5e22341cf73`. This is the exact short-name archive Jim tested, not a fresh build. It includes the bundled encoder and its application source. The archived dashboard label still says experiment; the owner approved it as the official Internet Edition broadcaster after successful burn-in. The existing receiver and LAN Edition are unchanged. This repository's historical baseline and workflow do not rebuild the selectable-port ZIP as-is.
 
 ## Field-test evidence
 
