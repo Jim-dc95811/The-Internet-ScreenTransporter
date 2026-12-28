@@ -141,7 +141,7 @@
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
-      <p class="intro">ScreenTransporter is a free Windows software package that turns your computer into a live Internet broadcasting station for one remote viewer. Select what to show, send the viewer your HTTPS address, and they watch with the dedicated receiver or Microsoft Edge. Picture and sound are encrypted on your PC and decrypted on theirs, with no streaming service in between.</p>
+      <p class="intro">ScreenTransporter is a free Windows software package that turns your computer into a live Internet broadcasting station for one remote viewer. Select what to show, send the viewer your HTTPS address, and they watch with the dedicated receiver or Microsoft Edge (using the public certificate attached to their invitation). Picture and sound are encrypted on your PC and decrypted on theirs, with no streaming service in between.</p>
       <p><strong>Self-contained Windows packages. No separate Python installation required.</strong> Download, unzip and run.</p>
       <p class="connection-note">Works across suitable Internet connections, including fiber and cable. Neither satellite service nor a static public IP address is required.</p>
       <div class="hero-cta">
@@ -236,7 +236,7 @@
           <h3 id="viewing-flow-title">From broadcaster to viewer</h3>
           <div class="flow-shared">
             <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract ST-PortV3.zip into a new folder, launch Start.bat, choose the port, then select a screen region and audio source.</p></article>
-            <article class="step"><span class="step-number">2</span><h3>Share the HTTPS address</h3><p>Once the viewing service is reachable, copy the complete HTTPS address displayed on the broadcaster and send it to the viewer.</p></article>
+            <article class="step"><span class="step-number">2</span><h3>Send the viewing invitation</h3><p>Broadcaster: copy the complete HTTPS address and email it to the viewer. For browser viewing, use Export Public Certificate to attach the public .cer file as well.</p></article>
           </div>
           <div class="flow-choice"><span>3</span><h3>Choose one way to watch</h3></div>
           <div class="flow-fork" aria-hidden="true"><i></i><i></i></div>
@@ -246,8 +246,8 @@
               <p class="flow-subtitle">Our dedicated player · no manual certificate import</p>
               <ol>
                 <li>Download and extract the receiver ZIP, then launch its Start batch file.</li>
-                <li>Enter the host's complete HTTPS address and connect.</li>
-                <li>After confirming the intended broadcaster, select the recommended 20-second buffer and watch.</li>
+                <li>Copy the complete HTTPS address from your invitation, enter it in the receiver and connect.</li>
+                <li>Select the recommended 20-second buffer and watch.</li>
               </ol>
               <a href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download the receiver</a>
             </article>
@@ -255,11 +255,11 @@
               <h3>B. Your standard browser</h3>
               <p class="flow-subtitle">Microsoft Edge · no receiver installation</p>
               <ol>
-                <li><strong>Host:</strong> Click Export Public Certificate on V3 and send the .cer file to the viewer. Keep the private key on the host.</li>
-                <li><strong>Viewer:</strong> Confirm the public certificate is from the intended broadcaster, then import it into the browser using the illustrated guide.</li>
-                <li>Open the supplied HTTPS address in Edge and play the broadcast.</li>
+                <li>Open your email invitation containing the .cer attachment and HTTPS viewing link. Save the .cer file to Downloads.</li>
+                <li>Open Edge’s Certificate Manager. Under Trusted Certificates, click Import and select the .cer attachment you saved. The illustrated guide shows where to click.</li>
+                <li>Return to your email, copy the viewing link into a new Edge tab, and press Enter. Click Play if prompted.</li>
               </ol>
-              <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Certificate import guide (Edge and Chrome)</a>
+              <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Step-by-step certificate guide (Edge and Chrome)</a>
             </article>
           </div>
           <div class="flow-finish"><strong>4. Watch and listen.</strong> Either path connects directly to the same broadcaster. When finished, close the viewer; the host stops the broadcast.</div>
@@ -267,7 +267,7 @@
         <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
     </section>
-    <section id="browser" class="section"><div class="wrap"><h2>Browser viewing</h2><p>V3 exports a public HTTPS certificate for standard browser viewing. The dedicated receiver remains the recommended choice when you want its adjustable playback buffer. The two viewing paths above use the same direct, encrypted connection; the public certificate establishes trust in the host, not viewer authorization.</p><div class="note"><strong>Tested December 28, 2026:</strong> Jim confirmed successful certificate export and smooth video playback in Microsoft Edge. Chrome uses the same Chromium foundation and its certificate import was also demonstrated; full Chrome playback has not yet been confirmed.</div><p><a class="button secondary" href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Illustrated Edge and Chrome certificate guide</a></p></div></section>
+    <section id="browser" class="section"><div class="wrap"><h2>Browser viewing</h2><p>Received an email with a .cer attachment and an HTTPS viewing link? The illustrated guide walks you through the one-time certificate setup in your browser, with actual screenshots of the import and completed certificate entry. After setup, simply open the viewing link in that browser. The dedicated receiver remains the recommended choice when you want its adjustable playback buffer. The two viewing paths above use the same direct, encrypted connection; the public certificate establishes trust in the host, not viewer authorization.</p><div class="note"><strong>Tested December 28, 2026:</strong> Jim confirmed successful certificate export and smooth video playback in Microsoft Edge. Chrome uses the same Chromium foundation and its certificate import was also demonstrated; full Chrome playback has not yet been confirmed.</div><p><a class="button secondary" href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Illustrated Edge and Chrome certificate guide</a></p></div></section>
     <section class="section test" aria-labelledby="test-heading">
       <div class="wrap">
         <div><h2 id="test-heading">Tested across two Internet providers.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
@@ -293,7 +293,7 @@
         <div class="docs">
           <article class="doc"><h3>User Manual</h3><p>Everyday broadcaster and receiver operation, selectable ports, certificate export, browser viewing, illustrated router settings and troubleshooting.</p><a href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Installation Manual</h3><p>Both ZIP packages, first-time setup, receiver and browser connection, playback controls and troubleshooting.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Browser Certificate Guide</h3><p>Actual Edge and Chrome screenshots showing public certificate import and the completed certificate entry.</p><a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Browser Certificate Guide</h3><p>Reader-first instructions: save the .cer email attachment, import it, and open the viewing link. Actual Edge and Chrome screenshots show each step and the completed entry.</p><a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, endpoint encryption and decryption, direct HTTPS transport, independent receiver buffering, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Technical Reference</h3><p>Architecture, media pipeline, selectable ports, transport and engineering baseline.</p><a href="https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
@@ -314,7 +314,7 @@
           <details><summary>Can I use ordinary land-based Internet?</summary><p>Yes. Fiber, cable and other suitable Internet connections can be used at either end. Starlink was simply a convenient second ISP for the field test. A reachable broadcaster and sufficient bandwidth are what matter.</p></details>
           <details><summary>Do I need a static public IP address?</summary><p>No. A dynamically assigned, reachable public IPv4 address works. If your ISP changes the address, update the broadcaster's advertised address, share the new HTTPS address with the viewer and reconnect. For browser viewing, export the current public certificate if the broadcaster IP or certificate changes. Carrier-grade NAT or other upstream restrictions may prevent incoming connections; check with your ISP if the broadcaster is not reachable.</p></details>
           <details><summary>Can I choose the port?</summary><p>Yes. The current broadcaster supports selectable listening and advertised ports in the dynamic/private-use range (49152–65535). Choose an available port that matches your authorized network configuration. The receiver uses the complete HTTPS address supplied by the broadcaster. Port selection is not viewer authentication.</p></details>
-          <details><summary>Can I watch without installing the receiver?</summary><p>Yes. V3 has been tested with Microsoft Edge using the broadcaster's exported public certificate. Chrome certificate import has also been demonstrated; Chrome playback and Firefox playback are not yet confirmed. Use the <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">illustrated certificate guide</a>. The certificate establishes trust in the broadcaster, not the viewer's identity. A port-only change does not require a new certificate if the same certificate and IP remain in use.</p></details>
+          <details><summary>Can I watch without installing the receiver?</summary><p>Yes. Your broadcaster emails you a public .cer attachment and an HTTPS viewing link. Save the attachment, follow the guide to import it in Edge, then open the link. Edge playback is confirmed. Chrome certificate import has also been demonstrated; Chrome playback and Firefox playback are not yet confirmed. Use the <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">illustrated certificate guide</a>. The certificate establishes trust in the broadcaster, not the viewer's identity. A port-only change does not require a new certificate if the same certificate and IP remain in use.</p></details>
           <details><summary>Which buffer should I select?</summary><p>Start with 20 seconds for the most headroom against variations in delivery. A 5- or 10-second buffer is available when less playback delay is preferred and the connection can sustain it. Buffering does not compensate for a persistently insufficient connection.</p></details>
           <details><summary>Does the viewer control my desktop?</summary><p>No. The receiver is a read-only viewer. It does not send keyboard or mouse actions to the broadcaster. Share only the intended screen region and audio.</p></details>
           <details><summary>How is the Internet Edition different from the LAN Edition?</summary><p>The LAN Edition is intended for local multi-receiver broadcasting. The Internet Edition is a direct, one-receiver connection with independent buffering over HTTPS. It does not need to maintain playback alignment across several viewers, while audio/video synchronization within its stream remains intact. Jim described the resulting burn-in experience as feeling like direct media playback. They have separate software packages and documentation.</p></details>
