@@ -55,10 +55,10 @@
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
-      <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. No third-party streaming service is needed.</p>
+      <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. No third-party streaming service or special Internet provider is needed.</p>
       <figure>
-        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of a broadcaster laptop with a fiber router sending the same canyon video over the Internet to a laptop connected to a satellite terminal.">
-        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote receiver PC</strong><span>Starlink or another Internet provider</span></div></figcaption>
+        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
+        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote receiver PC</strong><span>Any suitable Internet connection</span></div></figcaption>
       </figure>
       <div class="hero-cta">
         <a class="button primary" href="#downloads">Get the software</a>
@@ -67,7 +67,7 @@
       <div class="feature-strip">
         <div><strong>Direct PC-to-PC</strong><p>The broadcaster hosts the media service. No external media relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
-        <div><strong>5 / 10 / 20-second buffer</strong><p>One receiver chooses its own playback delay.</p></div>
+        <div><strong>5 / 10 / 20-second buffer</strong><p>Choose 5, 10 or 20 seconds. Start with 20 seconds for the most headroom against delivery variation.</p></div>
       </div>
     </section>
     <section id="how" class="section">
@@ -77,15 +77,15 @@
         <div class="steps">
           <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract the broadcaster folder, launch it, select a screen region and audio source.</p></article>
           <article class="step"><span class="step-number">2</span><h3>Connect across the Internet</h3><p>Use your own Internet-facing router and a reachable address for the broadcaster. The software displays the HTTPS endpoint.</p></article>
-          <article class="step"><span class="step-number">3</span><h3>Watch on the receiver</h3><p>Enter the broadcaster's HTTPS address in the dedicated receiver. Build the playback buffer and watch.</p></article>
+          <article class="step"><span class="step-number">3</span><h3>Watch on the receiver</h3><p>Enter the broadcaster's HTTPS address in the dedicated receiver. Select the recommended 20-second buffer for Internet viewing, then watch.</p></article>
         </div>
         <p class="note"><strong>Designed for one receiver.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the current experimental Direct build does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
     </section>
     <section class="section test" aria-labelledby="test-heading">
       <div class="wrap">
-        <div><h2 id="test-heading">Tested from fiber to Starlink.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — first successful Internet Edition field test</cite></div>
-        <div><div class="test-metric"><div><strong>11:22</strong><span>Broadcaster on-air time at one recorded check</span></div><div><strong>141.6 MB</strong><span>Media published at that check</span></div></div><p style="margin-top:18px;margin-bottom:0;font-size:14px">Two packet captures corroborated continuing TCP data transfer. Playback quality and synchronization were reported by the operator. Continued burn-in is underway.</p></div>
+        <div><h2 id="test-heading">Tested across two Internet providers.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
+        <div><div class="test-metric"><div><strong>57:03</strong><span>Broadcaster on-air time at a later recorded check</span></div><div><strong>837.6 MB</strong><span>Media published at that check</span></div></div><p style="margin-top:18px;margin-bottom:0;font-size:14px">Earlier packet captures corroborated continuing TCP data transfer. At the later check, one viewer was connected and the operator reported continued perfect behavior. Continued burn-in is underway.</p></div>
       </div>
     </section>
     <section id="downloads" class="section">
@@ -94,7 +94,7 @@
         <p>Free experimental Windows x64 builds, matched to the tested Direct Edition. Download both packages and extract each into its own new folder.</p>
         <div class="downloads">
           <article class="download"><h3>Broadcaster</h3><div class="file-meta">ZIP · 78.9 MB · Windows x64</div><p>Run on the computer supplying the picture and sound. Python is included. On the first launch the helper automatically downloads the pinned FFmpeg build from its provider.</p><a class="button primary" href="https://drive.google.com/file/d/18gEaUvzatNzgxF04wDcuvHpXU3DgihY2/view?usp=drivesdk">Download broadcaster</a></article>
-          <article class="download"><h3>Receiver</h3><div class="file-meta">ZIP · 270.3 MB · Windows x64</div><p>Run on the remote computer. Its dedicated player and Python runtime are included. Enter the HTTPS address and select your buffer; no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
+          <article class="download"><h3>Receiver</h3><div class="file-meta">ZIP · 270.3 MB · Windows x64</div><p>Run on the remote computer. Its dedicated player and Python runtime are included. Enter the HTTPS address and select your buffer (20 seconds recommended for Internet viewing); no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
         </div>
         <p class="note"><strong>Before connecting:</strong> The broadcaster needs a reachable public IPv4 endpoint and an owner-managed router/firewall configuration for the intended service. Do not extract over an existing ScreenTransporter folder. Follow the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">installation manual</a>.</p>
       </div>
@@ -104,7 +104,7 @@
         <h2>Documentation</h2>
         <div class="docs">
           <article class="doc"><h3>Installation Manual</h3><p>Both ZIP packages, first-time setup, receiver connection, playback controls and troubleshooting.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Theory of Operation</h3><p>Direct HTTPS transport, media buffering, audio/video synchronization and the fiber-to-Starlink field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Theory of Operation</h3><p>Direct HTTPS transport, media buffering, audio/video synchronization and the initial two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Source and build history</h3><p>Original tested source, build provenance, checksums and third-party notices.</p><a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter">View GitHub repository&nbsp; ↗</a></article>
           <article class="doc"><h3>All project files</h3><p>The separate Internet Edition Google Drive folder with both software packages and literature.</p><a href="https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT">Open Google Drive&nbsp; ↗</a></article>
         </div>
@@ -115,7 +115,8 @@
         <h2>Common questions</h2>
         <div class="faq">
           <details><summary>Does it require a cloud server?</summary><p>No separate media server or cloud relay is required. Your broadcasting PC is the server. Normal Internet service is still required, and the broadcaster must be reachable from the receiver.</p></details>
-          <details><summary>Is Starlink required?</summary><p>No. Starlink was used for the field test, but the design uses ordinary Internet connectivity. Playback depends on usable bandwidth, latency and interruptions.</p></details>
+          <details><summary>Can I use ordinary land-based Internet?</summary><p>Yes. Fiber, cable and other suitable Internet connections can be used at either end. Starlink was simply a convenient second ISP for the field test. A reachable broadcaster and sufficient bandwidth are what matter.</p></details>
+          <details><summary>Which buffer should I select?</summary><p>Start with 20 seconds for the most headroom against variations in delivery. A 5- or 10-second buffer is available when less playback delay is preferred and the connection can sustain it. Buffering does not compensate for a persistently insufficient connection.</p></details>
           <details><summary>Does the viewer control my desktop?</summary><p>No. The receiver is a read-only viewer. It does not send keyboard or mouse actions to the broadcaster. Share only the intended screen region and audio.</p></details>
           <details><summary>How is the Internet Edition different from the LAN Edition?</summary><p>The LAN Edition is intended for local multi-receiver broadcasting. The Internet Edition is a direct, one-receiver connection with independent buffering over HTTPS. They have separate software packages and documentation.</p></details>
         </div>
