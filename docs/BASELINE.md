@@ -1,6 +1,6 @@
 # Tested Direct Edition source baseline
 
-This repository preserves the original HTTPS Internet Direct Edition source tested on December 27, 2026. The officially released selectable-port broadcaster is distributed as the exact ST-Port.zip field-tested by Jim; its packaged Python source is included.
+This repository preserves the original HTTPS Internet Direct Edition source tested on December 27, 2026. The officially released V3 broadcaster is distributed as the exact ST-PortV3.zip field-tested by Jim; its packaged Python source is included.
 
 - Original repository: [The_ScreenTransporter](https://github.com/Jim-dc95811/The_ScreenTransporter)
 - Original source commit: [39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522](https://github.com/Jim-dc95811/The_ScreenTransporter/tree/39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522)
@@ -17,11 +17,15 @@ The workflow is retained with its original branch trigger and manual dispatch. N
 | ScreenTransporter-HTTPS-Internet-Direct-Broadcaster | [18006295327](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18006295327) | `5e1502e7237497b6ff7268f64c99b890a63afb37789ccc795c4b91ae24bc05e3` |
 | ScreenTransporter-HTTPS-Internet-Direct-Receiver | [18005373318](https://github.com/Jim-dc95811/The_ScreenTransporter/actions/runs/52183444867/artifacts/18005373318) | `3d7482fc084d91b5b44ab5d5053c4be358cc0ddf9f2847f6f14268d63832d82f` |
 
-CI artifacts may expire and require a GitHub login. The original receiver archive remains the [public Receiver ZIP](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk). The original broadcaster archive is historical, superseded by the selectable-port release. Do not extract either package over an existing installation.
+CI artifacts may expire and require a GitHub login. The original receiver archive remains the [public Receiver ZIP](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk). The original broadcaster archive is historical, superseded by the current V3 release. Do not extract either package over an existing installation.
 
-## Current official release — December 27, 2026
+## Current official release — December 28, 2026
 
-[ST-Port.zip, selectable-port broadcaster](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk): 163,881,188 bytes; SHA-256 `ce0974bd5b58f408a7808439148aac4c2b3e821f89f85e0f84b2a5e22341cf73`. This is the exact short-name archive Jim tested, not a fresh build. It includes the bundled encoder and its application source. The archived dashboard label still says experiment; the owner approved it as the official Internet Edition broadcaster after successful burn-in. The existing receiver and LAN Edition are unchanged. This repository's historical baseline and workflow do not rebuild the selectable-port ZIP as-is.
+[ST-PortV3.zip, selectable-port broadcaster with public certificate export](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk): 161,156,788 bytes; SHA-256 `2d37162e622cbfd767dc097af4d48fec466059b72bcdb9d2b1757bae5515a675`. This is the exact tested archive, not a fresh build. It includes the bundled encoder tools and application source. Jim confirmed success with certificate export and Microsoft Edge playback on December 28. Chrome certificate import was also demonstrated, while full Chrome playback remains to be confirmed. Any historical trial wording inside the archive is retained to preserve the tested bytes. The existing receiver and LAN Edition are unchanged. The historical repository source and workflow do not rebuild this V3 archive as-is.
+
+### Superseded selectable-port release
+
+ST-Port.zip (December 27, 2026), 163,881,188 bytes; SHA-256 `ce0974bd5b58f408a7808439148aac4c2b3e821f89f85e0f84b2a5e22341cf73`. Superseded by V3. The existing Google Drive file link now serves V3.
 
 ## Field-test evidence
 
