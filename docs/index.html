@@ -95,6 +95,29 @@
     }
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}.step{border:1px solid var(--line);padding:25px;border-radius:11px;min-height:170px}.step p{margin:0}
     .step .step-number{display:inline-flex;border-radius:50%;width:32px;height:32px;align-items:center;justify-content:center;background:var(--pale);color:var(--blue-deep);font-weight:750;margin-bottom:16px}
+    /* Shared setup, then two alternative viewing paths. */
+    .viewing-flow{margin-top:30px}
+    .viewing-flow>h3{font-size:23px;margin-bottom:16px}
+    .flow-shared,.flow-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .flow-shared .step{min-height:0}
+    .flow-shared .step-number{margin-bottom:12px}
+    .flow-choice{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:25px auto 0;padding:13px 16px;background:var(--blue-deep);color:white;border-radius:9px;width:max-content;max-width:100%}
+    .flow-choice:before{content:"";position:absolute;top:-25px;left:50%;height:25px;border-left:2px solid #8caeb8}
+    .flow-choice span{font-size:16px;font-weight:750;background:#ffffff24;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex-shrink:0}
+    .flow-choice h3{margin:0;font-size:19px;color:white}
+    .flow-fork{position:relative;height:32px;margin:auto;width:calc(50% + 11px);display:flex;justify-content:space-between;align-items:flex-end}
+    .flow-fork:before{content:"";position:absolute;top:0;left:50%;height:16px;border-left:2px solid #8caeb8}
+    .flow-fork:after{content:"";position:absolute;top:15px;left:0;right:0;height:15px;border:2px solid #8caeb8;border-bottom:0;border-radius:7px 7px 0 0}
+    .flow-fork i{width:9px;height:9px;border-bottom:2px solid #8caeb8;border-right:2px solid #8caeb8;transform:rotate(45deg);margin:0 -3px 1px}
+    .flow-path{border-top:4px solid var(--blue);display:flex;flex-direction:column;min-height:0}
+    .flow-path h3{font-size:21px;margin-bottom:5px}
+    .flow-path .flow-subtitle{font-size:14px;font-weight:650;color:var(--blue-deep);margin:0 0 14px}
+    .flow-path ol{margin:0 0 18px;padding-left:23px;color:var(--text);flex:1}
+    .flow-path li{padding-left:3px;margin-bottom:9px}
+    .flow-path li::marker{font-weight:700;color:var(--blue-deep)}
+    .flow-path>a{font-weight:700}
+    .flow-finish{margin-top:16px;padding:14px 18px;background:var(--pale);border:1px solid var(--line);border-radius:9px;color:var(--text)}
+    @media(max-width:740px){.flow-shared,.flow-paths{grid-template-columns:1fr;gap:15px}.flow-fork{height:19px;width:2px;background:#8caeb8}.flow-fork:before,.flow-fork:after,.flow-fork i{display:none}.flow-choice{width:100%;text-align:center}.flow-path{padding:20px}.flow-choice h3{font-size:17px}}
     .test{background:#113140;color:white;border:0}.test .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.test h2{color:white}.test p{color:#d4e8ee}.test blockquote{margin:0;font-size:clamp(23px,3vw,33px);font-weight:650;line-height:1.35;letter-spacing:-.02em}.test cite{display:block;font-size:14px;color:#b5dbe4;margin-top:14px;font-style:normal}
     .test-metric{display:grid;grid-template-columns:1fr 1fr;gap:16px}.test-metric div{border-top:1px solid #54717e;padding-top:14px}.test-metric strong{font-size:29px;line-height:1.1;display:block;color:white}.test-metric span{color:#d4e8ee;font-size:14px}
     .downloads{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}.download{border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;background:white}.download h3{font-size:23px}.file-meta{font-size:14px;color:var(--muted);margin-bottom:14px}.download p{flex:1}.download .button{align-self:flex-start}
@@ -111,7 +134,7 @@
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="ScreenTransporter Internet Edition home"><span class="brand-mark" aria-hidden="true"></span><span>ScreenTransporter<small>HTTPS INTERNET EDITION</small></span></a>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#different">What you can do</a><a href="#how">How it works</a><a href="#browser">Browser viewing</a><a href="#downloads">Downloads</a><a href="#docs">Documentation</a><a href="https://jim-dc95811.github.io/The_ScreenTransporter/">LAN Edition ↗</a>
+        <a href="#different">What you can do</a><a href="#how">How it works</a><a href="#viewing-flow-title">Viewing options</a><a href="#downloads">Downloads</a><a href="#docs">Documentation</a><a href="https://jim-dc95811.github.io/The_ScreenTransporter/">LAN Edition ↗</a>
       </nav>
     </div>
   </header>
@@ -209,15 +232,42 @@
           </div>
           <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The client initiates the connection. The host router forwards only the intended TCP service to the broadcaster, which encrypts the media; the receiver decrypts the media on its own PC. The routers and Internet providers carry the encrypted traffic without an external media relay.</figcaption>
         </figure>
-        <div class="steps">
-          <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract ST-PortV3.zip into a new folder, launch Start.bat, choose the broadcaster port, then select a screen region and audio source.</p></article>
-          <article class="step"><span class="step-number">2</span><h3>Share the HTTPS address</h3><p>Once your intended viewing service is reachable, copy the complete HTTPS address displayed on the broadcaster and send it to the viewer. For browser viewing, also export and share the public certificate.</p></article>
-          <article class="step"><span class="step-number">3</span><h3>Choose how to watch</h3><p>Enter the HTTPS address in the dedicated receiver (20-second buffer recommended), or watch in Microsoft Edge after importing the broadcaster's public certificate.</p></article>
+        <div class="viewing-flow" aria-labelledby="viewing-flow-title">
+          <h3 id="viewing-flow-title">From broadcaster to viewer</h3>
+          <div class="flow-shared">
+            <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract ST-PortV3.zip into a new folder, launch Start.bat, choose the port, then select a screen region and audio source.</p></article>
+            <article class="step"><span class="step-number">2</span><h3>Share the HTTPS address</h3><p>Once the viewing service is reachable, copy the complete HTTPS address displayed on the broadcaster and send it to the viewer.</p></article>
+          </div>
+          <div class="flow-choice"><span>3</span><h3>Choose one way to watch</h3></div>
+          <div class="flow-fork" aria-hidden="true"><i></i><i></i></div>
+          <div class="flow-paths">
+            <article class="step flow-path">
+              <h3>A. ScreenTransporter receiver</h3>
+              <p class="flow-subtitle">Our dedicated player · no manual certificate import</p>
+              <ol>
+                <li>Download and extract the receiver ZIP, then launch its Start batch file.</li>
+                <li>Enter the host's complete HTTPS address and connect.</li>
+                <li>After confirming the intended broadcaster, select the recommended 20-second buffer and watch.</li>
+              </ol>
+              <a href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download the receiver</a>
+            </article>
+            <article class="step flow-path">
+              <h3>B. Your standard browser</h3>
+              <p class="flow-subtitle">Microsoft Edge · no receiver installation</p>
+              <ol>
+                <li><strong>Host:</strong> Click Export Public Certificate on V3 and send the .cer file to the viewer. Keep the private key on the host.</li>
+                <li><strong>Viewer:</strong> Confirm the public certificate is from the intended broadcaster, then import it into the browser using the illustrated guide.</li>
+                <li>Open the supplied HTTPS address in Edge and play the broadcast.</li>
+              </ol>
+              <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Certificate import guide (Edge and Chrome)</a>
+            </article>
+          </div>
+          <div class="flow-finish"><strong>4. Watch and listen.</strong> Either path connects directly to the same broadcaster. When finished, close the viewer; the host stops the broadcast.</div>
         </div>
         <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
     </section>
-    <section id="browser" class="section"><div class="wrap"><h2>Watch in a browser, or use the dedicated receiver.</h2><p>The V3 broadcaster introduces <strong>Export Public Certificate</strong>. The broadcaster creates a shareable public certificate (.cer); its private key stays on the broadcasting PC. The viewer imports the certificate supplied by the broadcaster, then opens the complete HTTPS address in Edge. The illustrated guide shows the actual certificate manager screens.</p><div class="note"><strong>Tested December 28, 2026:</strong> Jim confirmed successful certificate export and smooth video playback in Microsoft Edge. Chrome uses the same Chromium foundation and its certificate import was also demonstrated; full Chrome playback has not yet been confirmed. The dedicated receiver remains the recommended choice for its adjustable playback buffer.</div><p><a class="button secondary" href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Illustrated Edge and Chrome certificate guide</a></p></div></section>
+    <section id="browser" class="section"><div class="wrap"><h2>Browser viewing</h2><p>V3 exports a public HTTPS certificate for standard browser viewing. The dedicated receiver remains the recommended choice when you want its adjustable playback buffer. The two viewing paths above use the same direct, encrypted connection; the public certificate establishes trust in the host, not viewer authorization.</p><div class="note"><strong>Tested December 28, 2026:</strong> Jim confirmed successful certificate export and smooth video playback in Microsoft Edge. Chrome uses the same Chromium foundation and its certificate import was also demonstrated; full Chrome playback has not yet been confirmed.</div><p><a class="button secondary" href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Illustrated Edge and Chrome certificate guide</a></p></div></section>
     <section class="section test" aria-labelledby="test-heading">
       <div class="wrap">
         <div><h2 id="test-heading">Tested across two Internet providers.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
