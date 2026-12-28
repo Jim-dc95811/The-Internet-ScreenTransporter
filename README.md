@@ -9,7 +9,10 @@ ScreenTransporter HTTPS Internet Edition is a free experimental Windows software
 - A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
 - 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
 - Automatic broadcaster certificate memory with no manual pairing code.
-- No cloud media relay, external streaming account, or remote desktop control.
+- No third-party media relay, external signaling service, streaming account, or remote desktop control.
+- No routine recording of the media stream on either endpoint.
+
+The [comparison and differentiation PDF](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk) compares nine alternatives, including XL Screen Streamer, OBS + VLC, Sunshine + Moonlight, NCH ScreenStream, OBS + MediaMTX and WebRTC-based tools. Direct streaming is an established capability, but no verified turnkey match for the whole ScreenTransporter workflow was found in the documentation review. This is not a worldwide-first claim or a hands-on benchmark.
 
 HTTPS encrypts the transport. The current Direct edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
 
@@ -23,18 +26,27 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 
 - [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/)
 
-- [Installation Manual (PDF)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
+- [User Manual (PDF)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
+- [Installation Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
 - [Theory of Operation (PDF, Rev 0.4)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
+- [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
+- [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
+- [Comparison and Differentiation (PDF)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
 - [Internet Edition Google Drive](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
 - [Tested source baseline and build provenance](docs/BASELINE.md)
 - [Dependencies and distribution notes](docs/DEPENDENCIES.md)
 
 ## Experimental Windows x64 packages
 
-- [Broadcaster ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/18gEaUvzatNzgxF04wDcuvHpXU3DgihY2/view?usp=drivesdk)
+- [Broadcaster ZIP (FFmpeg included; current package, 161.2 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
 - [Receiver ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
 
-Extract each archive into its own new folder. Do not extract over a LAN or older Internet Edition installation. These are the field-tested engineering archives, not a declaration that burn-in is complete.
+Extract each archive into its own new folder. Do not extract over a LAN or older Internet Edition installation. The current broadcaster archive is a repack of the tested application files, with the original pinned FFmpeg and FFprobe binaries already present. No first-launch encoder download is needed for this ZIP. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster ZIP has a different archive checksum. Burn-in is ongoing.
+
+Current broadcaster SHA-256: `da96cbd4c6bc0764752b3f2b9db0e50294e76375b327436734af28a4e0620d27`.
+
+The bundled dependency notices remain in their respective packages; see [Dependencies and distribution notes](docs/DEPENDENCIES.md).
 
 ## Related project
 
