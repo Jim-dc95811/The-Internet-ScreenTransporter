@@ -77,6 +77,10 @@
       <div class="wrap">
         <h2>What makes it different</h2>
         <p>Most screen-sharing tools are built around remote control, conferencing, or a streaming platform. ScreenTransporter combines a desktop broadcaster and a dedicated, read-only receiver into one free system: synchronized live picture and sound over direct HTTPS, independent receiver buffering, no third-party connection service and no routine recording of the media on either PC.</p>
+        <div class="note" style="margin-bottom:24px">
+          <h3>A direct-play experience</h3>
+          <p style="margin-bottom:0">The LAN Edition coordinates playback across multiple viewers. The Internet Edition has only one receiver, which manages its own buffer and recovery without a shared presentation clock. During burn-in, Jim noticed that viewing felt like playing the original media directly rather than watching a screen capture. The stream still captures and encodes the desktop and preserves audio/video synchronization; this is an observed playback experience, not a measured performance comparison.</p>
+        </div>
         <div class="comparison">
           <article><h3><a href="https://www.xldevelopment.net/xlscreenstreamer.php">XL Screen Streamer ↗</a></h3><p>Direct screen sharing with its own server and SSL support. Continuous synchronized desktop video and system audio were not verified in the documentation.</p></article>
           <article><h3><a href="https://obsproject.com/kb/srt-protocol-streaming-guide">OBS + VLC ↗</a></h3><p>Can support direct SRT streaming with separate encoder and player setup. It is not the same integrated HTTPS viewing workflow.</p></article>
@@ -128,7 +132,7 @@
         <div class="docs">
           <article class="doc"><h3>User Manual</h3><p>Everyday broadcaster and receiver operation, illustrated router settings, playback buffering and troubleshooting.</p><a href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Installation Manual</h3><p>Both ZIP packages, first-time setup, receiver connection, playback controls and troubleshooting.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture diagram, direct HTTPS transport, media buffering, audio/video synchronization and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, direct HTTPS transport, independent receiver buffering, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Technical Reference</h3><p>Architecture, media pipeline, transport and engineering baseline.</p><a href="https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Applications and Use Cases</h3><p>Ideas for direct Internet broadcasting and remote viewing.</p><a href="https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
@@ -146,7 +150,7 @@
           <details><summary>Can I use ordinary land-based Internet?</summary><p>Yes. Fiber, cable and other suitable Internet connections can be used at either end. Starlink was simply a convenient second ISP for the field test. A reachable broadcaster and sufficient bandwidth are what matter.</p></details>
           <details><summary>Which buffer should I select?</summary><p>Start with 20 seconds for the most headroom against variations in delivery. A 5- or 10-second buffer is available when less playback delay is preferred and the connection can sustain it. Buffering does not compensate for a persistently insufficient connection.</p></details>
           <details><summary>Does the viewer control my desktop?</summary><p>No. The receiver is a read-only viewer. It does not send keyboard or mouse actions to the broadcaster. Share only the intended screen region and audio.</p></details>
-          <details><summary>How is the Internet Edition different from the LAN Edition?</summary><p>The LAN Edition is intended for local multi-receiver broadcasting. The Internet Edition is a direct, one-receiver connection with independent buffering over HTTPS. They have separate software packages and documentation.</p></details>
+          <details><summary>How is the Internet Edition different from the LAN Edition?</summary><p>The LAN Edition is intended for local multi-receiver broadcasting. The Internet Edition is a direct, one-receiver connection with independent buffering over HTTPS. It does not need to maintain playback alignment across several viewers, while audio/video synchronization within its stream remains intact. Jim described the resulting burn-in experience as feeling like direct media playback. They have separate software packages and documentation.</p></details>
         </div>
       </div>
     </section>

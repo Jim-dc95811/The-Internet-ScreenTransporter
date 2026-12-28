@@ -7,6 +7,7 @@ ScreenTransporter HTTPS Internet Edition is a free experimental Windows software
 ## What makes the Internet Edition different?
 
 - A single dedicated Internet receiver with independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
+- No LAN group playback clock: the one Internet receiver controls its buffer and playback timeline independently. During burn-in, Jim reported viewing that felt like direct media playback rather than screen capture; the original capture/encode pipeline and intra-stream audio/video synchronization remain. This is an operator observation, not a measured performance comparison.
 - 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
 - Automatic broadcaster certificate memory with no manual pairing code.
 - No third-party media relay, external signaling service, streaming account, or remote desktop control.
@@ -28,7 +29,7 @@ This is an experimental field-tested baseline; burn-in is ongoing. The observati
 
 - [User Manual (PDF)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
 - [Installation Manual (PDF, Rev 1.1)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
-- [Theory of Operation (PDF, Rev 0.4)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Theory of Operation (PDF, Rev 0.5)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
