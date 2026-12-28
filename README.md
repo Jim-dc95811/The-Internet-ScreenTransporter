@@ -22,7 +22,7 @@ The broadcaster PC encrypts its outgoing media with HTTPS/TLS. The receiver PC d
 
 A fiber-connected broadcaster successfully delivered a live presentation to a Starlink-connected receiver. These were two independent Internet providers available at the same test location; satellite service is not required. The direct design also applies between ordinary land-based ISPs with suitable connectivity. Jim reported **perfect operation, amazing video quality and good audio/video synchronization**. The broadcaster screenshot showed 11 minutes 22 seconds on air, 141.6 MB published and one viewer. A separate 20.35-second capture corroborated sustained bidirectional TCP activity. At a later recorded check, the broadcaster showed **57 minutes 3 seconds on air, 837.6 MB published and one viewer**, and Jim reported continued perfect behavior.
 
-Following the successful fixed-port test, Jim reported continued perfect behavior with the selectable-port build. The exact ST-Port.zip he tested was approved for public release on December 27, 2026. The observations are not a universal network-performance guarantee.
+Following the successful fixed-port test, Jim reported continued perfect behavior with the selectable-port build. The later selectable-port checkpoint showed 53 minutes 38 seconds on air, 783.0 MB published and one viewer. The exact ST-Port.zip he tested was approved for public release on December 27, 2026. The observations are not a universal network-performance guarantee.
 
 ## Documentation
 
@@ -48,7 +48,9 @@ Following the successful fixed-port test, Jim reported continued perfect behavio
 
 Current broadcaster SHA-256: `ce0974bd5b58f408a7808439148aac4c2b3e821f89f85e0f84b2a5e22341cf73`.
 
-The bundled dependency notices remain in their respective packages; see [Dependencies and distribution notes](docs/DEPENDENCIES.md).
+Current receiver SHA-256: `3d7482fc084d91b5b44ab5d5053c4be358cc0ddf9f2847f6f14268d63832d82f`.
+
+The bundled dependency notices remain in their respective packages. The included Gyan FFmpeg 9.1 Essentials tools are GPLv3; see the [pinned upstream FFmpeg source](https://github.com/FFmpeg/FFmpeg/commit/74e4393595), [GPLv3 license](docs/third-party/ffmpeg/LICENSE.txt), [vendor build information](docs/third-party/ffmpeg/BUILD-README.txt) and [Dependencies and distribution notes](docs/DEPENDENCIES.md).
 
 ## Related project
 
