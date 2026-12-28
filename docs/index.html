@@ -22,7 +22,7 @@
     .hero{padding-top:30px;padding-bottom:42px}
     h1,h2,h3,p{margin-top:0}h1{font-size:clamp(33px,4.3vw,49px);line-height:1.12;letter-spacing:-.038em;margin-bottom:12px;font-weight:790;max-width:1080px}
     .intro{font-size:clamp(17px,1.8vw,20px);line-height:1.45;color:var(--text);max-width:1080px;margin-bottom:20px}
-    .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;margin-bottom:0}
+    .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;margin-bottom:22px}.connection-note{color:var(--muted);font-size:15px;margin-bottom:0}
     .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;min-height:48px;padding:10px 19px;font-weight:700;border-radius:8px;text-decoration:none;line-height:1.35;transition:background .15s}
     .primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-deep)}.secondary{border-color:var(--line);color:var(--ink);background:#fff}.secondary:hover{background:var(--pale)}
     figure{margin:0}.hero-image{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #bedbe2}
@@ -50,23 +50,24 @@
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="ScreenTransporter Internet Edition home"><span class="brand-mark" aria-hidden="true"></span><span>ScreenTransporter<small>HTTPS INTERNET EDITION</small></span></a>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#different">What makes it different</a><a href="#how">How it works</a><a href="#downloads">Downloads</a><a href="#docs">Documentation</a><a href="https://jim-dc95811.github.io/The_ScreenTransporter/">LAN Edition ↗</a>
+        <a href="#different">What you can do</a><a href="#how">How it works</a><a href="#downloads">Downloads</a><a href="#docs">Documentation</a><a href="https://jim-dc95811.github.io/The_ScreenTransporter/">LAN Edition ↗</a>
       </nav>
     </div>
   </header>
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
-      <p class="intro">ScreenTransporter is a free Windows software package that broadcasts live picture and sound directly from your PC to one remote receiver over HTTPS. Send the viewer your HTTPS address; they enter it in the dedicated receiver and watch. The broadcaster encrypts the picture and sound; the receiver decrypts it on its own PC. No third-party media relay, signaling service or streaming account is involved. Any suitable Internet provider can carry the connection.</p>
+      <p class="intro">ScreenTransporter is a free Windows software package that turns your computer into a live Internet broadcasting station for one remote viewer. Select what to show, send the viewer your HTTPS address, and they enter it in their receiver to watch. Picture and sound are encrypted on your PC and decrypted on theirs, with no streaming service in between.</p>
       <p><strong>Self-contained Windows packages. No separate Python installation required.</strong> Download, unzip and run.</p>
-      <figure>
-        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
-        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote receiver PC</strong><span>Any suitable Internet connection</span></div></figcaption>
-      </figure>
+      <p class="connection-note">Works across suitable Internet connections, including fiber and cable. Satellite service is not required.</p>
       <div class="hero-cta">
         <a class="button primary" href="#downloads">Get the software</a>
         <a class="button secondary" href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">User manual</a>
       </div>
+      <figure>
+        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
+        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote receiver PC</strong><span>Any suitable Internet connection</span></div></figcaption>
+      </figure>
       <div class="feature-strip">
         <div><strong>Direct, encrypted PC-to-PC</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
@@ -75,8 +76,8 @@
     </section>
     <section id="different" class="section">
       <div class="wrap">
-        <h2>What makes it different</h2>
-        <p>ScreenTransporter puts you in control of your own broadcast. Share a selected part of your desktop and its audio with one remote viewer, directly over HTTPS. The receiver is view-only, with its own playback buffer. There is no streaming account, third-party media relay or routine recording of the media on either computer.</p>
+        <h2>What you can do with it</h2>
+        <p>Show someone a product demonstration, share a family video you have permission to share, or let a colleague watch a live map or status display from another location. Pick the screen region and audio you want to send. The viewer watches without controlling your computer, and the software does not routinely record the broadcast on either end.</p>
         <div class="note">
           <h3>A direct-play experience</h3>
           <p style="margin-bottom:0">The LAN Edition coordinates playback across multiple viewers. The Internet Edition has only one receiver, which manages its own buffer and recovery without a shared presentation clock. During burn-in, Jim noticed that viewing felt like playing the original media directly rather than watching a screen capture. The stream still captures and encodes the desktop and preserves audio/video synchronization; this is an observed playback experience, not a measured performance comparison.</p>
@@ -86,14 +87,14 @@
     <section id="how" class="section">
       <div class="wrap">
         <h2>How it works</h2>
-        <p>Think of it as a small television station on your computer. You select the picture and sound the broadcaster will send; the remote viewer connects to the station.</p>
+        <p>Your computer is the broadcasting station. The viewer’s computer connects directly to it using the supplied HTTPS address. No streaming account, signaling service or external media relay is needed.</p>
         <figure class="network-diagram">
           <a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener"><img src="site-assets/direct-internet-network.webp" width="2048" height="977" loading="lazy" alt="Jim's network diagram: client PC and host PC sit behind their own edge routers and Internet firewalls. The client initiates the connection through the public Internet to the host's intended viewing service. Only the host has a port forward."></a>
-          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The client (left) initiates HTTPS; no incoming port forward is needed there. The host (right) makes its intended viewing service reachable. The arrows represent two-way network traffic, while the picture and sound travel from host to client. The two clouds are the same public Internet, regardless of ISP. The routers and Internet providers carry encrypted HTTPS traffic; encryption and decryption happen on the two PCs, not in an intermediary service.<br><a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener">View the full-size diagram ↗</a></figcaption>
+          <figcaption><strong>Two edge routers. One direct Internet connection.</strong> The receiver (left) connects to the broadcaster (right) through their respective routers. Only the host needs an owner-managed incoming service. The picture and sound travel from host to receiver through encrypted HTTPS; the routers and Internet providers carry the data without a separate streaming server.<br><a href="site-assets/direct-internet-network.webp" target="_blank" rel="noopener">View the full-size diagram ↗</a></figcaption>
         </figure>
         <div class="steps">
           <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract the broadcaster folder, launch it, select a screen region and audio source.</p></article>
-          <article class="step"><span class="step-number">2</span><h3>Connect across the Internet</h3><p>Use your own Internet-facing router and a reachable address for the broadcaster. The software displays the HTTPS endpoint.</p></article>
+          <article class="step"><span class="step-number">2</span><h3>Share the HTTPS address</h3><p>Once your intended viewing service is reachable, copy the HTTPS address displayed on the broadcaster and send it to the viewer.</p></article>
           <article class="step"><span class="step-number">3</span><h3>Watch on the receiver</h3><p>Enter the broadcaster's HTTPS address in the dedicated receiver. Select the recommended 20-second buffer for Internet viewing, then watch.</p></article>
         </div>
         <p class="note"><strong>Designed for one receiver.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the current experimental Direct build does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
