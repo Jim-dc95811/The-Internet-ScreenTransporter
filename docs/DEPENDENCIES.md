@@ -2,7 +2,7 @@
 
 The project source remains under the original [MIT license](../LICENSE). Third-party runtimes and libraries retain their respective licenses.
 
-The tested broadcaster uses Windows x64, Python/Tk 3.12, Pillow 12.0.0, cryptography 50.0.0, a native Windows audio helper and FFmpeg with VP8 and Opus support. The Direct package uses a first-launch helper that downloads the pinned Gyan FFmpeg 9.1 Essentials archive from its original provider, checking the archived SHA-256 and executable hashes. The Direct broadcaster CI artifact deliberately omits the FFmpeg and FFprobe executables. It requires access to that upstream download on first setup; it does not repeatedly retrieve them once setup completes.
+The tested broadcaster uses Windows x64, Python/Tk 3.12, Pillow 12.0.0, cryptography 50.0.0, a native Windows audio helper and FFmpeg with VP8 and Opus support. The Direct package uses a first-launch helper that downloads the pinned Gyan FFmpeg 9.1 Essentials archive from its original provider, checking the archived SHA-256 and executable hashes. The original Direct broadcaster CI artifact omitted FFmpeg and FFprobe. The official ST-Port.zip archive includes both pinned tools and their accompanying license/build notices, so no first-launch encoder download is needed. The fallback helper remains for missing tools.
 
 The tested receiver uses the pinned standard Windows x64 CEF 158.0.7+g8900448+chromium-158.0.8127.108 build and a packaged Python HTTPS adapter. The CI build verifies the CEF vendor archive and retains its runtime notices. It does not require a separately installed browser. No FFmpeg executable is needed in the receiver package.
 
