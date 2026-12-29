@@ -154,6 +154,40 @@
     footer{background:#f3f8fa;border-top:1px solid var(--line);padding:30px 0;color:var(--text);font-size:14px}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot-links{display:flex;flex-wrap:wrap;gap:20px}.foot a{font-weight:600;text-decoration:none}.foot a:hover{text-decoration:underline}
     @media(max-width:740px){.wrap{padding-inline:20px}.hero{padding-top:32px}.nav{align-items:flex-start;flex-direction:column;padding-block:18px;gap:13px}.navlinks{gap:17px}.navlinks a{font-size:13px}.labels{font-size:13px}.labels strong{font-size:15px}.feature-strip,.steps,.downloads,.docs,.test .wrap{grid-template-columns:1fr}.feature-strip,.steps,.downloads,.docs{gap:15px}.section{padding-block:36px}.test .wrap{gap:28px}.test-metric strong{font-size:25px}.step{min-height:0}.download{padding:22px}.hero-cta{gap:10px}.hero-cta .button{flex:1}.hero-image{border-radius:9px}html{scroll-padding:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+
+    /* Twelve-step connection training pictogram. */
+    .connection-training{margin:34px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8fbfc}
+    .training-head{padding:24px 24px 10px}
+    .training-head h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;margin-bottom:6px}
+    .training-head p{margin-bottom:0;font-size:15px;color:var(--muted)}
+    .training-map{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:stretch;gap:3px;padding:14px 24px 18px}
+    .training-node{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 5px;border:1px solid #bed4db;border-radius:8px;background:white;line-height:1.3;min-height:110px;font-size:14px;font-weight:720}
+    .training-node small{font-weight:500;color:var(--muted);font-size:12px;margin-top:5px}
+    .training-node .laptop-icon{transform:scale(.62);margin:-5px auto 0;height:56px;width:79px}
+    .training-node .router-icon{transform:scale(.75);margin:11px auto 10px}
+    .training-cloud{width:58px;height:30px;border:2px solid #54849a;border-radius:50%;background:#e7f3f6;margin:5px auto 10px;display:grid;place-items:center;color:#216278;font-size:10px}
+    .training-arrow{align-self:center;text-align:center;color:#527a8b;font-size:20px;font-weight:800}
+    .training-groups{padding:0 24px 18px;display:grid;gap:13px}
+    .training-phase{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+    .training-phase header{padding:10px 14px;background:#eaf4f7;border:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .training-phase header h4{margin:0;color:var(--ink);font-size:16px}
+    .training-phase header span{font-size:12px;font-weight:700;color:var(--blue-deep)}
+    .training-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .training-steps li{display:grid;grid-template-columns:29px 1fr;align-content:start;gap:10px;padding:13px 14px;border-top:1px solid #edf2f4}
+    .training-steps li:nth-child(even){border-left:1px solid #edf2f4}
+    .training-steps li:last-child:nth-child(odd){grid-column:1/-1}
+    .training-number{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:white;background:#12677d;font-weight:750;font-size:13px}
+    .training-steps b{display:block;line-height:1.3;font-size:15px;margin-bottom:3px}
+    .training-steps p{margin:0;font-size:14px;line-height:1.45}
+    .training-phase:nth-child(2) header{background:#e8effa}
+    .training-phase:nth-child(2) .training-number{background:#3e6396}
+    .training-phase:nth-child(3) header{background:#e8f6f0}
+    .training-phase:nth-child(3) .training-number,.training-phase:nth-child(4) .training-number{background:#16705d}
+    .training-phase:nth-child(4) header{background:#dcefe8}
+    .training-milestone{background:#f1f7fa}
+    .training-phase:nth-child(3) .training-milestone{background:#edf8f2}
+    .connection-training figcaption{padding:14px 24px;background:#e9f4f6;border-top:1px solid var(--line);font-size:13px;color:var(--text)}
+    @media(max-width:650px){.training-head{padding:18px 14px 6px}.training-map{padding:12px 14px;grid-template-columns:1fr;gap:3px}.training-node{min-height:0;padding:9px 12px;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start}.training-node .laptop-icon,.training-node .router-icon,.training-cloud{margin:0;width:62px;flex-shrink:0}.training-cloud{height:25px}.training-node small{margin-left:auto;text-align:right}.training-arrow{transform:rotate(90deg);line-height:1}.training-groups{padding:0 14px 15px}.training-steps{grid-template-columns:1fr}.training-steps li:nth-child(even){border-left:0}.connection-training figcaption{padding:13px 14px}}
   </style>
 </head>
 <body>
@@ -315,6 +349,19 @@
           </div>
           <div class="flow-finish"><strong>4. Watch and listen.</strong> Either path connects directly to the same broadcaster. When finished, close the viewer; the host stops the broadcast.</div>
         </div>
+        <figure id="connection-training" class="connection-training" aria-labelledby="connection-training-title">
+          <div class="training-head"><h3 id="connection-training-title">Anatomy of a connection: 12 steps</h3><p>From opening the HTTPS invitation to watching live video and audio, one direct connection at a time.</p></div>
+          <div class="training-map" aria-label="Receiver PC through client router, Internet gateways, host router, to broadcaster PC">
+            <div class="training-node"><span aria-hidden="true" class="laptop-icon"></span><span>Receiver PC</span><small>Installed certificate</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span aria-hidden="true" class="router-icon"><span class="router-leds"></span></span><span>Client router</span><small>LAN / gateway</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span class="training-cloud" aria-hidden="true">IP</span><span>Public Internet</span><small>ISP gateways</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span aria-hidden="true" class="router-icon"><span class="router-leds"></span></span><span>Host router</span><small>Public IP + port</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span aria-hidden="true" class="laptop-icon"></span><span>Broadcaster PC</span><small>Listening TCP port</small></div>
+          </div>
+          <div class="training-groups">
+            <section class="training-phase"><header><h4>Find the destination</h4><span>Receiver → broadcaster</span></header><ol class="training-steps" start="1"><li><span class="training-number" aria-hidden="true">1</span><div><b>Certificate ready</b><p>For browser viewing, the viewer has imported the broadcaster’s public .cer certificate.</p></div></li><li><span class="training-number" aria-hidden="true">2</span><div><b>Open the viewing link</b><p>The viewer enters the full HTTPS address, including the public IP address and external port.</p></div></li><li><span class="training-number" aria-hidden="true">3</span><div><b>Send to the gateway</b><p>The viewer’s edge router forwards the connection request toward its ISP.</p></div></li><li><span class="training-number" aria-hidden="true">4</span><div><b>Route across the Internet</b><p>Successive gateways consult their routing tables and forward the packets toward the host’s public IP.</p></div></li></ol></section>
+            <section class="training-phase"><header><h4>Establish TCP</h4><span>Receiver ↔ broadcaster</span></header><ol class="training-steps" start="5"><li><span class="training-number" aria-hidden="true">5</span><div><b>Match the port forward</b><p>The host edge router matches the incoming TCP destination port to its configured forwarding rule.</p></div></li><li><span class="training-number" aria-hidden="true">6</span><div><b>Reach the broadcaster</b><p>The router forwards packets to the host PC’s private IP and listening port, where ScreenTransporter is waiting.</p></div></li><li class="training-milestone"><span class="training-number" aria-hidden="true">7</span><div><b>TCP connected</b><p>The TCP three-way handshake completes. A network connection exists; TLS has not yet finished.</p></div></li></ol></section>
+            <section class="training-phase"><header><h4>Establish HTTPS</h4><span>Receiver ↔ broadcaster</span></header><ol class="training-steps" start="8"><li><span class="training-number" aria-hidden="true">8</span><div><b>Begin TLS</b><p>The receiver sends a TLS ClientHello; the endpoints negotiate encryption parameters and key exchange.</p></div></li><li><span class="training-number" aria-hidden="true">9</span><div><b>Present host credentials</b><p>The broadcaster presents its certificate and proves possession of the corresponding private key.</p></div></li><li><span class="training-number" aria-hidden="true">10</span><div><b>Validate the certificate</b><p>The viewer’s browser checks the host certificate against trusted certificates, the destination identity and validity.</p></div></li><li class="training-milestone"><span class="training-number" aria-hidden="true">11</span><div><b>TLS handshake complete</b><p>The endpoints confirm the handshake and derive session traffic keys. HTTPS is ready.</p></div></li></ol></section>
+            <section class="training-phase"><header><h4>Deliver the broadcast</h4><span>Broadcaster → receiver</span></header><ol class="training-steps" start="12"><li><span class="training-number" aria-hidden="true">12</span><div><b>Encrypted media flows</b><p>The receiver requests the stream over HTTPS. The broadcaster encrypts the video and audio; the receiver decrypts, buffers and plays them.</p></div></li></ol></section>
+          </div>
+          <figcaption><strong>TCP first, TLS second, media third.</strong> The illustrated first step is the standard-browser path. The dedicated ScreenTransporter receiver handles host-certificate trust itself; no manual browser import is needed. Certificate validation authenticates the host, not the individual viewer.</figcaption>
+        </figure>
         <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
     </section>
