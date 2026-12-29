@@ -143,13 +143,25 @@
     .flow-path li{padding-left:3px;margin-bottom:9px}
     .flow-path li::marker{font-weight:700;color:var(--blue-deep)}
     .flow-path>a{font-weight:700}
+    .invitation-link{font-weight:700}
+    .browser-setup{margin-top:22px;padding:24px;border:1px solid var(--line);border-radius:11px;background:white}
+    .browser-setup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:17px}
+    .browser-setup-head h3{font-size:23px;margin:0 0 5px;color:var(--ink)}
+    .browser-setup-head p{font-size:15px;margin:0;color:var(--text)}
+    .browser-setup-head .button{flex-shrink:0}
+    .browser-steps{margin:0;padding-left:26px;color:var(--text)}
+    .browser-steps li{padding:0 0 13px 4px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+    .browser-steps li:last-child{border-bottom:0;margin-bottom:0}
+    .browser-steps li::marker{color:var(--blue-deep);font-weight:750}
     .browser-steps strong{display:block;color:var(--ink);margin-bottom:3px}
     .browser-addresses{margin:8px 0 2px;background:var(--pale);padding:10px 12px;border-radius:7px;font-size:14px}
     .browser-addresses div+div{margin-top:9px}
     .browser-addresses b,.browser-addresses code{display:block}
     .browser-addresses code{font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:var(--blue-deep);user-select:all}
     .ready-label{font-weight:700;color:var(--blue-deep);font-size:14px;margin:12px 0 3px}
-    .flow-path .browser-next{font-size:14px;margin:0 0 14px;color:var(--text)}
+    .browser-next{font-size:15px;margin:0 0 8px;color:var(--text)}
+    .browser-test{font-size:14px;color:var(--muted);margin:0}
+    @media(max-width:740px){.browser-setup{padding:18px}.browser-setup-head .button{width:100%}}
     .flow-finish{margin-top:16px;padding:14px 18px;background:var(--pale);border:1px solid var(--line);border-radius:9px;color:var(--text)}
     @media(max-width:740px){.flow-shared,.flow-paths{grid-template-columns:1fr;gap:15px}.flow-fork{height:19px;width:2px;background:#8caeb8}.flow-fork:before,.flow-fork:after,.flow-fork i{display:none}.flow-choice{width:100%;text-align:center}.flow-path{padding:20px}.flow-choice h3{font-size:17px}}
     .test{background:#113140;color:white;border:0}.test .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.test h2{color:white}.test p{color:#d4e8ee}.test blockquote{margin:0;font-size:clamp(23px,3vw,33px);font-weight:650;line-height:1.35;letter-spacing:-.02em}.test cite{display:block;font-size:14px;color:#b5dbe4;margin-top:14px;font-style:normal}
@@ -224,6 +236,7 @@
       <div class="hero-cta">
         <a class="button primary" href="#downloads">Get the software</a>
         <a class="button secondary" href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">User manual</a>
+        <a class="invitation-link" href="#viewing-choice">Already have an invitation? Choose how to watch</a>
       </div>
       <figure class="stream-comparison" id="streaming-comparison" aria-labelledby="streaming-comparison-title">
         <h2 id="streaming-comparison-title">The difference: no middleman</h2>
@@ -256,7 +269,7 @@
       <div class="feature-strip">
         <div><strong>Direct, encrypted PC-to-PC</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
-        <div><strong>5 / 10 / 20-second buffer</strong><p>With the dedicated receiver, choose 5, 10 or 20 seconds. With the dedicated receiver, start with 20 seconds for the most headroom.</p></div>
+        <div><strong>5 / 10 / 20-second buffer</strong><p>With the dedicated receiver, choose 5, 10 or 20 seconds. Start with 20 seconds for the most headroom.</p></div>
       </div>
     </section>
     <section id="different" class="section">
@@ -337,14 +350,14 @@
           <h3 id="viewing-flow-title">From broadcaster to viewer</h3>
           <div class="flow-shared">
             <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract ST-PortV3.zip into a new folder, launch Start.bat, choose the port, then select a screen region and audio source.</p></article>
-            <article class="step"><span class="step-number">2</span><h3>Send the viewing invitation</h3><p>Broadcaster: copy the complete HTTPS address and email it to the viewer. For browser viewing, use Export Public Certificate to attach the public .cer file as well.</p></article>
+            <article class="step"><span class="step-number">2</span><h3>Send the viewing invitation</h3><p>Copy the complete HTTPS address and email it to the viewer. If they will use Edge or Chrome, or have not decided yet, use Export Public Certificate and attach the public .cer file as well.</p></article>
           </div>
-          <div class="flow-choice"><span>3</span><h3>Choose one way to watch</h3></div>
+          <div class="flow-choice" id="viewing-choice"><span>3</span><h3>Viewer: choose one way to watch</h3></div>
           <div class="flow-fork" aria-hidden="true"><i></i><i></i></div>
           <div class="flow-paths">
             <article class="step flow-path">
               <h3>A. ScreenTransporter receiver</h3>
-              <p class="flow-subtitle">Our dedicated player · no manual certificate import</p>
+              <p class="flow-subtitle">HTTPS link only · no manual certificate import</p>
               <ol>
                 <li>Download and extract the receiver ZIP, then launch its Start batch file.</li>
                 <li>Copy the complete HTTPS address from your invitation, enter it in the receiver and connect.</li>
@@ -354,22 +367,39 @@
             </article>
             <article class="step flow-path">
               <h3>B. Your standard browser</h3>
-              <p class="flow-subtitle">Edge or Chrome · no receiver installation · one-time setup per certificate</p>
-              <ol class="browser-steps">
-                <li><strong>Save the certificate from your email.</strong> Your invitation contains a .cer attachment and an HTTPS viewing link. Save the .cer to Downloads and keep the email for Step 4.</li>
-                <li><strong>Open Certificate Manager.</strong> Copy the address for your browser into its address bar and press Enter.
-                  <div class="browser-addresses">
-                    <div><b>Microsoft Edge</b><code>edge://certificate-manager/localcerts/usercerts</code></div>
-                    <div><b>Google Chrome</b><code>chrome://certificate-manager/localcerts/usercerts</code></div>
-                  </div>
-                </li>
-                <li><strong>Import the certificate.</strong> Click Import beside Trusted Certificates. Locate your saved .cer file, select it, and click Open. The broadcaster’s certificate appears under Trusted Certificates.</li>
-                <li><div class="ready-label">Ready to watch</div><strong>Open the viewing link from your email.</strong> Close certificate details if open. Paste the email’s HTTPS link into the same browser and press Enter. Click Play if prompted.<div class="browser-addresses"><b>Example</b><code>https://67.140.144.164:49888</code></div></li>
+              <p class="flow-subtitle">HTTPS link + public .cer file · no receiver download</p>
+              <ol>
+                <li>Use your existing Microsoft Edge or Google Chrome browser.</li>
+                <li>Import the broadcaster’s public certificate once using the instructions below.</li>
+                <li>Open the HTTPS viewing link in that same browser and watch.</li>
               </ol>
-              <p class="browser-next"><strong>Next time:</strong> Use the same browser. Import again only if you receive a new certificate.</p>
-              <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Step-by-step certificate guide (Edge and Chrome)</a>
+              <a href="#browser">Follow the four browser steps below</a>
             </article>
           </div>
+          <section class="browser-setup" id="browser" aria-labelledby="browser-setup-title">
+            <div class="browser-setup-head">
+              <div>
+                <h3 id="browser-setup-title">Option B: Watch in Edge or Chrome</h3>
+                <p>One-time certificate setup for each certificate. Already imported it? <a href="#ready-to-watch">Go to Step 4</a>.</p>
+              </div>
+              <a class="button secondary" href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Illustrated certificate guide (PDF)</a>
+            </div>
+            <ol class="browser-steps">
+              <li><strong>Save the certificate from your email.</strong> Your invitation contains a .cer attachment and an HTTPS viewing link. Save the .cer to Downloads and keep the email for Step 4.</li>
+              <li><strong>Open Certificate Manager.</strong> Copy the address for your browser into its address bar and press Enter.
+                <div class="browser-addresses">
+                  <div><b>Microsoft Edge</b><code>edge://certificate-manager/localcerts/usercerts</code></div>
+                  <div><b>Google Chrome</b><code>chrome://certificate-manager/localcerts/usercerts</code></div>
+                </div>
+              </li>
+              <li><strong>Import the certificate.</strong> Click Import beside Trusted Certificates. Locate your saved .cer file, select it, and click Open. The broadcaster’s certificate appears under Trusted Certificates. The illustrated guide shows the file-selection window and the completed import.</li>
+              <li id="ready-to-watch"><div class="ready-label">Ready to watch</div><strong>Open the viewing link from your email.</strong> Close certificate details if open. Paste the email’s HTTPS link into the same browser and press Enter. Click Play if prompted.
+                <div class="browser-addresses"><b>Example from the field test (use the link in your own invitation)</b><code>https://67.140.144.164:49888</code></div>
+              </li>
+            </ol>
+            <p class="browser-next"><strong>Next time:</strong> Use the same browser. Import again only if you receive a new certificate.</p>
+            <p class="browser-test"><strong>Tested December 28, 2026:</strong> Edge playback and certificate export were successful. Chrome certificate import was demonstrated; Chrome playback has not yet been confirmed.</p>
+          </section>
           <div class="flow-finish"><strong>Watch and listen.</strong> Either path connects directly to the same broadcaster. When finished, close the viewer; the host stops the broadcast.</div>
         </div>
         <figure id="connection-training" class="connection-training" aria-labelledby="connection-training-title">
@@ -388,7 +418,7 @@
         <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
     </section>
-    <section id="browser" class="section"><div class="wrap"><h2>Browser viewing</h2><p>Received an email with a .cer attachment and an HTTPS viewing link? The illustrated guide walks you through the one-time certificate setup in your browser, with actual screenshots of Certificate Manager, the file-selection window and completed certificate entry. After setup, simply open the viewing link in that browser. The dedicated receiver remains the recommended choice when you want its adjustable playback buffer. The two viewing paths above use the same direct, encrypted connection; the public certificate establishes trust in the host, not viewer authorization.</p><div class="note"><strong>Tested December 28, 2026:</strong> Jim confirmed successful certificate export and smooth video playback in Microsoft Edge. Chrome uses the same Chromium foundation and its certificate import was also demonstrated; full Chrome playback has not yet been confirmed.</div><p><a class="button secondary" href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Illustrated Edge and Chrome certificate guide</a></p></div></section>
+
     <section class="section test" aria-labelledby="test-heading">
       <div class="wrap">
         <div><h2 id="test-heading">Tested across two Internet providers.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
@@ -435,7 +465,7 @@
           <details><summary>Can I use ordinary land-based Internet?</summary><p>Yes. Fiber, cable and other suitable Internet connections can be used at either end. Starlink was simply a convenient second ISP for the field test. A reachable broadcaster and sufficient bandwidth are what matter.</p></details>
           <details><summary>Do I need a static public IP address?</summary><p>No. A dynamically assigned, reachable public IPv4 address works. If your ISP changes the address, update the broadcaster's advertised address, share the new HTTPS address with the viewer and reconnect. For browser viewing, export the current public certificate if the broadcaster IP or certificate changes. Carrier-grade NAT or other upstream restrictions may prevent incoming connections; check with your ISP if the broadcaster is not reachable.</p></details>
           <details><summary>Can I choose the port?</summary><p>Yes. The current broadcaster supports selectable listening and advertised ports in the dynamic/private-use range (49152–65535). Choose an available port that matches your authorized network configuration. The receiver uses the complete HTTPS address supplied by the broadcaster. Port selection is not viewer authentication.</p></details>
-          <details><summary>Can I watch without installing the receiver?</summary><p>Yes. Your broadcaster emails you a public .cer attachment and an HTTPS viewing link. Follow the four steps above: save the attachment, open Certificate Manager in Edge or Chrome, import the .cer, then open the link in the same browser. Edge playback is confirmed. Chrome certificate import has also been demonstrated; Chrome playback and Firefox playback are not yet confirmed. Use the <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">illustrated certificate guide</a>. The certificate establishes trust in the broadcaster, not the viewer's identity. A port-only change does not require a new certificate if the same certificate and IP remain in use.</p></details>
+          <details><summary>Can I watch without installing the receiver?</summary><p>Yes. Your broadcaster emails you a public .cer attachment and an HTTPS viewing link. Follow the <a href="#browser">four browser steps</a>: save the attachment, open Certificate Manager in Edge or Chrome, import the .cer, then open the link in the same browser. Edge playback is confirmed. Chrome certificate import has also been demonstrated; Chrome playback and Firefox playback are not yet confirmed. Use the <a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">illustrated certificate guide</a>. The certificate establishes trust in the broadcaster, not the viewer's identity. A port-only change does not require a new certificate if the same certificate and IP remain in use.</p></details>
           <details><summary>Which buffer should I select?</summary><p>Start with 20 seconds for the most headroom against variations in delivery. A 5- or 10-second buffer is available when less playback delay is preferred and the connection can sustain it. Buffering does not compensate for a persistently insufficient connection.</p></details>
           <details><summary>Does the viewer control my desktop?</summary><p>No. The receiver is a read-only viewer. It does not send keyboard or mouse actions to the broadcaster. Share only the intended screen region and audio.</p></details>
           <details><summary>How is the Internet Edition different from the LAN Edition?</summary><p>The LAN Edition is intended for local multi-receiver broadcasting. The Internet Edition is a direct, one-receiver connection with independent buffering over HTTPS. It does not need to maintain playback alignment across several viewers, while audio/video synchronization within its stream remains intact. Jim described the resulting burn-in experience as feeling like direct media playback. They have separate software packages and documentation.</p></details>
