@@ -42,11 +42,13 @@ Jim confirmed that V3's public certificate export worked and Microsoft Edge play
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
 - [Comparison and Differentiation (PDF, V3 update)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
 - [Illustrated Edge and Chrome Certificate Guide (PDF)](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk)
-- [Internet Edition Google Drive](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
+- [All manuals and documentation (Google Drive)](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK)
 - [Tested source baseline and build provenance](docs/BASELINE.md)
 - [Dependencies and distribution notes](docs/DEPENDENCIES.md)
 
 ## Current Windows x64 packages — V3 release
+
+[Internet Edition Google Drive — both ZIP packages and documentation](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
 
 - [ST-PortV3.zip (selectable ports and public certificate export; FFmpeg included, 161.2 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
 - [Receiver ZIP (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
