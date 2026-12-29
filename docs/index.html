@@ -172,13 +172,16 @@
     .training-phase header{padding:10px 14px;background:#eaf4f7;border:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
     .training-phase header h4{margin:0;color:var(--ink);font-size:16px}
     .training-phase header span{font-size:12px;font-weight:700;color:var(--blue-deep)}
-    .training-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .training-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr}
     .training-steps li{display:grid;grid-template-columns:29px 1fr;align-content:start;gap:10px;padding:13px 14px;border-top:1px solid #edf2f4}
-    .training-steps li:nth-child(even){border-left:1px solid #edf2f4}
-    .training-steps li:last-child:nth-child(odd){grid-column:1/-1}
+    
+    
     .training-number{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:white;background:#12677d;font-weight:750;font-size:13px}
     .training-steps b{display:block;line-height:1.3;font-size:15px;margin-bottom:3px}
     .training-steps p{margin:0;font-size:14px;line-height:1.45}
+      .training-steps li>div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:start}
+      .training-pdf-link{display:block;margin-top:10px;font-weight:700}
+      @media(max-width:650px){.training-steps li>div{grid-template-columns:1fr;gap:2px}}
     .training-phase:nth-child(2) header{background:#e8effa}
     .training-phase:nth-child(2) .training-number{background:#3e6396}
     .training-phase:nth-child(3) header{background:#e8f6f0}
@@ -187,7 +190,7 @@
     .training-milestone{background:#f1f7fa}
     .training-phase:nth-child(3) .training-milestone{background:#edf8f2}
     .connection-training figcaption{padding:14px 24px;background:#e9f4f6;border-top:1px solid var(--line);font-size:13px;color:var(--text)}
-    @media(max-width:650px){.training-head{padding:18px 14px 6px}.training-map{padding:12px 14px;grid-template-columns:1fr;gap:3px}.training-node{min-height:0;padding:9px 12px;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start}.training-node .laptop-icon,.training-node .router-icon,.training-cloud{margin:0;width:62px;flex-shrink:0}.training-cloud{height:25px}.training-node small{margin-left:auto;text-align:right}.training-arrow{transform:rotate(90deg);line-height:1}.training-groups{padding:0 14px 15px}.training-steps{grid-template-columns:1fr}.training-steps li:nth-child(even){border-left:0}.connection-training figcaption{padding:13px 14px}}
+    @media(max-width:650px){.training-head{padding:18px 14px 6px}.training-map{padding:12px 14px;grid-template-columns:1fr;gap:3px}.training-node{min-height:0;padding:9px 12px;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start}.training-node .laptop-icon,.training-node .router-icon,.training-cloud{margin:0;width:62px;flex-shrink:0}.training-cloud{height:25px}.training-node small{margin-left:auto;text-align:right}.training-arrow{transform:rotate(90deg);line-height:1}.training-groups{padding:0 14px 15px}.training-steps{grid-template-columns:1fr}.connection-training figcaption{padding:13px 14px}}
 
     .training-failure{display:grid;grid-template-columns:minmax(112px,144px) minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid #ead2c7;border-left:4px solid #b45b3a;margin:0;background:#fff4ee;padding:12px 14px;line-height:1.4}
     .training-fail-label{color:#9a4128;font-size:12px;font-weight:780;padding-top:2px}
@@ -366,7 +369,7 @@
             <section class="training-phase"><header><h4>Establish HTTPS</h4><span>Receiver ↔ broadcaster</span></header><ol class="training-steps" start="8"><li><span class="training-number" aria-hidden="true">8</span><div><b>Begin TLS</b><p>The receiver sends a TLS ClientHello; the endpoints negotiate encryption parameters and key exchange.</p></div></li><li><span class="training-number" aria-hidden="true">9</span><div><b>Present host credentials</b><p>The broadcaster presents its certificate and proves possession of the corresponding private key.</p></div></li><li><span class="training-number" aria-hidden="true">10</span><div><b>Validate the certificate</b><p>The viewer’s browser checks the host certificate against trusted certificates, the destination identity and validity.</p></div></li><li class="training-milestone"><span class="training-number" aria-hidden="true">11</span><div><b>TLS handshake complete</b><p>The endpoints confirm the handshake and derive session traffic keys. HTTPS is ready.</p></div></li></ol><aside class="training-failure"><span class="training-fail-label">If step 10 fails</span><div><b>HTTPS certificate error</b><p>An untrusted, expired or mismatched host certificate can stop TLS despite an established TCP connection. Encrypted streaming does not begin.</p></div></aside></section>
             <section class="training-phase"><header><h4>Deliver the broadcast</h4><span>Broadcaster → receiver</span></header><ol class="training-steps" start="12"><li><span class="training-number" aria-hidden="true">12</span><div><b>Encrypted media flows</b><p>The receiver requests the stream over HTTPS. The broadcaster encrypts the video and audio; the receiver decrypts, buffers and plays them.</p></div></li></ol></section>
           </div>
-          <figcaption><strong>TCP first, TLS second, media third.</strong> The illustrated first step is the standard-browser path. The dedicated ScreenTransporter receiver handles host-certificate trust itself; no manual browser import is needed. Certificate validation authenticates the host, not the individual viewer.</figcaption>
+          <figcaption><strong>TCP first, TLS second, media third.</strong> The illustrated first step is the standard-browser path. The dedicated ScreenTransporter receiver handles host-certificate trust itself; no manual browser import is needed. Certificate validation authenticates the host, not the individual viewer.<a class="training-pdf-link" href="https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk">Download the standalone training PDF</a></figcaption>
         </figure>
         <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
