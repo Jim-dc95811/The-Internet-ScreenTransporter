@@ -26,6 +26,33 @@
     .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;min-height:48px;padding:10px 19px;font-weight:700;border-radius:8px;text-decoration:none;line-height:1.35;transition:background .15s}
     .primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-deep)}.secondary{border-color:var(--line);color:var(--ink);background:#fff}.secondary:hover{background:var(--pale)}
     figure{margin:0}.hero-image{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #bedbe2}
+    /* Streaming paths: compare the same endpoints, with and without a third-party platform. */
+    .stream-comparison{margin:0 0 30px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#f8fbfc}
+    .stream-comparison h2{font-size:clamp(20px,2.5vw,27px);line-height:1.2;letter-spacing:-.025em;margin:0 0 20px}
+    .stream-paths{display:grid;gap:17px}
+    .stream-path h3{font-size:15px;line-height:1.25;margin:0 0 9px}
+    .stream-nodes{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr) 25px minmax(0,1.3fr) 25px minmax(0,1fr) 25px minmax(0,1fr);align-items:stretch}
+    .stream-node{display:grid;place-content:center;text-align:center;gap:2px;min-height:65px;padding:9px 5px;border:1px solid #b6cbd3;background:#fff;border-radius:8px;line-height:1.24;font-size:clamp(13px,1.6vw,16px);font-weight:700}
+    .stream-node small{font-size:12px;color:var(--muted);font-weight:500}
+    .stream-platform{background:#fff4e4;color:#825316;border-color:#dbb47e}
+    .stream-arrow{display:grid;place-items:center;color:#758b96;font-size:22px;line-height:1;font-weight:650}
+    .stream-direct .stream-node{background:#eaf6f7;border-color:#8dbfca;color:var(--blue-deep)}
+    .stream-direct .stream-arrow{color:var(--blue);font-weight:800}
+    .stream-direct .stream-internet{grid-column:3/8}
+    .stream-comparison figcaption{margin:17px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:15px;color:var(--text)}
+    .stream-comparison figcaption strong{color:var(--ink)}
+    @media(max-width:650px){
+      .stream-comparison{padding:15px;margin-bottom:23px}
+      .stream-comparison h2{margin-bottom:15px}
+      .stream-paths{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .stream-path h3{font-size:13px;min-height:34px;display:flex;align-items:end}
+      .stream-nodes{grid-template-columns:1fr;grid-template-rows:56px 18px 46px 18px 56px 18px 46px 18px 56px}
+      .stream-node{min-height:0;font-size:13px;padding:5px 3px}
+      .stream-node small{font-size:11px}
+      .stream-arrow{transform:rotate(90deg);font-size:19px}
+      .stream-direct .stream-internet{grid-column:auto;grid-row:3/8}
+      .stream-comparison figcaption{font-size:14px}
+    }
     .labels{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;gap:18px;color:var(--ink);font-size:15px}.labels strong{display:block;font-size:17px}.labels span{display:block;color:var(--muted)}.labels div:last-child{text-align:right}
     .section{padding-block:54px;border-top:1px solid var(--line)}.section h2{font-size:clamp(27px,3.5vw,38px);line-height:1.16;letter-spacing:-.022em;margin-bottom:16px}.section h3{font-size:19px;line-height:1.25;margin-bottom:10px}.section p{color:var(--text)}
     .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;background:var(--pale);border:1px solid #d2e9ef;border-radius:12px;padding:24px;margin-top:32px}
@@ -148,6 +175,30 @@
         <a class="button primary" href="#downloads">Get the software</a>
         <a class="button secondary" href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">User manual</a>
       </div>
+      <figure class="stream-comparison" id="streaming-comparison" aria-labelledby="streaming-comparison-title">
+        <h2 id="streaming-comparison-title">The difference: no middleman</h2>
+        <div class="stream-paths">
+          <div class="stream-path">
+            <h3>Conventional streaming (platform-based)</h3>
+            <div class="stream-nodes" role="img" aria-label="Computer to Internet to streaming platform to Internet to computer.">
+              <div class="stream-node">Computer<small>Broadcaster</small></div><span class="stream-arrow" aria-hidden="true">→</span>
+              <div class="stream-node">Internet</div><span class="stream-arrow" aria-hidden="true">→</span>
+              <div class="stream-node stream-platform">Streaming platform</div><span class="stream-arrow" aria-hidden="true">→</span>
+              <div class="stream-node">Internet</div><span class="stream-arrow" aria-hidden="true">→</span>
+              <div class="stream-node">Computer<small>Viewer</small></div>
+            </div>
+          </div>
+          <div class="stream-path stream-direct">
+            <h3>ScreenTransporter Internet Edition</h3>
+            <div class="stream-nodes" role="img" aria-label="Computer to Internet to computer. Direct encrypted HTTPS connection.">
+              <div class="stream-node">Computer<small>Broadcaster</small></div><span class="stream-arrow" aria-hidden="true">→</span>
+              <div class="stream-node stream-internet">Internet<small>Direct HTTPS connection</small></div><span class="stream-arrow" aria-hidden="true">→</span>
+              <div class="stream-node">Computer<small>Viewer</small></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>Same Internet. No third-party streaming platform.</strong> With ScreenTransporter, your broadcasting PC is the media server.</figcaption>
+      </figure>
       <figure>
         <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
         <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote viewing PC</strong><span>Any suitable Internet connection</span></div></figcaption>
