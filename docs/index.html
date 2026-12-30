@@ -349,7 +349,7 @@
         <div class="viewing-flow" aria-labelledby="viewing-flow-title">
           <h3 id="viewing-flow-title">From broadcaster to viewer</h3>
           <div class="flow-shared">
-            <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Extract ScreenTransporter IE-Broadcaster.zip into a new folder, launch Start.bat, choose the port, then select a screen region and audio source.</p></article>
+            <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Complete the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Broadcaster Installation Manual</a>. Launch Start.bat, enter the listening port and public IPv4 address, select the audience network, then prepare your source and select a screen region and audio source.</p></article>
             <article class="step"><span class="step-number">2</span><h3>Send the viewing invitation</h3><p>Copy the complete HTTPS address and email it to the viewer. If they will use Edge or Chrome, or have not decided yet, use Export Public Certificate and attach the public .cer file as well.</p></article>
           </div>
           <div class="flow-choice" id="viewing-choice"><span>3</span><h3>Viewer: choose one way to watch</h3></div>
@@ -361,7 +361,7 @@
               <ol>
                 <li>Download and extract the receiver ZIP, then launch its Start batch file.</li>
                 <li>Copy the complete HTTPS address from your invitation, enter it in the receiver and connect.</li>
-                <li>Select the recommended 20-second buffer and watch.</li>
+                <li>Open Controls &amp; information, select the recommended 20-second playback buffer and watch.</li>
               </ol>
               <a href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download the receiver</a>
             </article>
@@ -371,7 +371,7 @@
               <ol>
                 <li>Use your existing Microsoft Edge or Google Chrome browser.</li>
                 <li>Import the broadcaster’s public certificate once using the instructions below.</li>
-                <li>Open the HTTPS viewing link in that same browser, select the recommended 20-second buffer and watch.</li>
+                <li>Open the HTTPS viewing link in that same browser. Under Controls &amp; information, select the recommended 20-second playback buffer and watch.</li>
               </ol>
               <a href="#browser">Follow the four browser steps below</a>
             </article>
@@ -413,7 +413,7 @@
             <section class="training-phase"><header><h4>Establish HTTPS</h4><span>Receiver ↔ broadcaster</span></header><ol class="training-steps" start="8"><li><span class="training-number" aria-hidden="true">8</span><div><b>Begin TLS</b><p>The receiver sends a TLS ClientHello; the endpoints negotiate encryption parameters and key exchange.</p></div></li><li><span class="training-number" aria-hidden="true">9</span><div><b>Present host credentials</b><p>The broadcaster presents its certificate and proves possession of the corresponding private key.</p></div></li><li><span class="training-number" aria-hidden="true">10</span><div><b>Validate the certificate</b><p>The viewer’s browser checks the host certificate against trusted certificates, the destination identity and validity.</p></div></li><li class="training-milestone"><span class="training-number" aria-hidden="true">11</span><div><b>TLS handshake complete</b><p>The endpoints confirm the handshake and derive session traffic keys. HTTPS is ready.</p></div></li></ol><aside class="training-failure"><span class="training-fail-label">If step 10 fails</span><div><b>HTTPS certificate error</b><p>An untrusted, expired or mismatched host certificate can stop TLS despite an established TCP connection. Encrypted streaming does not begin.</p></div></aside></section>
             <section class="training-phase"><header><h4>Deliver the broadcast</h4><span>Broadcaster → receiver</span></header><ol class="training-steps" start="12"><li><span class="training-number" aria-hidden="true">12</span><div><b>Encrypted media flows</b><p>The receiver requests the stream over HTTPS. The broadcaster encrypts the video and audio; the receiver decrypts, buffers and plays them.</p></div></li></ol></section>
           </div>
-          <figcaption><strong>TCP first, TLS second, media third.</strong> The illustrated first step is the standard-browser path. The dedicated ScreenTransporter receiver handles host-certificate trust itself; no manual browser import is needed. Certificate validation authenticates the host, not the individual viewer.<a class="training-pdf-link" href="https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk">Download the standalone training PDF</a></figcaption>
+          <figcaption><strong>TCP first, TLS second, media third.</strong> The illustrated first step is the standard-browser path. The dedicated ScreenTransporter receiver handles host-certificate trust itself; no manual browser import is needed. Certificate validation authenticates the host, not the individual viewer.<a class="training-pdf-link" href="https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk">Download the standalone training PDF</a><a class="training-pdf-link" href="https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk">Download the widescreen 12-step training PDF</a><a class="training-pdf-link" href="https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk">Download the direct HTTPS connection diagram (PDF)</a></figcaption>
         </figure>
         <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
       </div>
@@ -448,7 +448,7 @@
           <article class="doc"><h3>Broadcaster Installation Manual</h3><p>Download and extract the broadcaster, select an available TCP port, and configure the ISP router's port forward.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Receiver Installation Manual</h3><p>Choose the dedicated receiver or install the certificate in Edge or Chrome. Illustrated, step-by-step instructions for viewers only.</p><a href="https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Browser Certificate Guide</h3><p>Four viewer steps for Edge or Chrome: save the .cer, open Certificate Manager, import the certificate and open the viewing link. Actual screenshots show the file selection and completed entry.</p><a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, endpoint encryption and decryption, direct HTTPS transport, independent receiver buffering, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, endpoint encryption and decryption, direct HTTPS transport, adjustable buffering in both viewing options, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Technical Reference</h3><p>Architecture, media pipeline, selectable ports, transport and engineering baseline.</p><a href="https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Applications and Use Cases</h3><p>Ideas for direct Internet broadcasting and remote viewing.</p><a href="https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
