@@ -35,7 +35,8 @@ Jim confirmed that V3's public certificate export worked and Microsoft Edge play
 - [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/)
 
 - [User Manual (PDF, V3 update)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk)
-- [Installation Manual (PDF, V3 update)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk)
+- [Broadcaster Installation Manual (PDF)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk) — software installation, port selection and host port forwarding.
+- [Receiver Installation Manual (PDF)](https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk) — dedicated receiver installation or illustrated Edge/Chrome certificate installation.
 - [Theory of Operation (PDF, V3 update)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference (PDF, V3 update)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
