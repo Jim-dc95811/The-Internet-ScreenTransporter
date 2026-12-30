@@ -8,7 +8,7 @@ ScreenTransporter HTTPS Internet Edition is a free Windows software package that
 
 - Selectable broadcaster TCP listening and advertised ports in the private-use range (49152–65535); default listener 64444. The receiver accepts the complete HTTPS endpoint without changes.
 - No static public IP required. A dynamically assigned, reachable public IPv4 address works; if it changes, update the broadcaster's advertised address, share the new HTTPS endpoint and reconnect. Carrier-grade NAT or upstream restrictions may prevent incoming connections.
-- One viewer at a time; the dedicated Internet receiver has independent 5, 10 or 20 second playback buffering. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
+- One viewer at a time; both the dedicated receiver and Edge/Chrome offer the same independent 5, 10 or 20 second playback buffer. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
 - No LAN group playback clock: the one Internet receiver controls its buffer and playback timeline independently. During burn-in, Jim reported viewing that felt like direct media playback rather than screen capture; the original capture/encode pipeline and intra-stream audio/video synchronization remain. This is an operator observation, not a measured performance comparison.
 - 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
 - Automatic broadcaster certificate memory in the dedicated receiver with no manual pairing code.
@@ -28,7 +28,7 @@ Following the successful fixed-port test, Jim reported continued perfect behavio
 
 ## V3 release — December 28, 2026
 
-Jim confirmed that V3's public certificate export worked and Microsoft Edge played the stream successfully. The Chrome screenshot demonstrates successful certificate import, not yet confirmed playback. V3 retains selectable ports and one-viewer operation. Its public certificate is shareable; its private key stays on the broadcaster. A change of port alone does not require a different certificate if the IP and certificate remain the same. The dedicated receiver ZIP is unchanged and remains recommended for its independent adjustable buffer.
+Jim confirmed that V3's public certificate export worked and Microsoft Edge played the stream successfully. The Chrome screenshot demonstrates successful certificate import, not yet confirmed playback. V3 retains selectable ports and one-viewer operation. Its public certificate is shareable; its private key stays on the broadcaster. A change of port alone does not require a different certificate if the IP and certificate remain the same. The dedicated receiver ZIP is unchanged. Both viewing options provide the same Playback buffer dropdown under Controls & information (20 seconds recommended).
 
 ## Documentation
 
@@ -44,6 +44,9 @@ Jim confirmed that V3's public certificate export worked and Microsoft Edge play
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
 - [Comparison and Differentiation (PDF, V3 update)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
 - [Illustrated Edge and Chrome Certificate Guide (PDF)](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk)
+- [Direct HTTPS Connection Diagram (PDF)](https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk)
+- [12-Step Connection Process (PDF)](https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk)
+- [12-Step Connection Process — Widescreen (PDF)](https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk)
 - [All manuals and documentation (Google Drive)](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK)
 - [Tested source baseline and build provenance](docs/BASELINE.md)
 - [Dependencies and distribution notes](docs/DEPENDENCIES.md)
