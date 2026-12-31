@@ -4,7 +4,7 @@
 
 ScreenTransporter turns your computer into a live Internet broadcasting station for one remote viewer. Select a screen region, send the viewer your HTTPS address, and share the experience as you move between sources. The host PC is the media server; the viewer watches without controlling the desktop.
 
-[Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) · [Watch the demonstration: Screen Sharing Directly Across the Raw Internet](https://www.youtube.com/watch?v=Bx08G0elVgY) · [Installation and user manuals](#documentation) · [Developer notes](docs/DEVELOPMENT.md)
+[Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) · [Watch the demonstration: Screen Sharing Directly Across the Raw Internet](https://www.youtube.com/watch?v=Bx08G0elVgY) · [Installation and user manuals](#documentation) · [Developer notes](docs/DEVELOPMENT.md) · [Official V3 release](https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/releases/tag/ST-PortV3)
 
 ## Download V3 — Windows x64
 
@@ -28,14 +28,14 @@ Broadcaster ──────────────────────�
 capture + encode + encrypt       decrypt + buffer + play
 ```
 
-The viewer initiates the connection. The host's router forwards the selected external TCP port to the broadcaster's private IP and listening port. The host requires a reachable public IPv4 address (dynamic is fine); the receiver does not need port forwarding. Carrier-grade NAT or upstream filtering can prevent inbound connections to the host.
+The viewer initiates the connection. The host's router forwards the selected external TCP port to the broadcaster's private IP and listening port. Choose an unused port during installation; using the same number for both ports is simplest, but translation is supported. The host requires a reachable public IPv4 address (dynamic is fine); the receiver does not need port forwarding. Carrier-grade NAT or upstream filtering can prevent inbound connections to the host.
 
 - **Media:** 720p / 30 FPS, VP8 video + Opus audio, timestamped WebM.
 - **Transport:** HTTPS/TLS over TCP; endpoint encryption and decryption, no external media relay or signaling service.
 - **Ports:** Selectable listening and advertised TCP ports, 49152–65535; default broadcaster listener 64444. Send the complete HTTPS address to the viewer.
 - **Playback:** One logical viewer, independently adjustable 5 / 10 / 20-second buffer in both viewing options. Start with 20 seconds for Internet viewing. No LAN group playback clock.
 - **Data:** No routine recording of media by ScreenTransporter; standard browsers retain their normal cache and history. No remote desktop control.
-- **Certificate trust:** Dedicated receiver remembers the broadcaster certificate on first successful connection. Edge/Chrome use the exported public `.cer`. TLS protects the connection; the viewer lease restricts concurrency, not individual viewer identity.
+- **Certificate trust:** The dedicated receiver learns and remembers the broadcaster certificate after the first successful service check. Edge/Chrome use the exported public `.cer`; the private key stays on the broadcaster. A port change alone does not require a new certificate for the same IP and certificate. TLS protects the connection; the viewer lease restricts concurrency, not individual viewer identity.
 
 ### Two ways to watch
 
@@ -70,14 +70,16 @@ The original [Windows build workflow](.github/workflows/windows.yml) is preserve
 
 ## Documentation
 
+The manuals and reference PDFs reflect the official V3 release and were reviewed December 31, 2026. The installation and user manuals are separate for each role. The documents are maintained in Google Drive; the links below point to the current PDFs.
+
 | | Installation | Operation |
 | --- | --- | --- |
 | Broadcaster | [Installation Manual (PDF)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk) | [User Manual (PDF)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk) |
 | Receiver | [Installation Manual (PDF)](https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk) | [User Manual (PDF)](https://drive.google.com/file/d/1Z1V54SIZ366r0nr2agcbbUHJS2cHNz8I/view?usp=drivesdk) |
 
 - [Illustrated Edge and Chrome Certificate Guide (PDF)](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk)
-- [Theory of Operation (PDF)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
-- [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
+- [Theory of Operation — V3, rev. 1.1 (PDF)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Technical Reference — V3, rev. 1.4 (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Direct HTTPS Connection Diagram (PDF)](https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk)
 - [12-Step Connection Process (PDF)](https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk) · [Widescreen (PDF)](https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)

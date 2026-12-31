@@ -1,4 +1,4 @@
-# Tested Direct Edition source baseline
+# V3 release provenance and historical Direct Edition baseline
 
 This repository preserves the original HTTPS Internet Direct Edition source tested on December 27, 2026. The officially released V3 broadcaster is distributed as the exact ST-PortV3.zip field-tested by Jim. On December 31, 2026, the archive was retrieved and verified against its SHA-256, and its 26 application/source/notice files were copied byte-for-byte into [the V3 source snapshot](../source/v3-broadcaster/). The original Direct Edition source and workflow remain unchanged.
 
@@ -29,9 +29,11 @@ ST-Port.zip (December 27, 2026), 163,881,188 bytes; SHA-256 `ce0974bd5b58f408a78
 
 ## Field-test evidence
 
-See the dated field-validation section of the [Theory of Operation](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk). Raw packet captures and endpoint-identifying screenshots are not public source or distribution assets.
+See the dated field-validation section of the [Theory of Operation — V3, rev. 1.1](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk). Raw packet captures and endpoint-identifying screenshots are not public source or distribution assets.
 
 At 6:42 p.m. Eastern, Jim reported that the connection was still running strong. A second capture spanning 14.499 seconds included 1,594 captured packets, 7,084,773 bytes of outgoing TCP payload on the broadcaster port and 825 returning ACK-bearing packets. These capture-level observations corroborate ongoing transfer; they do not establish full-session receiver uptime or measure audiovisual timing.
+
+On December 28 at 6:36 p.m. Eastern, the ST-PortV3 broadcaster showed 2:43:52 on air, 2,163.0 MB published, one viewer and TCP port 49888. Jim reported smooth playback. The dashboard checkpoint and operator observation are not an independent measurement of uninterrupted receiver uptime. The [Technical Reference — V3, rev. 1.4](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk) and Theory of Operation were revised on December 31 to incorporate the V3 evidence and verified source snapshot.
 
 ## Current receiver package
 
