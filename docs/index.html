@@ -183,6 +183,52 @@
     .connection-example figcaption span{display:block;font-size:14px;line-height:1.45}
     .connection-example figcaption a{display:inline-block;margin-top:9px;font-weight:700;font-size:14px}
     @media(max-width:740px){.example-grid{grid-template-columns:1fr;gap:15px}.connection-examples{margin-bottom:23px}.connection-example figcaption{padding:13px 15px}}
+    /* An illustrative cellular-data path: actual intermediaries are networking infrastructure, not media relays. */
+    .cellular-path{margin:22px 0 0;border:1px solid #b9d6de;border-radius:14px;overflow:hidden;background:#f5fafb}
+    .cellular-head{padding:20px 23px 12px}
+    .cellular-head h3{font-size:clamp(21px,2.6vw,26px);line-height:1.22;letter-spacing:-.025em;margin:0 0 5px}
+    .cellular-head p{font-size:15px;line-height:1.45;color:var(--text);margin:0}
+    .cellular-promise{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:#00576d;color:white;padding:13px 16px;margin:0 22px 17px;border-radius:8px}
+    .cellular-promise strong{font-size:17px;line-height:1.3;letter-spacing:.015em}
+    .cellular-promise span{font-size:14px;line-height:1.4;color:#e4f5f8}
+    .cellular-track{display:grid;grid-template-columns:minmax(0,1.22fr) 19px minmax(0,1fr) 19px minmax(0,.92fr) 19px minmax(0,1fr) 19px minmax(0,.92fr) 19px minmax(0,1.22fr);align-items:stretch;gap:4px;padding:0 22px}
+    .cellular-node{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;min-width:0;background:white;border:1px solid #c7dce2;border-radius:9px;padding:10px 8px 12px;line-height:1.35}
+    .cellular-node.endpoint{border-color:#78b2bf;background:#fff}
+    .cellular-node strong{display:block;color:var(--ink);font-size:14px;margin:6px 0 4px;line-height:1.3}
+    .cellular-node small{font-size:12px;line-height:1.35;color:var(--muted);display:block}
+    .cellular-visual{height:82px;width:100%;display:grid;place-items:center}
+    .cellular-device-shot{align-self:stretch;width:100%;height:82px;border-radius:5px;background-image:url("site-assets/pc-to-smartphone-v6.webp");background-size:200% auto;background-repeat:no-repeat;background-position:left center}
+    .cellular-device-shot.mobile-shot{background-position:right center}
+    .cellular-node .router-icon{width:61px;height:20px;margin:10px auto 0}
+    .cellular-arrow{display:grid;place-items:center;font-size:21px;font-weight:800;line-height:1;color:var(--blue-deep)}
+    .cellular-globe{position:relative;width:53px;height:53px;border:2px solid #426772;border-radius:50%;background:#e7f4f6}
+    .cellular-globe:before{content:"";position:absolute;inset:-2px 12px;border:1.5px solid #426772;border-radius:50%}
+    .cellular-globe:after{content:"";position:absolute;top:16px;left:3px;right:3px;height:17px;border-top:1.5px solid #426772;border-bottom:1.5px solid #426772}
+    .cellular-carrier{display:grid;gap:4px;width:61px}
+    .cellular-carrier i{display:block;position:relative;height:14px;border:1.5px solid #426772;border-radius:4px;background:#dcecf0}
+    .cellular-carrier i:after{content:"";position:absolute;right:6px;top:4px;width:4px;height:4px;border-radius:50%;background:#007d87;box-shadow:-8px 0 #007d87}
+    .cellular-tower{position:relative;width:70px;height:65px}
+    .cellular-tower .mast{position:absolute;left:18px;right:18px;bottom:2px;height:43px;background:#426772;clip-path:polygon(50% 0%,94% 100%,79% 100%,67% 72%,33% 72%,21% 100%,6% 100%);z-index:2}
+    .cellular-tower .mast:after{content:"";position:absolute;inset:15px 11px 15px;background:#f5fafb;clip-path:polygon(50% 0,100% 100%,0 100%)}
+    .cellular-tower .radio{position:absolute;top:2px;left:19px;width:32px;height:32px;border:2px solid transparent;border-left-color:#00849b;border-right-color:#00849b;border-radius:50%}
+    .cellular-tower .radio.wide{left:9px;top:-3px;width:52px;height:43px}
+    .cellular-tower .radio-dot{position:absolute;top:15px;left:32px;width:6px;height:6px;background:#00576d;border-radius:50%;z-index:3}
+    .cellular-directions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 22px}
+    .cellular-direction{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:7px;background:#e4f3f3;font-size:13px;line-height:1.35;color:#005a63;border:1px solid #abd4d6}
+    .cellular-direction.request{background:#edf2fa;border-color:#c9d8ed;color:#3e587a}
+    .cellular-direction b{font-size:20px;line-height:1;flex-shrink:0}
+    .cellular-path>figcaption{padding:12px 22px 15px;border-top:1px solid #d6e4e8;background:white;font-size:14px;line-height:1.5;color:var(--text)}
+    .cellular-path>figcaption strong{color:var(--ink)}
+    @media(max-width:900px){
+      .cellular-head{padding:17px 15px 11px}.cellular-promise{margin:0 14px 14px;padding:12px;gap:4px}
+      .cellular-track{grid-template-columns:minmax(0,1fr);gap:2px;padding:0 14px}
+      .cellular-node{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:10px 12px}
+      .cellular-visual{width:85px;height:62px;flex-shrink:0}
+      .cellular-device-shot{height:62px;background-size:200% auto}
+      .cellular-node strong{margin:0 0 3px}.cellular-arrow{transform:rotate(90deg);height:22px;font-size:20px}
+      .cellular-directions{grid-template-columns:1fr;gap:7px;margin:12px 14px}
+      .cellular-path>figcaption{padding:12px 15px 14px}
+    }
     .test-metric{display:grid;grid-template-columns:1fr 1fr;gap:16px}.test-metric div{border-top:1px solid #54717e;padding-top:14px}.test-metric strong{font-size:29px;line-height:1.1;display:block;color:white}.test-metric span{color:#d4e8ee;font-size:14px}
     .downloads{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}.download{border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;background:white}.download h3{font-size:23px}.file-meta{font-size:14px;color:var(--muted);margin-bottom:14px}.download p{flex:1}.download .button{align-self:flex-start}
     .note{border-left:4px solid #6296a3;background:var(--pale);padding:17px 20px;border-radius:0 8px 8px 0;color:var(--text);margin:22px 0 0}
@@ -308,6 +354,49 @@
             <figcaption><strong>PC to smartphone</strong><span>With V6, watch from outdoors or anywhere with suitable Internet access using Android Chrome or iPhone Safari. Illustration of a mobile viewing scenario.</span><a href="#android">Android Chrome</a> &nbsp;·&nbsp; <a href="#iphone">iPhone Safari</a></figcaption>
           </figure>
         </div>
+        <figure class="cellular-path" id="cellular-connection" aria-labelledby="cellular-connection-title">
+          <div class="cellular-head">
+            <h3 id="cellular-connection-title">How the stream reaches a smartphone on cellular data</h3>
+            <p>The mobile viewer connects to the broadcaster over the ordinary Internet and the carrier's cellular network.</p>
+          </div>
+          <div class="cellular-promise"><strong>NO MIDDLEMAN STREAMING SERVICE</strong><span>The broadcasting PC itself is the media server.</span></div>
+          <div class="cellular-track" aria-label="Example cellular data path from the broadcasting PC to the smartphone">
+            <div class="cellular-node endpoint">
+              <div class="cellular-visual"><span class="cellular-device-shot" aria-hidden="true"></span></div>
+              <div><strong>Broadcasting PC</strong><small>Captures, encodes and encrypts picture and sound</small></div>
+            </div>
+            <div class="cellular-arrow" aria-hidden="true">→</div>
+            <div class="cellular-node">
+              <div class="cellular-visual"><span class="router-icon" aria-hidden="true"><span class="router-leds"></span></span></div>
+              <div><strong>Home router &amp; ISP</strong><small>One TCP port forward at the broadcaster</small></div>
+            </div>
+            <div class="cellular-arrow" aria-hidden="true">→</div>
+            <div class="cellular-node">
+              <div class="cellular-visual"><span class="cellular-globe" aria-hidden="true"></span></div>
+              <div><strong>Public Internet</strong><small>Routes encrypted network traffic</small></div>
+            </div>
+            <div class="cellular-arrow" aria-hidden="true">→</div>
+            <div class="cellular-node">
+              <div class="cellular-visual"><span class="cellular-carrier" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div><strong>Cellular carrier</strong><small>Forwards traffic to the mobile network</small></div>
+            </div>
+            <div class="cellular-arrow" aria-hidden="true">→</div>
+            <div class="cellular-node">
+              <div class="cellular-visual"><span class="cellular-tower" aria-hidden="true"><span class="radio wide"></span><span class="radio"></span><span class="radio-dot"></span><span class="mast"></span></span></div>
+              <div><strong>Cell tower</strong><small>4G / 5G wireless link</small></div>
+            </div>
+            <div class="cellular-arrow" aria-hidden="true">→</div>
+            <div class="cellular-node endpoint">
+              <div class="cellular-visual"><span class="cellular-device-shot mobile-shot" aria-hidden="true"></span></div>
+              <div><strong>Smartphone</strong><small>Android Chrome or iPhone Safari decrypts, buffers and plays</small></div>
+            </div>
+          </div>
+          <div class="cellular-directions">
+            <div class="cellular-direction"><b aria-hidden="true">→</b><span><strong>PC to phone:</strong> encrypted HTTPS video and audio</span></div>
+            <div class="cellular-direction request"><b aria-hidden="true">←</b><span><strong>Phone to PC:</strong> connection and media requests</span></div>
+          </div>
+          <figcaption><strong>The network carries the stream; it does not run the stream.</strong> The phone initiates the HTTPS connection. The Internet and mobile carrier transport encrypted data; the smartphone decrypts it locally. If the phone uses Wi-Fi instead of cellular data, the cell tower link is bypassed. This is an illustrative connection path, not a measured cellular field test.</figcaption>
+        </figure>
       </section>
       <div class="feature-strip">
         <div><strong>Direct, encrypted endpoint-to-endpoint</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
