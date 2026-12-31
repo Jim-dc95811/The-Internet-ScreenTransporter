@@ -1,6 +1,6 @@
 # V5 release provenance and historical Direct Edition baseline
 
-This repository preserves the original HTTPS Internet Direct Edition source tested on December 27, 2026. The V3 release was distributed as the exact ST-PortV3.zip field-tested by Jim. V5 is now official. On December 31, 2026, the archive was retrieved and verified against its SHA-256, and its 26 application/source/notice files were copied byte-for-byte into [the V3 source snapshot](../source/v3-broadcaster/). The original Direct Edition source and workflow remain unchanged.
+This repository preserves the original HTTPS Internet Direct Edition source tested on December 27, 2026, as well as the exact field-tested V3 and V5 application snapshots. V5 is the current official release. The historical V3 archive was verified against its published SHA-256, and its 26 application/source/notice files were copied byte-for-byte into [the V3 source snapshot](../source/v3-broadcaster/). The current V5 archive was also verified against its SHA-256; its 27 application/source/notice files are preserved byte-for-byte in [the V5 source snapshot](../source/v5-broadcaster/). The original Direct Edition source and workflow remain unchanged.
 
 - Original repository: [The_ScreenTransporter](https://github.com/Jim-dc95811/The_ScreenTransporter)
 - Original source commit: [39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522](https://github.com/Jim-dc95811/The_ScreenTransporter/tree/39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522)
