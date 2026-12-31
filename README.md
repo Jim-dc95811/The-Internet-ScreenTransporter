@@ -15,7 +15,7 @@ ScreenTransporter turns your computer into a live Internet broadcasting station 
 
 **Both packages are self-contained. No separate Python or FFmpeg installation is required.** Extract the complete ZIP into a new folder and launch its Start batch file. The broadcaster includes FFmpeg/FFprobe; the receiver includes its own player. The [Google Drive distribution folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT) contains the verified packages and manuals.
 
-V6 was approved on December 31, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV6.zip` (161,164,431 bytes; SHA-256 `675d7dcc21a55dd9836dc5e38a30f99a59f3e47d80085276f0073ebb3b3b2d09`); the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md) or [CHANGELOG.md](CHANGELOG.md).
+V6 was approved on December 31, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV6.zip` (161,164,431 bytes; SHA-256 `675d7dcc21a55dd9836dc5e38a30f99a59f3e47d80085276f0073ebb3b3b2d09`); the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md), the [publication inventory (both ZIPs and all 14 PDFs)](docs/PUBLICATION.md), or [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
@@ -39,7 +39,7 @@ The viewer initiates the connection. The host's router forwards the selected ext
 
 ### Two ways to watch
 
-At broadcaster startup, choose **PC (V3)** for the dedicated receiver or desktop Edge/Chrome, or **Android / iPhone (V4)** for Android Chrome or iPhone Safari. The same listening port and port forward work in either mode. Restart the broadcaster to change certificate mode.
+At broadcaster startup, choose **PC (V3)** for the dedicated receiver or desktop Edge/Chrome, or **Android / iPhone (V4)** for Android Chrome or iPhone Safari. The V3/V4 labels identify the underlying certificate methods; the broadcaster is V6 in either mode. The same listening port and port forward work in either mode. Restart the broadcaster to change certificate mode and export the matching public certificate. Install certificates only from a broadcaster you trust; share no private keys.
 
 1. **Dedicated receiver (PC mode):** Enter the complete HTTPS address supplied by the broadcaster; connect and select the playback buffer under Controls & information.
 2. **Standard browser:** For a desktop PC, save the supplied PC .cer and import it in Edge/Chrome Certificate Manager under Trusted Certificates. Then open the HTTPS address. Follow the [illustrated Edge and Chrome certificate guide](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk).
@@ -48,7 +48,7 @@ For Android Chrome, save the supplied `<IP>-Android-CA.cer` file in Downloads. O
 
 For iPhone, choose the same mobile mode and install the supplied public CA. Open the .cer from Files (USB-C flash drive was the tested transfer method), install the downloaded profile, then enable full trust under Settings → General → About → Certificate Trust Settings. Restart Safari, open the HTTPS link, choose the recommended 20-second buffer and tap Play with sound if prompted. See the [V6 iPhone test and certificate guide](https://drive.google.com/file/d/1pEj_KszxV-dpj17bh-nY3iQq4IsgxXH-/view?usp=drivesdk). iPhone viewing is supported in **Safari only**.
 
-V5 desktop Edge and Moto G Android Chrome playback were field-tested successfully. Desktop Chrome certificate import was demonstrated previously. V6 iPhone Safari playback and continued burn-in were reported successful by Jim, who approved V6. V6 retains the PC/Android paths; a separate physical-device V6 regression test and a measured iPhone endurance duration were not reported.
+V5 desktop Edge and Moto G Android Chrome playback were field-tested successfully. Desktop Chrome certificate import was demonstrated previously. V6 iPhone Safari playback and continued burn-in were reported successful by Jim, who approved V6. To switch viewers, close the active receiver or tab and wait about 20 seconds after its last request. V6 retains the PC/Android paths; a separate physical-device V6 regression test and a measured iPhone endurance duration were not reported.
 
 ## Tested across independent ISPs
 
@@ -82,7 +82,7 @@ The original [Windows build workflow](.github/workflows/windows.yml) is preserve
 
 ## Documentation
 
-The manuals and reference PDFs reflect the official V6 release and were reviewed December 31, 2026. The installation and user manuals are separate for each role. The documents are maintained in Google Drive; the links below point to the current PDFs.
+The manuals and reference PDFs reflect the official V6 release and were reviewed December 31, 2026. The installation and user manuals are separate for each role. The documents are maintained in Google Drive; the links below point to the current PDFs. The [publication inventory](docs/PUBLICATION.md) lists the stable Drive IDs and exact SHA-256 values for every public file.
 
 | | Installation | Operation |
 | --- | --- | --- |

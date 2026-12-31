@@ -34,7 +34,7 @@ Do not needlessly rerun the full Windows artifact builds when changing documenta
 
 ## Release integrity
 
-See [BASELINE.md](BASELINE.md) for the archive SHA-256 values, original CI provenance, the superseded release and field-test evidence. On Windows, check downloaded packages with PowerShell:
+See [PUBLICATION.md](PUBLICATION.md) for the current Google Drive inventory and PDF checksums, and [BASELINE.md](BASELINE.md) for the archive SHA-256 values, original CI provenance, the superseded release and field-test evidence. On Windows, check downloaded packages with PowerShell:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 "ScreenTransporter IE-Broadcaster.zip"
