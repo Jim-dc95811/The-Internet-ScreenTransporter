@@ -1,0 +1,14 @@
+ST-PortV6 is an experimental iPhone playback compatibility build based
+on the official ST-PortV5 archive.
+
+V5's PC and Android identities, HTTPS listener, encoder, capture tools,
+port settings, receiver and existing MediaSource playback path are retained.
+V6 adds a ManagedMediaSource fallback if the browser does not support the
+existing MediaSource WebM type. The Android / iPhone selection uses the
+unchanged V4 CA mode.
+
+V6 checks: Python and JavaScript syntax checks and seven mocked-browser
+tests of playback selection, source attachment, MIME handling, cleanup
+and unsupported-browser handling passed. Tests exercise the player logic,
+not actual WebKit decoding. Windows and physical iPhone live playback
+require field testing. Public release remains V5 until approved.

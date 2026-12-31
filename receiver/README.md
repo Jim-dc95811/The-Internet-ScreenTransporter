@@ -1,6 +1,6 @@
 # The Screen Transporter — Receiver
 
-> **Historical Direct Edition baseline / shared LAN component instructions.** For the current HTTPS Internet Edition V5, use the [main README](../README.md) and [developer notes](../docs/DEVELOPMENT.md). The instructions below are retained for engineering history, not current Internet Edition installation.
+> **Historical Direct Edition baseline / shared LAN component instructions.** For the current HTTPS Internet Edition V6, use the [main README](../README.md) and [developer notes](../docs/DEVELOPMENT.md). The instructions below are retained for engineering history, not current Internet Edition installation.
 
 
 An optional, dedicated, read-only Windows x64 viewer. No Python, FFmpeg or separate installed broadcaster is required on the receiver. Ordinary compatible browsers are still supported.
