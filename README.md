@@ -1,71 +1,96 @@
-# ScreenTransporter HTTPS Internet Edition
+# ScreenTransporter — HTTPS Internet Edition
 
-Play a video on your computer while someone else watches it over the Internet, directly from PC to PC using HTTPS, without a separate streaming server service.
+**Live screen and system audio, directly from one Windows PC to another over HTTPS. No middleman streaming service.**
 
-ScreenTransporter HTTPS Internet Edition is a free Windows software package that turns a computer into its own Internet broadcasting station. The originating PC captures a selected desktop region and audio; one viewer plays the presentation over a direct HTTPS connection, using the dedicated receiver or Microsoft Edge.
+ScreenTransporter turns your computer into a live Internet broadcasting station for one remote viewer. Select a screen region, send the viewer your HTTPS address, and share the experience as you move between sources. The host PC is the media server; the viewer watches without controlling the desktop.
 
-## What makes the Internet Edition different?
+[Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) · [Watch the demonstration: Screen Sharing Directly Across the Raw Internet](https://www.youtube.com/watch?v=Bx08G0elVgY) · [Installation and user manuals](#documentation) · [Developer notes](docs/DEVELOPMENT.md)
 
-- Selectable broadcaster TCP listening and advertised ports in the private-use range (49152–65535); default listener 64444. The receiver accepts the complete HTTPS endpoint without changes.
-- No static public IP required. A dynamically assigned, reachable public IPv4 address works; if it changes, update the broadcaster's advertised address, share the new HTTPS endpoint and reconnect. Carrier-grade NAT or upstream restrictions may prevent incoming connections.
-- One viewer at a time; both the dedicated receiver and Edge/Chrome offer the same independent 5, 10 or 20 second playback buffer. **20 seconds is recommended for Internet viewing** to allow the most headroom for temporary delivery variation.
-- No LAN group playback clock: the one Internet receiver controls its buffer and playback timeline independently. During burn-in, Jim reported viewing that felt like direct media playback rather than screen capture; the original capture/encode pipeline and intra-stream audio/video synchronization remain. This is an operator observation, not a measured performance comparison.
-- 720p / 30 FPS VP8 video and Opus audio in a single timestamped WebM stream.
-- Automatic broadcaster certificate memory in the dedicated receiver with no manual pairing code.
-- V3 adds **Export Public Certificate** (.cer) and supports viewing in Microsoft Edge after certificate import. Chrome certificate import was demonstrated; Chrome and Firefox playback remain unconfirmed.
-- No third-party media relay, external signaling service, streaming account, or remote desktop control.
-- No routine recording of the media stream by ScreenTransporter; browsers maintain their own cache and history.
+## Download V3 — Windows x64
 
-The [comparison and differentiation PDF](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk) compares nine alternatives, including XL Screen Streamer, OBS + VLC, Sunshine + Moonlight, NCH ScreenStream, OBS + MediaMTX and WebRTC-based tools. Direct streaming is an established capability, but no verified turnkey match for the whole ScreenTransporter workflow was found in the documentation review. This is not a worldwide-first claim or a hands-on benchmark.
+| Package | Role | Download |
+| --- | --- | --- |
+| Broadcaster | Captures, encodes and serves the live stream | [ScreenTransporter IE-Broadcaster.zip](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk) (161.2 MB) |
+| Receiver | Dedicated viewer; optional if using Edge/Chrome | [ScreenTransporter IE-Receiver.zip](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk) (270.3 MB) |
 
-The broadcaster PC encrypts its outgoing media with HTTPS/TLS. The viewing PC decrypts it locally before playback. There is no third-party media relay or intermediary TLS termination; ordinary routers and Internet providers carry encrypted traffic. Network addresses and traffic volumes may still be visible. The Internet Edition does not authenticate individual viewers; the one-receiver lease is a concurrency control, not a password. Use non-sensitive media for openly reachable tests and make the service unavailable when no longer needed.
+**Both packages are self-contained. No separate Python or FFmpeg installation is required.** Extract the complete ZIP into a new folder and launch its Start batch file. The broadcaster includes FFmpeg/FFprobe; the receiver includes its own player. The [Google Drive distribution folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT) contains the verified packages and manuals.
 
-## Field test: December 27, 2026
+V3 was released on December 28, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV3.zip`; the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md) or [CHANGELOG.md](CHANGELOG.md).
 
-A fiber-connected broadcaster successfully delivered a live presentation to a Starlink-connected receiver. These were two independent Internet providers available at the same test location; satellite service is not required. The direct design also applies between ordinary land-based ISPs with suitable connectivity. Jim reported **perfect operation, amazing video quality and good audio/video synchronization**. The broadcaster screenshot showed 11 minutes 22 seconds on air, 141.6 MB published and one viewer. A separate 20.35-second capture corroborated sustained bidirectional TCP activity. At a later recorded check, the broadcaster showed **57 minutes 3 seconds on air, 837.6 MB published and one viewer**, and Jim reported continued perfect behavior.
+## How it works
 
-Following the successful fixed-port test, Jim reported continued perfect behavior with the selectable-port build. The later selectable-port checkpoint showed 53 minutes 38 seconds on air, 783.0 MB published and one viewer. The exact ST-Port.zip he tested was approved for public release on December 27, 2026. The observations are not a universal network-performance guarantee.
+```text
+Conventional: Broadcaster → Internet → Streaming platform → Internet → Viewer
 
-## V3 release — December 28, 2026
+ScreenTransporter:
+                direct HTTPS / TLS
+Broadcaster ───────────────────────────────────► Viewer
+capture + encode + encrypt       decrypt + buffer + play
+```
 
-Jim confirmed that V3's public certificate export worked and Microsoft Edge played the stream successfully. The Chrome screenshot demonstrates successful certificate import, not yet confirmed playback. V3 retains selectable ports and one-viewer operation. Its public certificate is shareable; its private key stays on the broadcaster. A change of port alone does not require a different certificate if the IP and certificate remain the same. The dedicated receiver ZIP is unchanged. Both viewing options provide the same Playback buffer dropdown under Controls & information (20 seconds recommended).
+The viewer initiates the connection. The host's router forwards the selected external TCP port to the broadcaster's private IP and listening port. The host requires a reachable public IPv4 address (dynamic is fine); the receiver does not need port forwarding. Carrier-grade NAT or upstream filtering can prevent inbound connections to the host.
+
+- **Media:** 720p / 30 FPS, VP8 video + Opus audio, timestamped WebM.
+- **Transport:** HTTPS/TLS over TCP; endpoint encryption and decryption, no external media relay or signaling service.
+- **Ports:** Selectable listening and advertised TCP ports, 49152–65535; default broadcaster listener 64444. Send the complete HTTPS address to the viewer.
+- **Playback:** One logical viewer, independently adjustable 5 / 10 / 20-second buffer in both viewing options. Start with 20 seconds for Internet viewing. No LAN group playback clock.
+- **Data:** No routine recording of media by ScreenTransporter; standard browsers retain their normal cache and history. No remote desktop control.
+- **Certificate trust:** Dedicated receiver remembers the broadcaster certificate on first successful connection. Edge/Chrome use the exported public `.cer`. TLS protects the connection; the viewer lease restricts concurrency, not individual viewer identity.
+
+### Two ways to watch
+
+1. **Dedicated receiver:** Enter the complete HTTPS address supplied by the broadcaster; connect and select the playback buffer under Controls & information.
+2. **Standard browser:** Save the public certificate sent with the invitation, open the browser's Certificate Manager, import it under Trusted Certificates, then open the HTTPS address in that same browser. The same adjustable buffer is available. Follow the [illustrated Edge and Chrome certificate guide](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk).
+
+Microsoft Edge playback and V3 certificate export were field-tested successfully. Chrome certificate import was demonstrated; Chrome and Firefox playback have not been confirmed. Use the full HTTPS address and the matching certificate provided by your broadcaster.
+
+## Tested across independent ISPs
+
+On December 27, 2026, Jim reported perfect operation, excellent video quality and good A/V synchronization over a fiber-to-Starlink connection. Satellite service was simply convenient for testing two providers at one location; ordinary land-based ISPs work with suitable connectivity.
+
+| Recorded checkpoint | On-air time | Published | Viewers |
+| --- | ---: | ---: | ---: |
+| Original Direct Edition | 57:03 | 837.6 MB | 1 |
+| Selectable-port follow-up | 53:38 | 783.0 MB | 1 |
+| V3 with browser/certificate support, December 28 | 2:43:52 | 2163.0 MB | 1 |
+
+These are broadcaster dashboard checkpoints and operator observations, not independent measurements of uninterrupted receiver uptime or a guarantee on every Internet connection. During burn-in, viewing felt like direct playback rather than a screen capture, while in-stream A/V synchronization was preserved. The [Theory of Operation](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk) records the field test and network design.
+
+## Source and build
+
+| Directory | Contents |
+| --- | --- |
+| [`source/v3-broadcaster/`](source/v3-broadcaster/) | Exact first-party application files, launcher, artwork and notices extracted from the verified V3 distribution, with a per-file hash manifest. |
+| [`broadcaster/`](broadcaster/) | Historical Direct Edition capture, encoding, serving, native audio helper and regression tests. |
+| [`receiver/`](receiver/) | Original receiver source, including the HTTPS adapter and native CEF viewer. The official receiver ZIP is unchanged. |
+| [`docs/`](docs/) | Public site, baseline and dependencies documentation, FFmpeg notices. |
+| [`tools/verify_v3_source.py`](tools/verify_v3_source.py) | Lightweight source-integrity and syntax checks; optional local smoke checks. |
+
+The original [Windows build workflow](.github/workflows/windows.yml) is preserved for historical reproducibility of the Direct Edition, not a V3 packaging workflow. It does **not** recreate the V3 archive as-is. For the precise release lineage, verification commands and build context, see [Developer notes](docs/DEVELOPMENT.md) and [tested source baseline](docs/BASELINE.md). The official downloads remain the tested archives, not a new rebuild.
 
 ## Documentation
 
-- [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/)
+| | Installation | Operation |
+| --- | --- | --- |
+| Broadcaster | [Installation Manual (PDF)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk) | [User Manual (PDF)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk) |
+| Receiver | [Installation Manual (PDF)](https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk) | [User Manual (PDF)](https://drive.google.com/file/d/1Z1V54SIZ366r0nr2agcbbUHJS2cHNz8I/view?usp=drivesdk) |
 
-- [Broadcaster User Manual (PDF)](https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk) — startup, port settings, broadcast operation, viewing invitations and shutdown.
-- [Receiver User Manual (PDF)](https://drive.google.com/file/d/1Z1V54SIZ366r0nr2agcbbUHJS2cHNz8I/view?usp=drivesdk) — dedicated receiver and Edge/Chrome playback, buffering and controls.
-- [Broadcaster Installation Manual (PDF)](https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk) — software installation, port selection and host port forwarding.
-- [Receiver Installation Manual (PDF)](https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk) — dedicated receiver installation or illustrated Edge/Chrome certificate installation.
-- [Theory of Operation (PDF, V3 update)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
-- [Technical Reference (PDF, V3 update)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
+- [Illustrated Edge and Chrome Certificate Guide (PDF)](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk)
+- [Theory of Operation (PDF)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
+- [Technical Reference (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
+- [Direct HTTPS Connection Diagram (PDF)](https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk)
+- [12-Step Connection Process (PDF)](https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk) · [Widescreen (PDF)](https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
-- [Comparison and Differentiation (PDF, V3 update)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
-- [Illustrated Edge and Chrome Certificate Guide (PDF)](https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk)
-- [Direct HTTPS Connection Diagram (PDF)](https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk)
-- [12-Step Connection Process (PDF)](https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk)
-- [12-Step Connection Process — Widescreen (PDF)](https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk)
+- [Comparison and Differentiation (PDF)](https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk)
 - [All manuals and documentation (Google Drive)](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK)
-- [Tested source baseline and build provenance](docs/BASELINE.md)
-- [Dependencies and distribution notes](docs/DEPENDENCIES.md)
 
-## Current Windows x64 packages — V3 release
+## License and third-party components
 
-[Internet Edition Google Drive — both ZIP packages and documentation](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT)
+The project source is [MIT licensed](LICENSE). Bundled third-party components retain their own licenses; the Gyan FFmpeg 9.1 Essentials tools are GPLv3. See [dependency and distribution notes](docs/DEPENDENCIES.md), [FFmpeg license](docs/third-party/ffmpeg/LICENSE.txt), [vendor build information](docs/third-party/ffmpeg/BUILD-README.txt) and [pinned upstream source](https://github.com/FFmpeg/FFmpeg/commit/74e4393595).
 
-- [ScreenTransporter IE-Broadcaster.zip (selectable ports and public certificate export; FFmpeg included, 161.2 MB)](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk)
-- [ScreenTransporter IE-Receiver.zip (verified original build, Google Drive)](https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk)
-
-**Both packages are self-contained. No separate Python installation is required on either PC.** Each Start batch file launches Python directly from its own extracted `system` folder. The broadcaster includes the encoder tools; the receiver includes the dedicated media player. Extract each complete ZIP into its own new folder and double-click its Start batch file. Do not extract over a LAN or older Internet Edition installation. ScreenTransporter IE-Broadcaster.zip is the byte-identical archive field-tested by Jim under its original name ST-PortV3.zip, with FFmpeg and FFprobe included. Extract into a new folder and run Start.bat. No first-launch encoder download is needed. The earlier experiment label remains inside the unchanged archive. The receiver archive is unchanged. The historical source baseline records the original test archives; the current broadcaster contains the released application source in its system folder.
-
-Current broadcaster SHA-256: `2d37162e622cbfd767dc097af4d48fec466059b72bcdb9d2b1757bae5515a675`.
-
-Current receiver SHA-256: `3d7482fc084d91b5b44ab5d5053c4be358cc0ddf9f2847f6f14268d63832d82f`.
-
-The bundled dependency notices remain in their respective packages. The included Gyan FFmpeg 9.1 Essentials tools are GPLv3; see the [pinned upstream FFmpeg source](https://github.com/FFmpeg/FFmpeg/commit/74e4393595), [GPLv3 license](docs/third-party/ffmpeg/LICENSE.txt), [vendor build information](docs/third-party/ffmpeg/BUILD-README.txt) and [Dependencies and distribution notes](docs/DEPENDENCIES.md).
+For reports or proposed improvements, see [Contributing](CONTRIBUTING.md).
 
 ## Related project
 
-For broadcasting to multiple devices inside a local network, see [ScreenTransporter LAN Edition](https://jim-dc95811.github.io/The_ScreenTransporter/). The Internet Edition is a distinct project; it does not replace or modify the LAN release.
+[ScreenTransporter LAN Edition](https://jim-dc95811.github.io/The_ScreenTransporter/) is a separate project for multiple viewers on a local network. The Internet Edition does not replace the LAN release.

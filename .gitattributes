@@ -1,0 +1,2 @@
+# Preserve original release archive bytes and line endings in the source snapshot.
+source/v3-broadcaster/** -text

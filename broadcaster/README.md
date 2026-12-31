@@ -1,5 +1,8 @@
 # The Screen Transporter — Broadcaster
 
+> **Historical Direct Edition baseline / shared LAN component instructions.** For the current HTTPS Internet Edition V3, use the [main README](../README.md) and [developer notes](../docs/DEVELOPMENT.md). The instructions below are retained for engineering history, not current Internet Edition installation.
+
+
 Extract the complete Windows x64 package into a new folder and double-click **Start The Screen Transporter.bat**. Do not run two broadcasters on port 8834 on the same host. Select the network interface reachable by your audience, share the QR or address, and click **Screen region**. Draw a rectangle on the primary display with room above or below for the visible live strip. Esc cancels. Confirm the preview and audio selections before starting.
 
 System audio is selected by default; microphone is off by default. Uncheck both for silent capture. Audio includes the whole default output endpoint when selected, regardless of which pixels are inside the region. Avoid audio feedback from local receivers. An unavailable selected endpoint stops capture rather than choosing another device.
