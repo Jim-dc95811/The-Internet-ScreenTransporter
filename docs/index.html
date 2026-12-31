@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free Windows software that turns your PC into an Internet broadcasting station. Watch live desktop video and audio on one remote receiver over HTTPS, without a third-party media relay.">
+  <meta name="description" content="Free Windows software that turns your PC into an Internet broadcasting station. Watch live desktop video and audio on one remote PC, Android phone or iPhone over HTTPS, without a third-party media relay.">
   <meta name="theme-color" content="#102c3b">
   <title>ScreenTransporter HTTPS Internet Edition</title>
   <style>
@@ -99,6 +99,13 @@
     .laptop-icon{position:relative;display:block;width:94px;height:59px;margin:0 auto 14px;background:#173b4e;border:3px solid #173b4e;border-radius:6px 6px 2px 2px}
     .laptop-icon:before{content:"";position:absolute;inset:2px;border-radius:2px;background:linear-gradient(150deg,#d8f2f6 0 42%,#78b7c7 42% 64%,#316b85 64% 100%)}
     .laptop-icon:after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:7px;background:#9bb4bf;border:1px solid #64828e;border-radius:1px 1px 8px 8px}
+    .device-choice-icons{display:flex;align-items:center;justify-content:center;gap:14px;min-height:73px;margin-bottom:3px}
+    .device-choice-icons .laptop-icon{margin:0 0 7px;width:74px;height:48px}
+    .device-choice-icons .laptop-icon:after{left:-6px;right:-6px;height:5px}
+    .device-choice-icons .device-or{font-size:13px;font-weight:750;color:var(--muted)}
+    .phone-icon{position:relative;display:block;width:30px;height:56px;background:#173b4e;border:3px solid #173b4e;border-radius:6px;flex-shrink:0}
+    .phone-icon:before{content:"";position:absolute;inset:2px 1px 5px;border-radius:2px;background:linear-gradient(150deg,#d8f2f6 0 42%,#78b7c7 42% 64%,#316b85 64% 100%)}
+    .phone-icon:after{content:"";position:absolute;bottom:0;left:8px;right:8px;height:2px;background:#afccd4;border-radius:2px}
     .capture-mark{position:absolute;inset:7px;border:1.5px solid #b23534;border-radius:2px}
     .endpoint-action{display:inline-block;border:1px solid #b8d8db;background:#eaf6f7;color:#005e65;font-weight:750;font-size:13px;border-radius:5px;padding:5px 9px;margin:9px 0 0}
     .topology-address{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:23px;padding:14px 16px;border-radius:9px;border:1px solid #cee2e7;background:#ecf7fa}
@@ -165,7 +172,17 @@
     .flow-finish{margin-top:16px;padding:14px 18px;background:var(--pale);border:1px solid var(--line);border-radius:9px;color:var(--text)}
     @media(max-width:740px){.flow-shared,.flow-paths{grid-template-columns:1fr;gap:15px}.flow-fork{height:19px;width:2px;background:#8caeb8}.flow-fork:before,.flow-fork:after,.flow-fork i{display:none}.flow-choice{width:100%;text-align:center}.flow-path{padding:20px}.flow-choice h3{font-size:17px}}
     .test{background:#113140;color:white;border:0}.test .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.test h2{color:white}.test p{color:#d4e8ee}.test blockquote{margin:0;font-size:clamp(23px,3vw,33px);font-weight:650;line-height:1.35;letter-spacing:-.02em}.test cite{display:block;font-size:14px;color:#b5dbe4;margin-top:14px;font-style:normal}
-    .field-test-illustration{grid-column:1/-1;width:min(100%,760px);justify-self:center}.field-test-illustration .labels strong{color:white}.field-test-illustration .labels span{color:#d4e8ee}
+    .connection-examples{margin:0 0 30px}
+    .connection-examples h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.025em;margin:0 0 7px}
+    .examples-intro{margin:0 0 16px;color:var(--text)}
+    .example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .connection-example{border:1px solid var(--line);background:#f8fbfc;border-radius:13px;overflow:hidden;min-width:0}
+    .connection-example img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    .connection-example figcaption{padding:15px 18px 17px;color:var(--text)}
+    .connection-example figcaption strong{display:block;color:var(--ink);font-size:18px;margin:0 0 4px}
+    .connection-example figcaption span{display:block;font-size:14px;line-height:1.45}
+    .connection-example figcaption a{display:inline-block;margin-top:9px;font-weight:700;font-size:14px}
+    @media(max-width:740px){.example-grid{grid-template-columns:1fr;gap:15px}.connection-examples{margin-bottom:23px}.connection-example figcaption{padding:13px 15px}}
     .test-metric{display:grid;grid-template-columns:1fr 1fr;gap:16px}.test-metric div{border-top:1px solid #54717e;padding-top:14px}.test-metric strong{font-size:29px;line-height:1.1;display:block;color:white}.test-metric span{color:#d4e8ee;font-size:14px}
     .downloads{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}.download{border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;background:white}.download h3{font-size:23px}.file-meta{font-size:14px;color:var(--muted);margin-bottom:14px}.download p{flex:1}.download .button{align-self:flex-start}
     .note{border-left:4px solid #6296a3;background:var(--pale);padding:17px 20px;border-radius:0 8px 8px 0;color:var(--text);margin:22px 0 0}
@@ -241,7 +258,7 @@
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
       <p class="intro">Share any selected screen region and its audio with one remote viewer, directly over the Internet. ScreenTransporter is free Windows software. With V6, viewers can watch on a Windows PC (dedicated receiver, Edge or Chrome), Android Chrome or iPhone Safari. Browser viewers use the broadcaster’s public certificate. Picture and sound are encrypted on your PC and decrypted on the viewing device, with no streaming service in between.</p>
       <p><strong>Self-contained Windows packages. No separate Python installation required.</strong> Download, unzip and run.</p>
-      <p class="connection-note">Works across suitable Internet connections, including fiber and cable. Neither satellite service nor a static public IP address is required.</p>
+      <p class="connection-note">Works across suitable Internet connections, including fiber and cable. Neither satellite service nor a static public IP address is required. <a href="#connection-examples">See PC and smartphone connections.</a></p>
       <div class="hero-cta">
         <a class="button primary" href="#downloads">Download V6</a>
         <a class="button secondary" href="#docs">Installation &amp; user manuals</a>
@@ -259,7 +276,7 @@
         <div class="stream-paths">
           <div class="stream-path">
             <h3>Conventional streaming (platform-based)</h3>
-            <div class="stream-nodes" role="img" aria-label="Computer to Internet to streaming platform to Internet to computer.">
+            <div class="stream-nodes" role="img" aria-label="Computer to Internet to streaming platform to Internet to a PC or smartphone viewer.">
               <div class="stream-node">Computer<small>Broadcaster</small></div><span class="stream-arrow" aria-hidden="true">→</span>
               <div class="stream-node">Internet</div><span class="stream-arrow" aria-hidden="true">→</span>
               <div class="stream-node stream-platform">Streaming platform</div><span class="stream-arrow" aria-hidden="true">→</span>
@@ -278,6 +295,20 @@
         </div>
         <figcaption><strong>Same Internet. No third-party streaming platform.</strong> With ScreenTransporter, your broadcasting PC is the media server.</figcaption>
       </figure>
+      <section class="connection-examples" id="connection-examples" aria-labelledby="connection-examples-title">
+        <h2 id="connection-examples-title">Watch on a PC or smartphone</h2>
+        <p class="examples-intro">One Windows broadcasting PC, one remote viewer. Choose either connection below.</p>
+        <div class="example-grid">
+          <figure class="connection-example">
+            <img src="site-assets/internet-broadcast.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of two laptops on separate Internet connections, showing the same screen content.">
+            <figcaption><strong>PC to PC</strong><span>A Windows broadcaster sends its desktop and audio to one remote Windows PC. Illustration of the earlier independent-ISP field-test setup.</span><a href="#viewing-choice">PC viewing options</a></figcaption>
+          </figure>
+          <figure class="connection-example">
+            <img src="site-assets/pc-to-smartphone-v6.webp" width="1250" height="703" loading="lazy" decoding="async" alt="Illustration of an indoor Windows laptop broadcasting a mountain scene to a person watching the same scene on a smartphone outdoors in a park.">
+            <figcaption><strong>PC to smartphone</strong><span>With V6, watch from outdoors or anywhere with suitable Internet access using Android Chrome or iPhone Safari. Illustration of a mobile viewing scenario.</span><a href="#android">Android Chrome</a> &nbsp;·&nbsp; <a href="#iphone">iPhone Safari</a></figcaption>
+          </figure>
+        </div>
+      </section>
       <div class="feature-strip">
         <div><strong>Direct, encrypted endpoint-to-endpoint</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
@@ -338,8 +369,8 @@
               <div class="topology-lan client-lan"><span>LAN / Wi-Fi</span></div>
               <div class="topology-lan host-lan"><span>LAN / Wi-Fi</span></div>
               <div class="topology-node topology-pc client-pc">
-                <span class="laptop-icon" aria-hidden="true"></span>
-                <strong>Viewing device</strong>
+                <div class="device-choice-icons" aria-hidden="true"><span class="laptop-icon"></span><span class="device-or">or</span><span class="phone-icon"></span></div>
+                <strong>One viewing device</strong>
                 <small>PC receiver / desktop browser<br>or Android Chrome or iPhone Safari</small>
                 <span class="endpoint-action">Decrypts &amp; plays</span>
               </div>
@@ -438,12 +469,9 @@
 
     <section class="section test" aria-labelledby="test-heading">
       <div class="wrap">
-        <div><h2 id="test-heading">Tested across two Internet providers.</h2><p><strong>Latest field test — V6, December 31, 2026:</strong> iPhone Safari playback and continued excellent burn-in were confirmed by Jim, who approved V6. An independent endurance duration and physical-device PC/Android regression test were not recorded.</p><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
+        <div><h2 id="test-heading">Tested across two Internet providers.</h2><p><strong>Latest field test — V6, December 31, 2026:</strong> iPhone Safari playback and continued excellent burn-in were confirmed by Jim, who approved V6. An independent endurance duration and physical-device PC/Android regression test were not recorded.</p><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs. See the <a href="#connection-examples" style="color:#c2eef5">PC and smartphone connection illustrations</a>.</p></div>
         <div><div class="test-metric"><div><strong>2:43:52</strong><span>V3 broadcaster on-air time — December 28</span></div><div><strong>2,163.0 MB</strong><span>Media published at that checkpoint</span></div></div><p style="margin-top:18px;margin-bottom:0;font-size:14px">V3 was broadcasting on TCP port 49888 with one viewer, and Jim reported smooth playback. Certificate export and Edge playback were successful. Earlier December 27 checkpoints recorded 57:03 and 837.6 MB for the original release, then 53:38 and 783.0 MB for the selectable-port follow-up. V5 was approved December 31 after successful desktop Edge and Android Chrome testing on a Moto G, with continued excellent Android playback. The Theory of Operation and Technical Reference retain the historical Android capture and V6 test record.</p></div>
-      <figure class="field-test-illustration">
-        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
-        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote viewing PC</strong><span>Any suitable Internet connection</span></div></figcaption>
-      </figure>
+
       </div>
     </section>
     <section id="downloads" class="section">
