@@ -165,6 +165,7 @@
     .flow-finish{margin-top:16px;padding:14px 18px;background:var(--pale);border:1px solid var(--line);border-radius:9px;color:var(--text)}
     @media(max-width:740px){.flow-shared,.flow-paths{grid-template-columns:1fr;gap:15px}.flow-fork{height:19px;width:2px;background:#8caeb8}.flow-fork:before,.flow-fork:after,.flow-fork i{display:none}.flow-choice{width:100%;text-align:center}.flow-path{padding:20px}.flow-choice h3{font-size:17px}}
     .test{background:#113140;color:white;border:0}.test .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.test h2{color:white}.test p{color:#d4e8ee}.test blockquote{margin:0;font-size:clamp(23px,3vw,33px);font-weight:650;line-height:1.35;letter-spacing:-.02em}.test cite{display:block;font-size:14px;color:#b5dbe4;margin-top:14px;font-style:normal}
+    .field-test-illustration{grid-column:1/-1;width:min(100%,760px);justify-self:center}.field-test-illustration .labels strong{color:white}.field-test-illustration .labels span{color:#d4e8ee}
     .test-metric{display:grid;grid-template-columns:1fr 1fr;gap:16px}.test-metric div{border-top:1px solid #54717e;padding-top:14px}.test-metric strong{font-size:29px;line-height:1.1;display:block;color:white}.test-metric span{color:#d4e8ee;font-size:14px}
     .downloads{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0}.download{border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;background:white}.download h3{font-size:23px}.file-meta{font-size:14px;color:var(--muted);margin-bottom:14px}.download p{flex:1}.download .button{align-self:flex-start}
     .note{border-left:4px solid #6296a3;background:var(--pale);padding:17px 20px;border-radius:0 8px 8px 0;color:var(--text);margin:22px 0 0}
@@ -174,10 +175,11 @@
     @media(max-width:740px){.wrap{padding-inline:20px}.hero{padding-top:32px}.nav{align-items:flex-start;flex-direction:column;padding-block:18px;gap:13px}.navlinks{gap:17px}.navlinks a{font-size:13px}.labels{font-size:13px}.labels strong{font-size:15px}.feature-strip,.steps,.downloads,.docs,.test .wrap{grid-template-columns:1fr}.feature-strip,.steps,.downloads,.docs{gap:15px}.section{padding-block:36px}.test .wrap{gap:28px}.test-metric strong{font-size:25px}.step{min-height:0}.download{padding:22px}.hero-cta{gap:10px}.hero-cta .button{flex:1}.hero-image{border-radius:9px}html{scroll-padding:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 
+    .technical-training .connection-training{margin-top:0}.training-jump{margin-top:22px}.training-jump a{font-weight:700}
     /* Twelve-step connection training pictogram. */
     .connection-training{margin:34px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8fbfc}
     .training-head{padding:24px 24px 10px}
-    .training-head h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;margin-bottom:6px}
+    .training-head h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;margin-bottom:6px}
     .training-head p{margin-bottom:0;font-size:15px;color:var(--muted)}
     .training-map{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:stretch;gap:3px;padding:14px 24px 18px}
     .training-node{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 5px;border:1px solid #bed4db;border-radius:8px;background:white;line-height:1.3;min-height:110px;font-size:14px;font-weight:720}
@@ -237,12 +239,12 @@
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Your own Internet broadcasting station.</h1>
-      <p class="intro">ScreenTransporter is a free Windows software package that turns your computer into a live Internet broadcasting station for one remote viewer. Select what to show, send the viewer your HTTPS address, and they watch with the dedicated receiver or a standard browser such as Edge or Chrome (using the public certificate attached to their invitation). Picture and sound are encrypted on your PC and decrypted on theirs, with no streaming service in between.</p>
+      <p class="intro">Share any selected screen region and its audio with one remote viewer, directly over the Internet. ScreenTransporter is free Windows software. Your viewer watches using the dedicated receiver or Edge/Chrome with your public certificate. Picture and sound are encrypted on your PC and decrypted on theirs, with no streaming service in between.</p>
       <p><strong>Self-contained Windows packages. No separate Python installation required.</strong> Download, unzip and run.</p>
       <p class="connection-note">Works across suitable Internet connections, including fiber and cable. Neither satellite service nor a static public IP address is required.</p>
       <div class="hero-cta">
         <a class="button primary" href="#downloads">Get the software</a>
-        <a class="button secondary" href="#docs">User manuals</a>
+        <a class="button secondary" href="#docs">Installation &amp; user manuals</a>
         <a class="invitation-link" href="#viewing-choice">Already have an invitation? Choose how to watch</a>
       </div>
       <figure class="demo-video" id="demonstration" aria-labelledby="demonstration-title">
@@ -275,10 +277,6 @@
           </div>
         </div>
         <figcaption><strong>Same Internet. No third-party streaming platform.</strong> With ScreenTransporter, your broadcasting PC is the media server.</figcaption>
-      </figure>
-      <figure>
-        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
-        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote viewing PC</strong><span>Any suitable Internet connection</span></div></figcaption>
       </figure>
       <div class="feature-strip">
         <div><strong>Direct, encrypted PC-to-PC</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
@@ -363,7 +361,7 @@
         <div class="viewing-flow" aria-labelledby="viewing-flow-title">
           <h3 id="viewing-flow-title">From broadcaster to viewer</h3>
           <div class="flow-shared">
-            <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Complete the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Broadcaster Installation Manual</a>. Launch Start.bat, enter the listening port and public IPv4 address, select the audience network, then prepare your source and select a screen region and audio source.</p></article>
+            <article class="step"><span class="step-number">1</span><h3>Start the broadcaster</h3><p>Complete the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Broadcaster Installation Manual</a>. Launch Start.bat, enter the listening port and public IPv4 address, select the audience network, then open the source you want to share behind the broadcaster window. Select Screen region to capture the picture and choose the audio source.</p></article>
             <article class="step"><span class="step-number">2</span><h3>Send the viewing invitation</h3><p>Copy the complete HTTPS address and email it to the viewer. If they will use Edge or Chrome, or have not decided yet, use Export Public Certificate and attach the public .cer file as well.</p></article>
           </div>
           <div class="flow-choice" id="viewing-choice"><span>3</span><h3>Viewer: choose one way to watch</h3></div>
@@ -382,11 +380,7 @@
             <article class="step flow-path">
               <h3>B. Your standard browser</h3>
               <p class="flow-subtitle">HTTPS link + public .cer file · no receiver download</p>
-              <ol>
-                <li>Use your existing Microsoft Edge or Google Chrome browser.</li>
-                <li>Import the broadcaster’s public certificate once using the instructions below.</li>
-                <li>Open the HTTPS viewing link in that same browser. Under Controls &amp; information, select the recommended 20-second playback buffer and watch.</li>
-              </ol>
+              <p>Use your existing Microsoft Edge or Google Chrome browser. Follow the four steps below to import the certificate, open the viewing link and select the same adjustable playback buffer.</p>
               <a href="#browser">Follow the four browser steps below</a>
             </article>
           </div>
@@ -416,8 +410,58 @@
           </section>
           <div class="flow-finish"><strong>Watch and listen.</strong> Either path connects directly to the same broadcaster. When finished, close the viewer; the host stops the broadcast.</div>
         </div>
+        <p class="training-jump"><a href="#connection-training">Explore the 12-step HTTPS connection training diagram</a> for the technical details behind the connection.</p>
+        <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
+      </div>
+    </section>
+
+    <section class="section test" aria-labelledby="test-heading">
+      <div class="wrap">
+        <div><h2 id="test-heading">Tested across two Internet providers.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
+        <div><div class="test-metric"><div><strong>57:03</strong><span>Broadcaster on-air time at a later recorded check</span></div><div><strong>837.6 MB</strong><span>Media published at that check</span></div></div><p style="margin-top:18px;margin-bottom:0;font-size:14px">Earlier packet captures corroborated continuing TCP data transfer. At the later check, one viewer was connected and the operator reported continued perfect behavior. In the selectable-port follow-up, the broadcaster showed 53:38 on air, 783.0 MB published and one viewer; Jim reported steady operation and approved that build for public release on December 27. V3 superseded it on December 28 after successful certificate export and Edge playback.</p></div>
+      <figure class="field-test-illustration">
+        <img class="hero-image" src="site-assets/internet-broadcast.webp" width="1672" height="941" alt="Illustration of the field-test setup: a broadcaster laptop on fiber sending the same picture over the Internet to a remote laptop on satellite broadband. Two land-based Internet providers can also be used.">
+        <figcaption class="labels"><div><strong>Broadcasting PC</strong><span>Selected desktop region + audio</span></div><div><strong>Remote viewing PC</strong><span>Any suitable Internet connection</span></div></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section id="downloads" class="section">
+      <div class="wrap">
+        <h2>Download the Internet Edition</h2>
+        <p><strong>Current release — V3, December 28, 2026:</strong> Selectable ports, public certificate export and optional browser viewing. The existing Internet receiver is unchanged.</p>
+        <p><strong>Both ZIP packages are self-contained. No separate Python installation is required on either PC.</strong> Each includes its own Python runtime and the components needed for its role. Download the matching ZIP for each computer, extract its complete contents into a new folder, and double-click its Start batch file.</p>
+        <p class="note"><strong>Before connecting:</strong> The broadcaster needs a reachable public IPv4 endpoint and an owner-managed router/firewall configuration for the intended service. A dynamically assigned public IPv4 address is suitable; a paid static IP is not required. Do not extract over an existing ScreenTransporter folder. Follow the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">broadcaster installation manual</a> for host and router setup. Viewers can follow the <a href="https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk">receiver installation manual</a> for either the dedicated receiver or Edge/Chrome certificate setup.</p>
+        <div class="downloads">
+          <article class="download"><h3>Broadcaster</h3><div class="file-meta">ScreenTransporter IE-Broadcaster.zip · 161.2 MB · Windows x64</div><p>Run on the computer supplying the picture and sound. Its own Python runtime, FFmpeg and FFprobe are included. No separate Python installation or first-launch encoder download is needed. Select the listening port and share the complete displayed HTTPS address. Use Export Public Certificate if your viewer will use Edge or Chrome.</p><a class="button primary" href="https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk">Download broadcaster</a></article>
+          <article class="download"><h3>Receiver</h3><div class="file-meta">ScreenTransporter IE-Receiver.zip · 270.3 MB · Windows x64</div><p>Optional for standard-browser viewers; provides dedicated playback without a manual certificate import. Run on the remote computer. Its own Python runtime and dedicated media player are included. No separate Python installation or browser installation is needed. Enter the HTTPS address and select your buffer (20 seconds recommended); no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
+        </div>
+        <p><a href="https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT">Browse the Internet Edition Google Drive folder</a> for both ZIP packages and the Manuals and Documentation subfolder.</p>
+        <p class="note"><strong>Bundled encoder:</strong> The broadcaster includes FFmpeg 9.1 Essentials from Gyan, licensed under GPLv3. See the <a href="https://github.com/FFmpeg/FFmpeg/commit/74e4393595">pinned upstream FFmpeg source</a>, <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/third-party/ffmpeg/LICENSE.txt">GPLv3 license</a>, <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/third-party/ffmpeg/BUILD-README.txt">vendor build information</a> and <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/BASELINE.md">archive checksums and release history</a>.</p>
+      </div>
+    </section>
+    <section id="docs" class="section">
+      <div class="wrap">
+        <h2>Documentation</h2>
+        <div class="docs">
+          <article class="doc"><h3>Broadcaster Installation Manual</h3><p>Download and extract the broadcaster, select an available TCP port, and configure the ISP router's port forward.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Receiver Installation Manual</h3><p>Choose the dedicated receiver or install the certificate in Edge or Chrome. Illustrated, step-by-step instructions for viewers only.</p><a href="https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Broadcaster User Manual</h3><p>Launch, configure the ports, start a broadcast, share the viewing link and certificate, and finish the session.</p><a href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Receiver User Manual</h3><p>Choose the dedicated receiver or Edge/Chrome, control playback, adjust the buffer and finish viewing.</p><a href="https://drive.google.com/file/d/1Z1V54SIZ366r0nr2agcbbUHJS2cHNz8I/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Browser Certificate Guide</h3><p>Four viewer steps for Edge or Chrome: save the .cer, open Certificate Manager, import the certificate and open the viewing link. Actual screenshots show the file selection and completed entry.</p><a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, endpoint encryption and decryption, direct HTTPS transport, adjustable buffering in both viewing options, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Technical Reference</h3><p>Architecture, media pipeline, selectable ports, transport and engineering baseline.</p><a href="https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Applications and Use Cases</h3><p>Ideas for direct Internet broadcasting and remote viewing.</p><a href="https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Comparison and Differentiation</h3><p>How the Internet Edition compares with other direct streaming approaches.</p><a href="https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>Source and build history</h3><p>Original tested source, build provenance, checksums and third-party notices.</p><a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter">View GitHub repository&nbsp; ↗</a></article>
+          <article class="doc"><h3>All manuals and documentation</h3><p>Every Internet Edition PDF, including the illustrated guides and training diagrams, in one folder.</p><a href="https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK">Open documentation folder&nbsp; ↗</a></article>
+        </div>
+      </div>
+    </section>
+    <section class="section technical-training" aria-labelledby="connection-training-title">
+      <div class="wrap">
         <figure id="connection-training" class="connection-training" aria-labelledby="connection-training-title">
-          <div class="training-head"><h3 id="connection-training-title">Anatomy of a connection: 12 steps</h3><p>From opening the HTTPS invitation to watching live video and audio, one direct connection at a time.</p></div>
+          <div class="training-head"><h2 id="connection-training-title">Anatomy of a connection: 12 steps</h2><p>From opening the HTTPS invitation to watching live video and audio, one direct connection at a time.</p></div>
           <div class="training-map" aria-label="Receiver PC through client router, Internet gateways, host router, to broadcaster PC">
             <div class="training-node"><span aria-hidden="true" class="laptop-icon"></span><span>Receiver PC</span><small>Installed certificate</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span aria-hidden="true" class="router-icon"><span class="router-leds"></span></span><span>Client router</span><small>LAN / gateway</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span class="training-cloud" aria-hidden="true">IP</span><span>Public Internet</span><small>ISP gateways</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span aria-hidden="true" class="router-icon"><span class="router-leds"></span></span><span>Host router</span><small>Public IP + port</small></div><span class="training-arrow" aria-hidden="true">↔</span><div class="training-node"><span aria-hidden="true" class="laptop-icon"></span><span>Broadcaster PC</span><small>Listening TCP port</small></div>
           </div>
@@ -429,47 +473,6 @@
           </div>
           <figcaption><strong>TCP first, TLS second, media third.</strong> The illustrated first step is the standard-browser path. The dedicated ScreenTransporter receiver handles host-certificate trust itself; no manual browser import is needed. Certificate validation authenticates the host, not the individual viewer.<a class="training-pdf-link" href="https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk">Download the standalone training PDF</a><a class="training-pdf-link" href="https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk">Download the widescreen 12-step training PDF</a><a class="training-pdf-link" href="https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk">Download the direct HTTPS connection diagram (PDF)</a></figcaption>
         </figure>
-        <p class="note"><strong>Designed for one viewer at a time.</strong> This edition does not use the LAN version's shared playback clock. The Internet connection is encrypted with HTTPS, but the Internet Edition does not authenticate individual viewers. Use non-sensitive test content and make the service unavailable when not in use.</p>
-      </div>
-    </section>
-
-    <section class="section test" aria-labelledby="test-heading">
-      <div class="wrap">
-        <div><h2 id="test-heading">Tested across two Internet providers.</h2><blockquote>“Perfect operation, video quality is amazing and A/V sync is good.”</blockquote><cite>Jim, December 27, 2026 — successful Internet Edition field test</cite><p style="margin-top:18px">Fiber and Starlink provided two independent Internet connections at one test location. The satellite link was convenient for testing, not a requirement. The same direct connection design applies between two ordinary land-based ISPs.</p></div>
-        <div><div class="test-metric"><div><strong>57:03</strong><span>Broadcaster on-air time at a later recorded check</span></div><div><strong>837.6 MB</strong><span>Media published at that check</span></div></div><p style="margin-top:18px;margin-bottom:0;font-size:14px">Earlier packet captures corroborated continuing TCP data transfer. At the later check, one viewer was connected and the operator reported continued perfect behavior. In the selectable-port follow-up, the broadcaster showed 53:38 on air, 783.0 MB published and one viewer; Jim reported steady operation and approved that build for public release on December 27. V3 superseded it on December 28 after successful certificate export and Edge playback.</p></div>
-      </div>
-    </section>
-    <section id="downloads" class="section">
-      <div class="wrap">
-        <h2>Download the Internet Edition</h2>
-        <p><strong>Current release — V3, December 28, 2026:</strong> Selectable ports, public certificate export and optional browser viewing. The existing Internet receiver is unchanged.</p>
-        <p><strong>Both ZIP packages are self-contained. No separate Python installation is required on either PC.</strong> Each includes its own Python runtime and the components needed for its role. Download the matching ZIP for each computer, extract its complete contents into a new folder, and double-click its Start batch file.</p>
-        <div class="downloads">
-          <article class="download"><h3>Broadcaster</h3><div class="file-meta">ScreenTransporter IE-Broadcaster.zip · 161.2 MB · Windows x64</div><p>Run on the computer supplying the picture and sound. Its own Python runtime, FFmpeg and FFprobe are included. No separate Python installation or first-launch encoder download is needed. Select the listening port and share the complete displayed HTTPS address. Use Export Public Certificate if your viewer will use Edge or Chrome.</p><a class="button primary" href="https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk">Download broadcaster</a></article>
-          <article class="download"><h3>Receiver</h3><div class="file-meta">ScreenTransporter IE-Receiver.zip · 270.3 MB · Windows x64</div><p>Optional for standard-browser viewers; provides dedicated playback without a manual certificate import. Run on the remote computer. Its own Python runtime and dedicated media player are included. No separate Python installation or browser installation is needed. Enter the HTTPS address and select your buffer (20 seconds recommended); no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
-        </div>
-        <p><a href="https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT">Browse the Internet Edition Google Drive folder</a> for both ZIP packages and the Manuals and Documentation subfolder.</p>
-        <p class="note"><strong>Bundled encoder:</strong> The broadcaster includes FFmpeg 9.1 Essentials from Gyan, licensed under GPLv3. See the <a href="https://github.com/FFmpeg/FFmpeg/commit/74e4393595">pinned upstream FFmpeg source</a>, <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/third-party/ffmpeg/LICENSE.txt">GPLv3 license</a>, <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/third-party/ffmpeg/BUILD-README.txt">vendor build information</a> and <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/BASELINE.md">archive checksums and release history</a>.</p>
-        <p class="note"><strong>Before connecting:</strong> The broadcaster needs a reachable public IPv4 endpoint and an owner-managed router/firewall configuration for the intended service. A dynamically assigned public IPv4 address is suitable; a paid static IP is not required. Do not extract over an existing ScreenTransporter folder. Follow the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">broadcaster installation manual</a> for host and router setup. Viewers can follow the <a href="https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk">receiver installation manual</a> for either the dedicated receiver or Edge/Chrome certificate setup.</p>
-      </div>
-    </section>
-    <section id="docs" class="section">
-      <div class="wrap">
-        <h2>Documentation</h2>
-        <div class="docs">
-          <article class="doc"><h3>Broadcaster User Manual</h3><p>Launch, configure the ports, start a broadcast, share the viewing link and certificate, and finish the session.</p><a href="https://drive.google.com/file/d/1KHzNITYeAokq82JU2VgcUk-rQDMUb58D/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Receiver User Manual</h3><p>Choose the dedicated receiver or Edge/Chrome, control playback, adjust the buffer and finish viewing.</p><a href="https://drive.google.com/file/d/1Z1V54SIZ366r0nr2agcbbUHJS2cHNz8I/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Broadcaster Installation Manual</h3><p>Download and extract the broadcaster, select an available TCP port, and configure the ISP router's port forward.</p><a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Receiver Installation Manual</h3><p>Choose the dedicated receiver or install the certificate in Edge or Chrome. Illustrated, step-by-step instructions for viewers only.</p><a href="https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Browser Certificate Guide</h3><p>Four viewer steps for Edge or Chrome: save the .cer, open Certificate Manager, import the certificate and open the viewing link. Actual screenshots show the file selection and completed entry.</p><a href="https://drive.google.com/file/d/1ARLgYSLLgRGfO2TvDKhN7_OpnhoRImm2/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Theory of Operation</h3><p>Network architecture, endpoint encryption and decryption, direct HTTPS transport, adjustable buffering in both viewing options, audio/video synchronization, the direct-play observation and the two-ISP field test.</p><a href="https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Technical Reference</h3><p>Architecture, media pipeline, selectable ports, transport and engineering baseline.</p><a href="https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Applications and Use Cases</h3><p>Ideas for direct Internet broadcasting and remote viewing.</p><a href="https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Comparison and Differentiation</h3><p>How the Internet Edition compares with other direct streaming approaches.</p><a href="https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
-          <article class="doc"><h3>Source and build history</h3><p>Original tested source, build provenance, checksums and third-party notices.</p><a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter">View GitHub repository&nbsp; ↗</a></article>
-          <article class="doc"><h3>All manuals and documentation</h3><p>Every Internet Edition PDF, including the illustrated guides and training diagrams, in one folder.</p><a href="https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK">Open documentation folder&nbsp; ↗</a></article>
-        </div>
       </div>
     </section>
     <section class="section">
