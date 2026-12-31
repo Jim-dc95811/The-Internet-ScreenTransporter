@@ -264,22 +264,22 @@
               <div class="stream-node">Internet</div><span class="stream-arrow" aria-hidden="true">→</span>
               <div class="stream-node stream-platform">Streaming platform</div><span class="stream-arrow" aria-hidden="true">→</span>
               <div class="stream-node">Internet</div><span class="stream-arrow" aria-hidden="true">→</span>
-              <div class="stream-node">Computer<small>Viewer</small></div>
+              <div class="stream-node">PC or Android<small>Viewer</small></div>
             </div>
           </div>
           <div class="stream-path stream-direct">
             <h3>ScreenTransporter Internet Edition</h3>
-            <div class="stream-nodes" role="img" aria-label="Computer to Internet to computer. Direct encrypted HTTPS connection.">
+            <div class="stream-nodes" role="img" aria-label="Broadcaster PC to Internet to PC or Android viewer. Direct encrypted HTTPS connection.">
               <div class="stream-node">Computer<small>Broadcaster</small></div><span class="stream-arrow" aria-hidden="true">→</span>
               <div class="stream-node stream-internet">Internet<small>Direct HTTPS connection</small></div><span class="stream-arrow" aria-hidden="true">→</span>
-              <div class="stream-node">Computer<small>Viewer</small></div>
+              <div class="stream-node">PC or Android<small>Viewer</small></div>
             </div>
           </div>
         </div>
         <figcaption><strong>Same Internet. No third-party streaming platform.</strong> With ScreenTransporter, your broadcasting PC is the media server.</figcaption>
       </figure>
       <div class="feature-strip">
-        <div><strong>Direct, encrypted PC-to-PC</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
+        <div><strong>Direct, encrypted endpoint-to-endpoint</strong><p>Your broadcasting PC is the media server. No external relay.</p></div>
         <div><strong>720p / 30 FPS</strong><p>VP8 video and Opus audio in one synchronized WebM stream.</p></div>
         <div><strong>5 / 10 / 20-second buffer</strong><p>Choose 5, 10 or 20 seconds in the dedicated receiver, desktop Edge/Chrome or Android Chrome. Start with 20 seconds for the most headroom.</p></div>
       </div>
@@ -300,7 +300,7 @@
     <section id="how" class="section">
       <div class="wrap">
         <h2>How it works</h2>
-        <p>Your computer is the broadcasting station. The viewer’s computer connects directly to it using the supplied HTTPS address. No streaming account, signaling service or external media relay is needed.</p>
+        <p>Your computer is the broadcasting station. The viewer’s device connects directly to it using the supplied HTTPS address. No streaming account, signaling service or external media relay is needed.</p>
         <figure class="network-diagram" aria-label="Direct HTTPS network diagram">
           <div class="topology">
             <div class="topology-grid">
@@ -438,7 +438,7 @@
     <section id="downloads" class="section">
       <div class="wrap">
         <h2>Download the Internet Edition</h2>
-        <p><strong>Current release — ST-PortV5, December 31, 2026:</strong> PC or Android certificate selection, one selectable TCP port (49152–65535), public certificate export and optional browser viewing. The existing Internet receiver is unchanged. <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/CHANGELOG.md">View the release history</a>.</p>
+        <p><strong>Current release — ST-PortV5, December 31, 2026:</strong> PC or Android certificate selection, one selectable TCP port (49152–65535), public certificate export and optional browser viewing. The existing Internet receiver is unchanged. <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/releases/tag/ST-PortV5">View the official GitHub release</a>.</p>
         <p><strong>Both ZIP packages are self-contained. No separate Python installation is required.</strong> Each includes its own Python runtime and the components needed for its role. Download the broadcaster ZIP for the host and, if using the dedicated receiver, the receiver ZIP for the viewer. Extract each complete ZIP into a new folder and double-click its Start batch file.</p>
         <p class="note"><strong>Before connecting:</strong> The broadcaster needs a reachable public IPv4 address and a TCP port forward on its ISP router. A dynamically assigned public IPv4 address is suitable; a paid static IP is not required. Choose an unused port from 49152–65535 and use the same number for the external and listening ports for the simplest setup. No port forward is needed at the receiving location. Follow the <a href="https://drive.google.com/file/d/1_WHfLyO--NWKA-PrGUA4UojT8VjGh4EQ/view?usp=drivesdk">broadcaster installation manual</a> for host and router setup. Viewers can follow the <a href="https://drive.google.com/file/d/1YtnAFewzb55LXnEOWW8wKxPp3r3704hp/view?usp=drivesdk">receiver installation manual</a> for the dedicated receiver, desktop browser certificate setup or Android CA installation.</p>
         <div class="downloads">
