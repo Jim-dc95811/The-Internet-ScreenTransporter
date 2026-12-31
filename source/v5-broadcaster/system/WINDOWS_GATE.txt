@@ -1,0 +1,10 @@
+ST-PortV5 is an experimental PC / Android selection build.
+Five Linux-hosted test groups passed: startup mode selection/cancel, exact
+PC and Android exports (including cancellation and invalid extension),
+invalid mode handling, same-IP identity reuse across port changes, and
+PC -> Android -> PC verified TLS and HTTP on exactly the same TCP port.
+The latter test checked the actual wire certificate, correct trust chain,
+one-viewer lease, rejection with the other mode's certificate and byte-wise
+preservation of both saved identities. The original V3 and V4 TLS
+implementations are copied byte-for-byte. Windows GUI, capture and live
+desktop/Android playback remain field tests.

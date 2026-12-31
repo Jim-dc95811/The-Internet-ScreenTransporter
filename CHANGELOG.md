@@ -2,11 +2,17 @@
 
 This records the public Internet Edition releases. The LAN Edition has a separate history.
 
-## Documentation refresh — December 31, 2026
+## V5 — December 31, 2026 (current)
 
-The official V3 release is unchanged. The [current technical reference, theory of operation and four role-specific manuals](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK) now describe the tested V3 distribution, certificate export, both viewing paths and matching port setup. Historical field evidence is retained, including the December 28 dashboard checkpoint (2:43:52 on air, 2,163 MB published, one viewer, TCP 49888).
+- Adds the startup **PC (V3)** / **Android (V4)** receiving-device selection, retaining the original certificate implementations.
+- Uses one HTTPS listener and the same selectable TCP port in either mode. Restart the broadcaster to switch modes.
+- PC exports the public host leaf `<IP>.cer`; Android exports the public CA `<IP>-Android-CA.cer`. Only the public certificate is shared.
+- Official V5 field tests: desktop Edge and Chrome on Moto G Android succeeded; continued Android burn-in was reported perfect and V5 was approved December 31.
+- Dedicated receiver, media pipeline, selectable 5/10/20-second buffers, single-viewer operation and LAN Edition are unchanged.
+- [Download the official broadcaster](https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk) — exact tested archive, 161,164,488 bytes. SHA-256: `de41a9ee0f8fd694d711c3b61a7fc455090b19c26e6f8a1daa9f9f9da630a6dc`.
+- [All current literature](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK) documents both certificate modes and the Android capture evidence. See [source provenance](docs/BASELINE.md).
 
-## V3 — December 28, 2026 (current)
+## V3 — December 28, 2026 (superseded)
 
 - Retains selectable listening and advertised TCP ports (49152–65535).
 - Enables standard-browser viewing using the broadcaster's public TLS certificate and automatic one-viewer session handling.
