@@ -108,6 +108,11 @@ The project source is [MIT licensed](LICENSE). Bundled third-party components re
 
 For reports or proposed improvements, see [Contributing](CONTRIBUTING.md).
 
+## Contributors and acknowledgments
+
+- **Jim Gaddy** ([Jim-dc95811](https://github.com/Jim-dc95811)) — project creator and owner; system design, operational testing, release approval and direction.
+- **ChatGPT (OpenAI)** — AI-assisted contributor under Jim's direction, supporting software development, technical analysis, documentation, diagrams, publication verification and V6 release preparation. Jim conducted the real-world tests and approved the releases.
+
 ## Related project
 
 [ScreenTransporter LAN Edition](https://jim-dc95811.github.io/The_ScreenTransporter/) is a separate project for multiple viewers on a local network. The Internet Edition does not replace the LAN release.
