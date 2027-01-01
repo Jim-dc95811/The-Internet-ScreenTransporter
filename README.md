@@ -4,7 +4,7 @@
 
 ScreenTransporter turns your computer into a live Internet broadcasting station for one remote viewer. Select a screen region, send the viewer your HTTPS address, and share the experience as you move between sources. The host PC is the media server; the viewer watches without controlling the desktop.
 
-[Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) · [Watch the demonstration: Screen Sharing Directly Across the Raw Internet](https://www.youtube.com/watch?v=Bx08G0elVgY) · [Installation and user manuals](#documentation) · [Developer notes](docs/DEVELOPMENT.md) · [Official V6 release](https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/releases/tag/ST-PortV6)
+[Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) · [Watch the demonstration: Screen Sharing Directly Across the Raw Internet](https://www.youtube.com/watch?v=Bx08G0elVgY) · [Installation and user manuals](#documentation) · [Developer notes](docs/DEVELOPMENT.md) · [AI orientation guide](docs/AI_ORIENTATION.md) · [Official V6 release](https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/releases/tag/ST-PortV6)
 
 ## Contributors and acknowledgments
 
@@ -20,7 +20,7 @@ ScreenTransporter turns your computer into a live Internet broadcasting station 
 
 **Both packages are self-contained. No separate Python or FFmpeg installation is required.** Extract the complete ZIP into a new folder and launch its Start batch file. The broadcaster includes FFmpeg/FFprobe; the receiver includes its own player. The [Google Drive distribution folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT) contains the verified packages and manuals.
 
-V6 was approved on December 31, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV6.zip` (161,164,431 bytes; SHA-256 `675d7dcc21a55dd9836dc5e38a30f99a59f3e47d80085276f0073ebb3b3b2d09`); the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md), the [publication inventory (both ZIPs and all 16 PDFs)](docs/PUBLICATION.md), or [CHANGELOG.md](CHANGELOG.md).
+V6 was approved on December 31, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV6.zip` (161,164,431 bytes; SHA-256 `675d7dcc21a55dd9836dc5e38a30f99a59f3e47d80085276f0073ebb3b3b2d09`); the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md), the [publication inventory (both ZIPs and all 17 PDFs)](docs/PUBLICATION.md), or [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
@@ -99,6 +99,7 @@ The manuals and reference PDFs reflect the official V6 release and were reviewed
 - [Theory of Operation — V6, rev. 1.5 (PDF)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference — V6, rev. 1.8 (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [V6 Software Assessment (PDF)](https://drive.google.com/file/d/14l0DG1miZ8qV3VkaDOCpFK8HMsf36s8a/view?usp=drivesdk) — software and dependency inventory, system and network requirements, security assessment, and recommended operation: select one unused public port between sessions, disable the router forwarding rule when not in use, and close the broadcaster.
+- [V6 AI Orientation and Engineering Guide (Markdown)](docs/AI_ORIENTATION.md) · [Printable PDF](https://drive.google.com/file/d/1oeOdQM8ye2eYKuHbKvJrFjftC6rVfkCN/view?usp=drivesdk) — a starting point for new AI-assisted engineering sessions: baseline, architecture, source map, security boundaries, verification and publication workflow.
 - [Direct HTTPS Connection Diagram (PDF)](https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk)
 - [V6 Cellular Connection Diagram (printable PDF)](https://drive.google.com/file/d/1bVT6jIPTIJp4gkYGlYgjJvuOEjU2DC_y/view?usp=drivesdk)
 - [12-Step Connection Process (PDF)](https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk) · [Widescreen (PDF)](https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk)

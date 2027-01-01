@@ -1,5 +1,7 @@
 # Developer notes
 
+**New AI-assisted engineering session?** Start with the [V6 AI Orientation and Engineering Guide](AI_ORIENTATION.md) ([printable PDF](https://drive.google.com/file/d/1oeOdQM8ye2eYKuHbKvJrFjftC6rVfkCN/view?usp=drivesdk)) for the baseline, source map, verification checklist and publication workflow.
+
 ## Source lineage and repository layout
 
 The Internet Edition originated from the LAN project's shared capture, media and receiver engines. The source in `broadcaster/` and `receiver/`, including tests, native helpers and build scripts, is the December 27 Direct Edition baseline copied from [the original commit](https://github.com/Jim-dc95811/The_ScreenTransporter/tree/39a0bc7b4eedfa0b3f292e3073b7cbaa73b80522). Their historical component READMEs describe that baseline, including LAN-only launch paths. They are not current Internet Edition operating instructions.
