@@ -2,7 +2,7 @@
 
 **Reviewed December 31, 2026.** Current official release: [ST-PortV6](https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/releases/tag/ST-PortV6).
 
-The [public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) and [GitHub README](../README.md) point to the same files in the [Internet Edition Drive folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT). Both software ZIPs and the fourteen PDFs in [Manuals and Documentation](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK) were checked by stable file ID, byte size, SHA-256, folder and public reader permission. The document review corrected navigation, cross-references, example screenshots and V6 viewing instructions; all existing Drive links were retained. Document corrections retain their V6 revision numbers. The tested software ZIPs, application source and the V6 tag have not been changed.
+The [public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) and [GitHub README](../README.md) point to the same files in the [Internet Edition Drive folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT). Both software ZIPs and the fifteen PDFs in [Manuals and Documentation](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK) were checked by stable file ID, byte size, SHA-256, folder and public reader permission. The document review corrected navigation, cross-references, example screenshots and V6 viewing instructions; all existing Drive links were retained. Document corrections retain their V6 revision numbers. The tested software ZIPs, application source and the V6 tag have not been changed.
 
 ## Software packages
 
@@ -30,6 +30,7 @@ The broadcaster matches the exact approved ST-PortV6.zip (5,953 manifest files v
 | [ScreenTransporter IE - Receiver User Manual.pdf](https://drive.google.com/file/d/1Z1V54SIZ366r0nr2agcbbUHJS2cHNz8I/view) | 3 | 1177243 | `3320868c2891d50e033f63212893f4556470cf1a1e5fe200e1aedb3b824c9e32` |
 | [ScreenTransporter IE - Technical Reference.pdf](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view) | 12 | 1723262 | `1b203565f58f35b99124d72ed70088c0e7de994221a54fc1813c04ed351b6a3d` |
 | [ScreenTransporter IE - Theory of Operation.pdf](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view) | 14 | 1728133 | `225ef0eefcda1df64c52a615f242fae5b66ee1ca3aee59085aaab755b473cda8` |
+| [ScreenTransporter IE - V6 Cellular Connection Diagram.pdf](https://drive.google.com/file/d/1bVT6jIPTIJp4gkYGlYgjJvuOEjU2DC_y/view) | 1 | 2242856 | `ed9d140bac61d8b9eb829fc78f3b18c06bd48104241c1a139b13bc50b172bb0f` |
 | [ScreenTransporter IE - V6 iPhone Test and Certificate Guide.pdf](https://drive.google.com/file/d/1pEj_KszxV-dpj17bh-nY3iQq4IsgxXH-/view) | 2 | 6826 | `d238c81d988cfd9c919f99ebfd9f80f50b70a72d97d8d49e65ae890527e4a33f` |
 
 ## Maintenance

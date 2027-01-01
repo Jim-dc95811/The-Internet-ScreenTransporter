@@ -219,6 +219,7 @@
     .cellular-direction b{font-size:20px;line-height:1;flex-shrink:0}
     .cellular-path>figcaption{padding:12px 22px 15px;border-top:1px solid #d6e4e8;background:white;font-size:14px;line-height:1.5;color:var(--text)}
     .cellular-path>figcaption strong{color:var(--ink)}
+    .cellular-pdf-link{display:table;margin-top:8px;font-weight:700}
     @media(max-width:900px){
       .cellular-head{padding:17px 15px 11px}.cellular-promise{margin:0 14px 14px;padding:12px;gap:4px}
       .cellular-track{grid-template-columns:minmax(0,1fr);gap:2px;padding:0 14px}
@@ -395,7 +396,7 @@
             <div class="cellular-direction"><b aria-hidden="true">→</b><span><strong>PC to phone:</strong> encrypted HTTPS video and audio</span></div>
             <div class="cellular-direction request"><b aria-hidden="true">←</b><span><strong>Phone to PC:</strong> connection and media requests</span></div>
           </div>
-          <figcaption><strong>The network carries the stream; it does not run the stream.</strong> The phone initiates the HTTPS connection. The Internet and mobile carrier transport encrypted data; the smartphone decrypts it locally. If the phone uses Wi-Fi instead of cellular data, the cell tower link is bypassed. This is an illustrative connection path, not a measured cellular field test.</figcaption>
+          <figcaption><strong>The network carries the stream; it does not run the stream.</strong> The phone initiates the HTTPS connection. The Internet and mobile carrier transport encrypted data; the smartphone decrypts it locally. If the phone uses Wi-Fi instead of cellular data, the cell tower link is bypassed. This is an illustrative connection path, not a measured cellular field test.<a class="cellular-pdf-link" href="https://drive.google.com/file/d/1bVT6jIPTIJp4gkYGlYgjJvuOEjU2DC_y/view?usp=drivesdk">Download the printable cellular connection diagram (PDF) ↗</a></figcaption>
         </figure>
       </section>
       <div class="feature-strip">
@@ -573,7 +574,7 @@
           <article class="download"><h3>Broadcaster</h3><div class="file-meta">ScreenTransporter IE-Broadcaster.zip · V6 · 161.2 MB · Windows x64</div><p>Run on the computer supplying the picture and sound. Its own Python runtime, FFmpeg and FFprobe are included. No separate Python installation or first-launch encoder download is needed. Choose PC (V3) or Android / iPhone (V4) at startup, select the listening port and share the complete HTTPS address. Use Export Public Certificate for browser viewers.</p><a class="button primary" href="https://drive.google.com/file/d/1_z8nhFcJjsDbXNSYUHfzckIvL-Qz8lVw/view?usp=drivesdk">Download broadcaster</a></article>
           <article class="download"><h3>Receiver</h3><div class="file-meta">ScreenTransporter IE-Receiver.zip · 270.3 MB · Windows x64</div><p>Optional for standard-browser viewers; provides dedicated playback without a manual certificate import. Run on the remote computer. Its own Python runtime and dedicated media player are included. No separate Python installation or browser installation is needed. Enter the HTTPS address and select your buffer (20 seconds recommended); no manual pairing code is required.</p><a class="button primary" href="https://drive.google.com/file/d/1xLPqwHbcrmji1l5jI3PY6uPCGDD--Ohv/view?usp=drivesdk">Download receiver</a></article>
         </div>
-        <p><a href="https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT">Browse the Internet Edition Google Drive folder</a> for both ZIP packages and the Manuals and Documentation subfolder. <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/PUBLICATION.md">Verify the current ZIPs and all 14 PDFs against the publication checksums</a>.</p>
+        <p><a href="https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT">Browse the Internet Edition Google Drive folder</a> for both ZIP packages and the Manuals and Documentation subfolder. <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/PUBLICATION.md">Verify the current ZIPs and all 15 PDFs against the publication checksums</a>.</p>
         <p class="note"><strong>Bundled encoder:</strong> The broadcaster includes FFmpeg 9.1 Essentials from Gyan, licensed under GPLv3. See the <a href="https://github.com/FFmpeg/FFmpeg/commit/74e4393595">pinned upstream FFmpeg source</a>, <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/third-party/ffmpeg/LICENSE.txt">GPLv3 license</a>, <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/third-party/ffmpeg/BUILD-README.txt">vendor build information</a> and <a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/blob/main/docs/BASELINE.md">archive checksums and release history</a>.</p>
       </div>
     </section>
@@ -593,6 +594,7 @@
           <article class="doc"><h3>Privacy and Data Handling</h3><p>What the software keeps, what it does not record, and the limits of HTTPS.</p><a href="https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Applications and Use Cases</h3><p>Ideas for direct Internet broadcasting and remote viewing.</p><a href="https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Comparison and Differentiation</h3><p>How the Internet Edition compares with other direct streaming approaches.</p><a href="https://drive.google.com/file/d/1usGdrmvXpYRwEYgkj_dHe73mUeL9_p5R/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
+          <article class="doc"><h3>V6 Cellular Connection Diagram</h3><p>Printable landscape diagram of the direct encrypted PC-to-smartphone path through the Internet, cellular carrier and cell tower. No middleman streaming service.</p><a href="https://drive.google.com/file/d/1bVT6jIPTIJp4gkYGlYgjJvuOEjU2DC_y/view?usp=drivesdk">Read PDF&nbsp; ↗</a></article>
           <article class="doc"><h3>Source and build history</h3><p>Verified V6 source snapshot, official release, archive checksums, historical build provenance and third-party notices.</p><a href="https://github.com/Jim-dc95811/The-Internet-ScreenTransporter">View GitHub repository&nbsp; ↗</a></article>
           <article class="doc"><h3>All manuals and documentation</h3><p>Every Internet Edition PDF, including the illustrated guides and training diagrams, in one folder.</p><a href="https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK">Open documentation folder&nbsp; ↗</a></article>
         </div>

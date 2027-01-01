@@ -15,7 +15,7 @@ ScreenTransporter turns your computer into a live Internet broadcasting station 
 
 **Both packages are self-contained. No separate Python or FFmpeg installation is required.** Extract the complete ZIP into a new folder and launch its Start batch file. The broadcaster includes FFmpeg/FFprobe; the receiver includes its own player. The [Google Drive distribution folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT) contains the verified packages and manuals.
 
-V6 was approved on December 31, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV6.zip` (161,164,431 bytes; SHA-256 `675d7dcc21a55dd9836dc5e38a30f99a59f3e47d80085276f0073ebb3b3b2d09`); the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md), the [publication inventory (both ZIPs and all 14 PDFs)](docs/PUBLICATION.md), or [CHANGELOG.md](CHANGELOG.md).
+V6 was approved on December 31, 2026. The broadcaster ZIP is byte-identical to the field-tested `ST-PortV6.zip` (161,164,431 bytes; SHA-256 `675d7dcc21a55dd9836dc5e38a30f99a59f3e47d80085276f0073ebb3b3b2d09`); the dedicated receiver is unchanged. See [release history and checksums](docs/BASELINE.md), the [publication inventory (both ZIPs and all 15 PDFs)](docs/PUBLICATION.md), or [CHANGELOG.md](CHANGELOG.md).
 
 ## How it works
 
@@ -94,6 +94,7 @@ The manuals and reference PDFs reflect the official V6 release and were reviewed
 - [Theory of Operation — V6, rev. 1.5 (PDF)](https://drive.google.com/file/d/16ccSYWN1yKVWM3JfDjsaG4fvNmz524ph/view?usp=drivesdk)
 - [Technical Reference — V6, rev. 1.8 (PDF)](https://drive.google.com/file/d/1EqYbA7xCrGtzso8cSfe28_HvOeeNFoTD/view?usp=drivesdk)
 - [Direct HTTPS Connection Diagram (PDF)](https://drive.google.com/file/d/1HCoc0HZdimxAJl3RQCEqvji9JHcxGu3q/view?usp=drivesdk)
+- [V6 Cellular Connection Diagram (printable PDF)](https://drive.google.com/file/d/1bVT6jIPTIJp4gkYGlYgjJvuOEjU2DC_y/view?usp=drivesdk)
 - [12-Step Connection Process (PDF)](https://drive.google.com/file/d/1-m8zCfl7vxNPThaZv-YD6rXn9o8n1dWQ/view?usp=drivesdk) · [Widescreen (PDF)](https://drive.google.com/file/d/1OvfhSzn3j38vJDuWoNUWTreyZtPAxDJu/view?usp=drivesdk)
 - [Privacy and Data Handling (PDF)](https://drive.google.com/file/d/1UN6WmlAuqPAd0YBZqwgewFqz8R6PUdGB/view?usp=drivesdk)
 - [Applications and Use Cases (PDF)](https://drive.google.com/file/d/1QRtlZcXo46QWV_bBGyYsNDrMvmWagHdF/view?usp=drivesdk)
