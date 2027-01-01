@@ -6,6 +6,11 @@ ScreenTransporter turns your computer into a live Internet broadcasting station 
 
 [Public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) · [Watch the demonstration: Screen Sharing Directly Across the Raw Internet](https://www.youtube.com/watch?v=Bx08G0elVgY) · [Installation and user manuals](#documentation) · [Developer notes](docs/DEVELOPMENT.md) · [Official V6 release](https://github.com/Jim-dc95811/The-Internet-ScreenTransporter/releases/tag/ST-PortV6)
 
+## Contributors and acknowledgments
+
+- **Jim Gaddy** ([Jim-dc95811](https://github.com/Jim-dc95811)) — project creator and owner; system design, operational testing, release approval and direction.
+- **ChatGPT (OpenAI)** — AI-assisted contributor under Jim's direction, supporting software development, technical analysis, documentation, diagrams, publication verification and V6 release preparation. Jim conducted the real-world tests and approved the releases.
+
 ## Download V6 — Windows x64
 
 | Package | Role | Download |
@@ -107,11 +112,6 @@ The manuals and reference PDFs reflect the official V6 release and were reviewed
 The project source is [MIT licensed](LICENSE). Bundled third-party components retain their own licenses; the Gyan FFmpeg 9.1 Essentials tools are GPLv3. See [dependency and distribution notes](docs/DEPENDENCIES.md), [FFmpeg license](docs/third-party/ffmpeg/LICENSE.txt), [vendor build information](docs/third-party/ffmpeg/BUILD-README.txt) and [pinned upstream source](https://github.com/FFmpeg/FFmpeg/commit/74e4393595).
 
 For reports or proposed improvements, see [Contributing](CONTRIBUTING.md).
-
-## Contributors and acknowledgments
-
-- **Jim Gaddy** ([Jim-dc95811](https://github.com/Jim-dc95811)) — project creator and owner; system design, operational testing, release approval and direction.
-- **ChatGPT (OpenAI)** — AI-assisted contributor under Jim's direction, supporting software development, technical analysis, documentation, diagrams, publication verification and V6 release preparation. Jim conducted the real-world tests and approved the releases.
 
 ## Related project
 
