@@ -4,6 +4,13 @@
 
 The [public website](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/) and [GitHub README](../README.md) point to the same files in the [Internet Edition Drive folder](https://drive.google.com/drive/folders/1e1DSJFpw9QCjGe1qjbKJF2C6eap8ToZT). Both software ZIPs and the seventeen PDFs in [Manuals and Documentation](https://drive.google.com/drive/folders/1dqwjzzRjgIbLPIz5PY9-HoBmVSh1RVVK) were checked by stable file ID, byte size, SHA-256, folder and public reader permission. The document review corrected navigation, cross-references, example screenshots and V6 viewing instructions; all existing Drive links were retained. Document corrections retain their V6 revision numbers. The December 31 software assessment and [AI Orientation and Engineering Guide](AI_ORIENTATION.md) are dated documentation companions, not software updates. The living guide is maintained in GitHub Markdown; its printable PDF is generated from that source. The tested software ZIPs, application source and the V6 tag have not been changed.
 
+## Public introduction and demonstration
+
+- [ScreenTransporter V6 — 45-second YouTube Short](https://www.youtube.com/shorts/2NiMAklO0_U): published December 31, 2026 (Eastern time). Introduces direct HTTPS PC-to-PC and PC-to-smartphone viewing, the illustrative cellular connection path, and the no-middleman streaming-service architecture. Linked from the [public introduction](https://jim-dc95811.github.io/The-Internet-ScreenTransporter/#v6-introduction) and [README](../README.md). The Short is explanatory media, not a new device or cellular field test.
+- [Screen Sharing Directly Across the Raw Internet — full demonstration](https://www.youtube.com/watch?v=Bx08G0elVgY): retained alongside the Short.
+
+The two videos are outside the 19-file Drive distribution inventory below. This is a presentation-only update; the approved V6 software, tag and 17 public PDFs are unchanged.
+
 ## Software packages
 
 | Public file | Bytes | SHA-256 |

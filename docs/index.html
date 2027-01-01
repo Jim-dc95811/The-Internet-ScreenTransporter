@@ -286,6 +286,17 @@
     @media(max-width:650px){.training-failure{grid-template-columns:1fr;gap:3px;padding:11px 12px}}
     .demo-video{margin:0 0 30px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f8fbfc}
     .demo-video h2{font-size:clamp(22px,2.8vw,30px);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+    .short-promo{display:grid;grid-template-columns:164px minmax(0,1fr);align-items:center;gap:24px;padding:18px;margin:0 0 22px;border:1px solid #b6d7db;border-radius:12px;background:#eaf6f7}
+    .short-thumb{display:block;position:relative;border-radius:9px;overflow:hidden;background:#102c3b;line-height:0}
+    .short-thumb img{display:block;width:100%;height:auto}
+    .short-thumb:focus-visible{outline:3px solid #005870;outline-offset:3px}
+    .short-play{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#005870;font-size:17px;line-height:1;box-shadow:0 2px 8px #0a293d66}
+    .short-copy{min-width:0}.short-copy h3{font-size:clamp(20px,2.5vw,27px);line-height:1.2;margin:0 0 8px;color:var(--ink);letter-spacing:-.015em}
+    .short-copy p{font-size:16px;line-height:1.5;margin:0 0 14px}
+    .short-copy .button{font-size:15px}
+    .demo-full-title{font-size:19px;margin:0 0 12px;line-height:1.3}
+    @media(max-width:650px){.short-promo{grid-template-columns:108px minmax(0,1fr);gap:13px;padding:12px;margin-bottom:18px}.short-copy p{font-size:14px;margin-bottom:10px}.short-copy .button{font-size:14px;min-height:42px;padding:8px 12px}.short-play{width:30px;height:30px;font-size:15px}}
+    @media(max-width:350px){.short-promo{grid-template-columns:1fr}.short-thumb{max-width:140px}}
     .demo-player{aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:10px;background:#102c3b}
     .demo-player iframe{display:block;width:100%;height:100%;border:0}
     .demo-video figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:12px 0 0}
@@ -314,7 +325,19 @@
         <a class="invitation-link" href="#viewing-choice">Already have an invitation? Choose how to watch</a>
       </div>
       <figure class="demo-video" id="demonstration" aria-labelledby="demonstration-title">
-        <h2 id="demonstration-title">Watch the demonstration</h2>
+        <h2 id="demonstration-title">See ScreenTransporter in action</h2>
+        <section class="short-promo" id="v6-introduction" aria-labelledby="v6-intro-title">
+          <a class="short-thumb" href="https://www.youtube.com/shorts/2NiMAklO0_U" target="_blank" rel="noopener noreferrer" aria-label="Watch the 45-second ScreenTransporter V6 introduction on YouTube">
+            <img src="site-assets/v6-youtube-short.webp" width="384" height="480" alt="ScreenTransporter V6 introduction: a Windows PC shares its screen with a smartphone outdoors. No middleman streaming service.">
+            <span class="short-play" aria-hidden="true">▶</span>
+          </a>
+          <div class="short-copy">
+            <h3 id="v6-intro-title">Meet V6 in 45 seconds</h3>
+            <p><strong>No middleman streaming service.</strong> See how your PC becomes the media server, with direct HTTPS screen and audio sharing to a single PC or smartphone viewer.</p>
+            <a class="button primary" href="https://www.youtube.com/shorts/2NiMAklO0_U" target="_blank" rel="noopener noreferrer">Watch the YouTube Short&nbsp; ↗</a>
+          </div>
+        </section>
+        <h3 class="demo-full-title">Watch the full demonstration</h3>
         <div class="demo-player">
           <iframe src="https://www.youtube-nocookie.com/embed/Bx08G0elVgY" title="Screen Sharing Directly Across the Raw Internet — ScreenTransporter demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
