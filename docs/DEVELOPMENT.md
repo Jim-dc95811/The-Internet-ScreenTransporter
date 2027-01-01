@@ -41,7 +41,7 @@ Get-FileHash -Algorithm SHA256 "ScreenTransporter IE-Broadcaster.zip"
 Get-FileHash -Algorithm SHA256 "ScreenTransporter IE-Receiver.zip"
 ```
 
-Match the output to the published values before using a package for development. For component versions and notices, see [DEPENDENCIES.md](DEPENDENCIES.md).
+Match the output to the published values before using a package for development. For component versions and notices, see [DEPENDENCIES.md](DEPENDENCIES.md) and the [V6 Software Assessment (PDF)](https://drive.google.com/file/d/14l0DG1miZ8qV3VkaDOCpFK8HMsf36s8a/view?usp=drivesdk), which records the software inventory, requirements, security assessment and operational controls.
 
 ## Reporting an issue
 
